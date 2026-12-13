@@ -6,7 +6,7 @@
 # let anyone accept what they submitted themselves (see Mutations::ModerateEvidenceItem), which is
 # the guarantee ERA's credibility rests on.
 #
-#   bin/rails era:bootstrap          # the ontologies
+#   bin/rails era:bootstrap          # the ontologies, then the browse tables
 #   bin/rails era:users              # who exists, and with which role
 #   bin/rails era:promote EMAIL=you@example.org ROLE=admin
 #
@@ -27,6 +27,8 @@ namespace :era do
     UpdateNciThesaurus.perform_now
     puts "  #{Therapy.count} therapies."
 
+    Rake::Task["era:refresh_views"].invoke
+
     puts <<~NEXT
 
       Next: sign in once through the web client so your account exists, then
@@ -34,6 +36,15 @@ namespace :era do
       and repeat for a second person as editor. Curating and accepting from one
       account is not possible, and that is deliberate.
     NEXT
+  end
+
+  desc "Rebuild the browse tables so imported data shows up in the UI and the API"
+  task refresh_views: :environment do
+    # browseDiseases, browseTherapies and friends read materialized views, not the tables the
+    # importers write to. Skip this and a successful import still leaves the site showing zero.
+    puts "Refreshing materialized views..."
+    RefreshMaterializedViews.perform_now(views: "all")
+    puts "  done."
   end
 
   desc "List every account and its role"
