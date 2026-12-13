@@ -1,0 +1,66 @@
+# Brings an empty ERA database to the point where the first Evidence Item can exist.
+#
+# Two things block a fresh install. Diseases and therapies are ontology mirrors, so until they are
+# imported the Evidence form has nothing to offer and validation rejects everything. And every
+# account starts as a curator, while accepting evidence needs an editor - the server refuses to
+# let anyone accept what they submitted themselves (see Mutations::ModerateEvidenceItem), which is
+# the guarantee ERA's credibility rests on.
+#
+#   bin/rails era:bootstrap          # the ontologies
+#   bin/rails era:users              # who exists, and with which role
+#   bin/rails era:promote EMAIL=you@example.org ROLE=admin
+#
+# Roles cannot be seeded ahead of time: sign-in is OAuth-only and accounts are matched on
+# provider + uid, never on email (Authorization.find_or_create_from_omniauth). A row invented here
+# would simply be bypassed, and signing in would create a second one. So: sign in first, promote
+# second.
+namespace :era do
+  ROLES = %w[curator editor admin].freeze
+
+  desc "Import the disease and therapy ontologies into an empty database"
+  task bootstrap: :environment do
+    puts "Importing the Human Disease Ontology..."
+    UpdateDiseaseOntology.perform_now
+    puts "  #{Disease.count} diseases."
+
+    puts "Importing the NCI Thesaurus (large download, several minutes)..."
+    UpdateNciThesaurus.perform_now
+    puts "  #{Therapy.count} therapies."
+
+    puts <<~NEXT
+
+      Next: sign in once through the web client so your account exists, then
+        bin/rails era:promote EMAIL=<your email> ROLE=admin
+      and repeat for a second person as editor. Curating and accepting from one
+      account is not possible, and that is deliberate.
+    NEXT
+  end
+
+  desc "List every account and its role"
+  task users: :environment do
+    users = User.order(:id)
+    if users.empty?
+      puts "No accounts yet - sign in through the web client to create the first one."
+      next
+    end
+
+    users.each do |user|
+      providers = user.authorizations.map(&:provider).uniq.join(", ")
+      puts format("%4d  %-10s %-32s %s", user.id, user.role, user.email.presence || "(no email)", providers.presence || "(no linked provider)")
+    end
+  end
+
+  desc "Set an existing account's role: EMAIL=you@example.org ROLE=curator|editor|admin"
+  task promote: :environment do
+    email = ENV["EMAIL"].presence or abort "EMAIL is required, e.g. EMAIL=you@example.org ROLE=editor"
+    role = ENV["ROLE"].presence or abort "ROLE is required: one of #{ROLES.join(', ')}"
+    abort "Unknown role #{role.inspect}: expected one of #{ROLES.join(', ')}" unless ROLES.include?(role)
+
+    user = User.find_by(email: email)
+    abort "No account with email #{email}. Sign in through the web client first, then re-run this. `bin/rails era:users` lists what exists." if user.nil?
+
+    was = user.role
+    user.update!(role: role)
+    puts "#{email}: #{was} -> #{user.role}"
+  end
+end

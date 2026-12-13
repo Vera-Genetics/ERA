@@ -33,7 +33,9 @@ class UpdateDiseaseOntology < ApplicationJob
     doid_file.unlink
   end
 
+  # The full ontology, not CIViC's DO_cancer_slim subset: ERA's indications are glaucoma, NAION
+  # and the progeroid syndromes, none of which exist in a cancer slim.
   def latest_doid_path
-    "https://raw.githubusercontent.com/DiseaseOntology/HumanDiseaseOntology/main/src/ontology/subsets/DO_cancer_slim.obo"
+    "https://raw.githubusercontent.com/DiseaseOntology/HumanDiseaseOntology/main/src/ontology/doid.obo"
   end
 end
