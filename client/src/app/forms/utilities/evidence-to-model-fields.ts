@@ -21,6 +21,10 @@ export function evidenceToModelFields(
     rating: eid.evidenceRating,
     sourceId: eid.source.id,
     variantOrigin: eid.variantOrigin,
+    species: eid.species ?? undefined,
+    tissue: eid.tissue ?? undefined,
+    ageGroup: eid.ageGroup ?? undefined,
+    causalTest: eid.causalTest ?? undefined,
   }
 }
 
@@ -48,11 +52,17 @@ export function evidenceFormModelToInput(model: EvidenceSubmitModel): Maybe<Subm
     fields.significance,
     fields.evidenceLevel,
     fields.evidenceDirection,
-    fields.rating
+    fields.rating,
+    fields.species,
+    fields.tissue,
+    fields.ageGroup,
+    fields.causalTest
   ]
 
-  //Bail out if any required fields aren't filled in
-  if (requiredFields.find((f) => f === undefined)) {
+  // Bail out if any required fields aren't filled in. Loose equality on
+  // purpose: an Evidence Item curated before these fields existed comes back
+  // from the server as null, not undefined, and null is just as unfilled.
+  if (requiredFields.find((f) => f == null)) {
     return undefined
   } else {
     return {
@@ -65,6 +75,10 @@ export function evidenceFormModelToInput(model: EvidenceSubmitModel): Maybe<Subm
         evidenceLevel: fields.evidenceLevel!,
         evidenceDirection: fields.evidenceDirection!,
         rating: fields.rating!,
+        species: fields.species!,
+        tissue: fields.tissue!,
+        ageGroup: fields.ageGroup!,
+        causalTest: fields.causalTest!,
         description: fmt.toNullableString(fields.description),
         diseaseId: fmt.toNullableInput(fields.diseaseId),
         phenotypeIds: fields.phenotypeIds ? fields.phenotypeIds : [],

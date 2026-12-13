@@ -26,6 +26,10 @@ fragment RevisableEvidenceFields on EvidenceItem {
     ...PhenotypeSelectTypeaheadFields
   }
   evidenceRating
+  species
+  tissue
+  ageGroup
+  causalTest
   source {
     ...SourceSelectTypeaheadFields
   }

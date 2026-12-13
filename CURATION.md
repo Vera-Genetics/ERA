@@ -54,6 +54,10 @@ Every Evidence Item also carries four fields CIViC has no use for.
 - **`age_group`** — `Young`, `Aged`, `Progeroid`, `Injury`, `Mixed`, `N/A`.
 - **`causal_test`** — see below.
 
+All four are required on the submission form. They are also part of how ERA decides whether two
+Evidence Items are the same: a paper reporting an effect in muscle and in pancreas is two
+Evidence Items, not one with a longer description, so that both can be filtered on.
+
 The first two are not bureaucracy. *"It's always in mice"* is the single most-voted sentiment in
 the community this atlas serves, and *"OSK rejuvenates"* says nothing without saying in what
 tissue and at what age. These are filters, not metadata.

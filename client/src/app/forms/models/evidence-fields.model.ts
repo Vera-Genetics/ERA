@@ -1,4 +1,6 @@
 import {
+  AgeGroup,
+  CausalTest,
   TherapyInteraction,
   EvidenceSignificance,
   EvidenceDirection,
@@ -24,4 +26,8 @@ export type EvidenceItemFields = {
   rating?: number
   sourceId?: number
   variantOrigin?: VariantOrigin
+  species?: string
+  tissue?: string
+  ageGroup?: AgeGroup
+  causalTest?: CausalTest
 }

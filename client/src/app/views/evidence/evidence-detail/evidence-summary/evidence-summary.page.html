@@ -58,6 +58,43 @@
               </cvc-attribute-tag>
             </nz-descriptions-item>
 
+            <!-- ERA context: species -->
+            <nz-descriptions-item nzTitle="Species">
+              <em *ngIf="evidence.species; else notCurated">{{
+                evidence.species
+              }}</em>
+            </nz-descriptions-item>
+
+            <!-- ERA context: tissue -->
+            <nz-descriptions-item nzTitle="Tissue">
+              <span *ngIf="evidence.tissue; else notCurated">{{
+                evidence.tissue
+              }}</span>
+            </nz-descriptions-item>
+
+            <!-- ERA context: age group -->
+            <nz-descriptions-item nzTitle="Age Group">
+              <nz-tag *ngIf="evidence.ageGroup; else notCurated">{{
+                evidence.ageGroup | enumToTitle
+              }}</nz-tag>
+            </nz-descriptions-item>
+
+            <!-- ERA context: causal test -->
+            <nz-descriptions-item nzTitle="Causal Test">
+              <nz-tag
+                *ngIf="evidence.causalTest; else notCurated"
+                nz-tooltip
+                nzTooltipTitle="What the study did to show the effect was caused by the intervention rather than merely accompanying it.">
+                {{ evidence.causalTest | enumToTitle }}
+              </nz-tag>
+            </nz-descriptions-item>
+
+            <!-- Shared by the four fields above: Evidence Items curated before
+                 they existed have none, and saying so is better than a blank. -->
+            <ng-template #notCurated>
+              <i nz-typography nzType="secondary">Not curated</i>
+            </ng-template>
+
             <!-- evidence level -->
             <nz-descriptions-item nzTitle="Level">
               <nz-tag

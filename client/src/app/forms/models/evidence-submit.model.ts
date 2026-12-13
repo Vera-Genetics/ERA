@@ -22,6 +22,10 @@ export const evidenceItemSubmitFieldsDefaults = <EvidenceItemFields>{
   rating: undefined,
   sourceId: undefined,
   variantOrigin: undefined,
+  species: undefined,
+  tissue: undefined,
+  ageGroup: undefined,
+  causalTest: undefined,
 }
 
 export const evidenceSubmitFormInitialModel: EvidenceSubmitModel = {

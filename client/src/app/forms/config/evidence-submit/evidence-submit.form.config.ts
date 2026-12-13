@@ -1,3 +1,4 @@
+import { eraContextFields } from '@app/forms/config/era-context-fields.config'
 import { evidenceSubmitFormInitialModel } from '@app/forms/models/evidence-submit.model'
 import { CvcDirectionSelectFieldOptions } from '@app/forms/types/direction-select/direction-select.type'
 import { CvcDiseaseSelectFieldOptions } from '@app/forms/types/disease-select/disease-select.type'
@@ -139,6 +140,7 @@ const formFieldConfig: FormlyFieldConfig[] = [
                 type: 'phenotype-multi-select',
                 props: {},
               },
+              ...eraContextFields,
             ],
           },
           {

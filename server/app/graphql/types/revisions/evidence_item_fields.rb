@@ -28,5 +28,13 @@ module Types::Revisions
       description: "List of IDs of CIViC Therapy entries for this EvidenceItem. An empty list indicates none."
     argument :therapy_interaction_type, Types::NullableValueInputType.for(Types::TherapyInteractionType), required: true,
       description: "Therapy interaction type for cases where more than one Therapy ID is provided."
+    argument :species, String, required: true,
+      description: "NCBI Taxonomy scientific name of the organism the intervention acted on."
+    argument :tissue, String, required: true,
+      description: "UBERON label for the tissue or cell type, or \"whole organism\" for organism-level endpoints."
+    argument :age_group, Types::AgeGroupType, required: true,
+      description: "The age or state of the system studied."
+    argument :causal_test, Types::CausalTestType, required: true,
+      description: "The causal test the study performed, if any."
   end
 end

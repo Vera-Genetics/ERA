@@ -76,6 +76,10 @@ class InputAdaptors::EvidenceItemInputAdaptor
         rating: input.rating,
         therapy_ids: input.therapy_ids,
         therapy_interaction_type: input.therapy_interaction_type,
+        species: input.species,
+        tissue: input.tissue,
+        age_group: input.age_group,
+        causal_test: input.causal_test,
     }
   end
 end
