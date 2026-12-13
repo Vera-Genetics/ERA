@@ -52,6 +52,16 @@ module Constants
 
   THERAPY_INTERACTION_TYPES = [ "Combination", "Sequential", "Substitutes" ]
 
+  # --- ERA ---------------------------------------------------------------------------------
+  # The age or state of the system the intervention acted on. Stored on evidence_items; species
+  # and tissue sit beside it as free strings (NCBI Taxonomy / UBERON labels, see CURATION.md).
+  AGE_GROUPS = [ "Young", "Aged", "Progeroid", "Injury", "Mixed", "N/A" ]
+
+  # What causal test, if any, the study ran. Cataloguing molecular changes is not the same as
+  # showing they cause anything, and "None" is a common, legitimate answer - recording it is what
+  # lets a reader sort description from demonstration.
+  CAUSAL_TESTS = [ "Rescue", "Dose Response", "Single Factor Dropout", "Independent Replication", "None" ]
+
   NCCN_GUIDELINES = [
     "Acute Lymphoblastic Leukemia",
     "Acute Myeloid Leukemia",

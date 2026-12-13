@@ -19,6 +19,15 @@ module Types::Entities
     field :evidence_rating, Int, null: true,
       validates: { inclusion: { in: [ 1, 2, 3, 4, 5 ], allow_blank: true } }
     field :evidence_type, Types::EvidenceTypeType, null: false
+    # ERA's own axis - nullable so the inherited data model and existing clients are unaffected.
+    field :species, String, null: true,
+      description: "NCBI Taxonomy scientific name of the organism the intervention acted on."
+    field :tissue, String, null: true,
+      description: "UBERON label for the tissue or cell type, or \"whole organism\"."
+    field :age_group, Types::AgeGroupType, null: true,
+      description: "Age or state of the system: young, aged, progeroid, injury."
+    field :causal_test, Types::CausalTestType, null: true,
+      description: "Causal test the study performed, if any - rescue, dose response, factor dropout, replication."
     field :phenotypes, [ Types::Entities::PhenotypeType ], null: false
     field :source, Types::Entities::SourceType, null: false
     field :status, Types::EvidenceStatusType, null: false
