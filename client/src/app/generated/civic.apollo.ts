@@ -2516,6 +2516,10 @@ export type EvidenceItemEdge = {
 
 /** Fields on an EvidenceItem that curators may propose revisions to. */
 export type EvidenceItemFields = {
+  /** The age or state of the system studied. */
+  ageGroup: AgeGroup;
+  /** The causal test the study performed, if any. */
+  causalTest: CausalTest;
   /** The Evidence Items's description/summary text. */
   description: NullableStringInput;
   /** The ID of the disease (if applicable) for this EvidenceItem */
@@ -2536,10 +2540,14 @@ export type EvidenceItemFields = {
   significance: EvidenceSignificance;
   /** The ID of the Source from which this EvidenceItem was curated. */
   sourceId: Scalars['Int']['input'];
+  /** NCBI Taxonomy scientific name of the organism the intervention acted on. */
+  species: Scalars['String']['input'];
   /** List of IDs of CIViC Therapy entries for this EvidenceItem. An empty list indicates none. */
   therapyIds: Array<Scalars['Int']['input']>;
   /** Therapy interaction type for cases where more than one Therapy ID is provided. */
   therapyInteractionType: NullableTherapyInteractionTypeInput;
+  /** UBERON label for the tissue or cell type, or "whole organism" for organism-level endpoints. */
+  tissue: Scalars['String']['input'];
   /** The Variant Origin for this EvidenceItem. */
   variantOrigin: VariantOrigin;
 };

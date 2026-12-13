@@ -20377,6 +20377,38 @@
         "fields": null,
         "inputFields": [
           {
+            "name": "ageGroup",
+            "description": "The age or state of the system studied.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "AgeGroup",
+                "kind": "ENUM",
+                "ofType": null
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "causalTest",
+            "description": "The causal test the study performed, if any.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "CausalTest",
+                "kind": "ENUM",
+                "ofType": null
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "description",
             "description": "The Evidence Items's description/summary text.",
             "type": {
@@ -20545,6 +20577,22 @@
             "deprecationReason": null
           },
           {
+            "name": "species",
+            "description": "NCBI Taxonomy scientific name of the organism the intervention acted on.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "therapyIds",
             "description": "List of IDs of CIViC Therapy entries for this EvidenceItem. An empty list indicates none.",
             "type": {
@@ -20577,6 +20625,22 @@
               "ofType": {
                 "name": "NullableTherapyInteractionTypeInput",
                 "kind": "INPUT_OBJECT",
+                "ofType": null
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "tissue",
+            "description": "UBERON label for the tissue or cell type, or \"whole organism\" for organism-level endpoints.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
                 "ofType": null
               }
             },

@@ -3846,6 +3846,16 @@ Fields on an EvidenceItem that curators may propose revisions to.
 """
 input EvidenceItemFields {
   """
+  The age or state of the system studied.
+  """
+  ageGroup: AgeGroup!
+
+  """
+  The causal test the study performed, if any.
+  """
+  causalTest: CausalTest!
+
+  """
   The Evidence Items's description/summary text.
   """
   description: NullableStringInput!
@@ -3896,6 +3906,11 @@ input EvidenceItemFields {
   sourceId: Int!
 
   """
+  NCBI Taxonomy scientific name of the organism the intervention acted on.
+  """
+  species: String!
+
+  """
   List of IDs of CIViC Therapy entries for this EvidenceItem. An empty list indicates none.
   """
   therapyIds: [Int!]!
@@ -3904,6 +3919,11 @@ input EvidenceItemFields {
   Therapy interaction type for cases where more than one Therapy ID is provided.
   """
   therapyInteractionType: NullableTherapyInteractionTypeInput!
+
+  """
+  UBERON label for the tissue or cell type, or "whole organism" for organism-level endpoints.
+  """
+  tissue: String!
 
   """
   The Variant Origin for this EvidenceItem.
