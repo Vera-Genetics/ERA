@@ -1,0 +1,44 @@
+# Lu et al. 2020, Nature. The most cited paper in the field, and the only one so far with a
+# mechanistic dependency test: remove TET1 and TET2 and the benefit disappears.
+source:
+  type: PubMed
+  id: "33268865"
+
+feature:
+  type: Factor
+  name: OSK
+
+evidence:
+  - variant: "AAV2 intravitreal, continuous dox induction"
+    evidence_type: Functional
+    evidence_direction: Supports
+    significance: Gain of Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 5
+    species: Mus musculus
+    tissue: retina
+    age_group: Aged
+    causal_test: Rescue
+    statement: >-
+      Ectopic expression of Oct4, Sox2 and Klf4 in retinal ganglion cells of aged mice restored
+      youthful DNA methylation patterns and transcriptomes and reversed age-related vision loss.
+      The benefit required the DNA demethylases TET1 and TET2, which is the strongest causal test
+      reported in the in vivo partial reprogramming literature to date.
+
+  - variant: "AAV2 intravitreal, continuous dox induction"
+    evidence_type: Functional
+    evidence_direction: Supports
+    significance: Gain of Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 5
+    species: Mus musculus
+    tissue: optic nerve
+    age_group: Injury
+    causal_test: Rescue
+    statement: >-
+      OSK expression in retinal ganglion cells promoted axon regeneration after optic nerve crush
+      and reversed vision loss in a mouse model of glaucoma. As in the aged retina, the effect
+      depended on TET1 and TET2, placing the mechanism in active DNA demethylation rather than in
+      a general dedifferentiation response.

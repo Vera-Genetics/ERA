@@ -1,0 +1,26 @@
+# Hishida et al. 2022, Cell Reports. Hepatocyte-specific 4F.
+source:
+  type: PubMed
+  id: "35476977"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "hepatocyte-specific transient induction"
+    evidence_type: Functional
+    evidence_direction: Supports
+    significance: Gain of Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: liver
+    age_group: Injury
+    causal_test: Rescue
+    statement: >-
+      Transient hepatocyte-specific expression of the four Yamanaka factors partially
+      reprogrammed adult hepatocytes towards a progenitor state, increased proliferation and
+      changed chromatin accessibility, and enhanced liver regenerative capacity through a
+      topoisomerase 2-mediated mechanism, counteracting liver failure.

@@ -1,0 +1,31 @@
+# Chen et al. 2021, Science. Cardiomyocyte-specific OSKM.
+#
+# Held back until the vocabulary covers harm: the same paper reports that extended OSKM
+# expression in cardiomyocytes causes heart tumours. Under the inherited oncology significance
+# values there is no honest way to record that, so it is not here. See CURATION_QUEUE.md.
+source:
+  type: PubMed
+  id: "34554778"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "cardiomyocyte-specific transient induction"
+    evidence_type: Functional
+    evidence_direction: Supports
+    significance: Gain of Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: heart
+    age_group: Injury
+    causal_test: Rescue
+    statement: >-
+      Transient cardiomyocyte-specific OSKM expression induced adult cardiomyocytes to
+      dedifferentiate towards a fetal-like state and re-enter the cell cycle. Short-term
+      expression before and during myocardial infarction reduced myocardial damage and improved
+      cardiac function. The window matters: extended expression in the same model produced
+      cardiac tumours.

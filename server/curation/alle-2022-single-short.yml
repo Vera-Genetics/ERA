@@ -1,0 +1,33 @@
+# Alle et al. 2022, Aging Cell. A lifespan endpoint in wild-type mice from a single short
+# induction, which is a much weaker intervention than Ocampo's repeated cycling.
+#
+# Note for whoever reads this next: the Paine 2024 review files this paper among the negative
+# results. Its own abstract reports a 15% lifespan increase. The review is wrong, or is
+# describing a different experiment inside the paper. Read the full text before adding the
+# per-tissue items for kidney, spleen, skin and lung.
+source:
+  type: PubMed
+  id: "36251933"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "dox-inducible single short induction in early life"
+    evidence_type: Functional
+    evidence_direction: Supports
+    significance: Gain of Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: whole organism
+    age_group: Young
+    causal_test: None
+    statement: >-
+      A single short OSKM induction applied early in life prevented the deterioration of
+      musculoskeletal function and increased lifespan by 15 percent in wild-type mice, with
+      organ-specific age-related DNA methylation signatures rejuvenated by the treatment. The
+      intervention is a single early exposure rather than repeated cycling, so the effect
+      propagates long after the factors are gone.
