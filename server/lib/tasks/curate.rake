@@ -8,6 +8,11 @@
 #   bin/rails era:curate AS=username              # load everything not already loaded
 #   bin/rails era:curate AS=username DRY=1        # say what would happen, change nothing
 #   bin/rails era:curate AS=username ONLY=lu-2020 # one file
+#   bin/rails era:curate AS=username ORIGIN="Agent Proposed"   # whole batch's provenance
+#
+# Provenance comes from the file: each evidence entry may carry `origin:`, and ORIGIN= sets it
+# for everything in the run. A batch drafted by an agent must say so. Leave it out and the items
+# load as "Unspecified", with a warning - which is accurate, not a default worth relying on.
 #
 # Everything is submitted as the named user, exactly as if they had used the form, and lands in
 # 'submitted' state waiting for an editor. The task never accepts anything: the one-person-cannot-
@@ -29,6 +34,11 @@ namespace :era do
     dry = ENV["DRY"].present?
     only = ENV["ONLY"].presence
 
+    origin = ENV["ORIGIN"].presence
+    if origin && !Constants::CURATION_ORIGINS.include?(origin)
+      abort "ORIGIN must be one of: #{Constants::CURATION_ORIGINS.join(', ')}"
+    end
+
     dir = Rails.root.join("curation")
     files = Dir[dir.join("*.yml")].sort
     files = files.select { |f| File.basename(f).include?(only) } if only
@@ -48,7 +58,7 @@ namespace :era do
 
         doc.fetch("evidence").each do |entry|
           variant = Curation.find_or_create_variant(entry.fetch("variant"), feature: feature, user: user, dry: dry)
-          result = Curation.submit(entry, source: source, variant: variant, user: user, dry: dry)
+          result = Curation.submit(entry, source: source, variant: variant, user: user, dry: dry, origin: origin)
           case result
           in [ :loaded, eid ] then loaded += 1; puts "  EID#{eid}  #{entry['tissue']} / #{entry['age_group']}"
           in [ :skipped, why ] then skipped += 1; puts "  skipped: #{why}"
@@ -155,7 +165,22 @@ namespace :era do
       clock
     end
 
-    def submit(entry, source:, variant:, user:, dry:)
+    # ORIGIN= wins over the file so a whole batch can be marked in one go; the file wins over
+    # nothing. An unmarked item is Unspecified and says so out loud, because a column that
+    # silently defaults to "Human" is worse than no column at all.
+    def resolve_origin(entry, batch)
+      value = batch || entry["origin"]
+      if value.nil?
+        warn "  note: no origin given, recording as Unspecified"
+        return "Unspecified"
+      end
+      unless Constants::CURATION_ORIGINS.include?(value)
+        raise StandardError.new("origin #{value.inspect} is not one of #{Constants::CURATION_ORIGINS.join(', ')}")
+      end
+      value
+    end
+
+    def submit(entry, source:, variant:, user:, dry:, origin: nil)
       label = "#{entry['tissue']} / #{entry['age_group']}"
       return [ :dry, label ] if dry
 
@@ -177,11 +202,12 @@ namespace :era do
         age_group: entry.fetch("age_group"),
         causal_test: entry.fetch("causal_test"),
         clock_id: find_clock(entry["clock"])&.id,
+        curation_origin: resolve_origin(entry, origin),
       }
 
       # The same duplicate rule the form applies, checked here so a re-run is a no-op rather
       # than a wall of validation errors.
-      duplicate = EvidenceItem.where(attrs.except(:description, :rating))
+      duplicate = EvidenceItem.where(attrs.except(:description, :rating, :curation_origin))
         .where(status: [ "submitted", "accepted" ]).first
       return [ :skipped, "EID#{duplicate.id} already covers #{label}" ] if duplicate
 

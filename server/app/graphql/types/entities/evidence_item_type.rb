@@ -28,6 +28,8 @@ module Types::Entities
       description: "Age or state of the system: young, aged, progeroid, injury."
     field :causal_test, Types::CausalTestType, null: true,
       description: "Causal test the study performed, if any - rescue, dose response, factor dropout, replication."
+    field :curation_origin, Types::CurationOriginType, null: false,
+      description: "Where this statement came from: a person, a person with machine help, or a model proposing from the literature. Recorded at submission; it is not evidence about the underlying study, only about how this row was written."
     field :clock, Types::Entities::ClockType, null: true,
       description: "For Molecular evidence, the ageing clock the claim rests on. Null on every other evidence type."
     field :phenotypes, [ Types::Entities::PhenotypeType ], null: false
