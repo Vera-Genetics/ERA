@@ -238,6 +238,41 @@ They are entities, not claims: a therapy asserts nothing by itself, needs no sou
 reviewer. Keeping the tasks apart stops a product name from arriving through the same door as a
 result.
 
+## Effect size
+
+How much, not only which way.
+
+CIViC's vocabulary is categorical because in oncology "sensitive to this drug" is the whole
+claim. Ageing is not like that. A clock that moves three months and a clock that moves eighteen
+are the same row without this field, and the most obvious question in the field — *how much
+younger?* — is answerable only by reading the statements one by one.
+
+```yaml
+effect:
+  value: 24.5
+  unit: Percent
+  ci: [12.0, 38.0]
+```
+
+Units: `Percent`, `Percentage Points`, `Days`, `Weeks`, `Months`, `Years`, `Fold Change`. The
+list is short on purpose — a long list of units is a long list of ways for two comparable results
+to end up incomparable. Prefer `Percent` for anything relative. `Percentage Points` is for the
+absolute gap between two percentages: survival going from 40% to 65% is 25 percentage points, not
+a 62% improvement, and reporting it as the latter is one of the easier ways to mislead by
+accident.
+
+**All of it is optional, and that matters.** Many papers report "significantly extended" and no
+number. An atlas that demanded a magnitude would get invented ones. A missing effect size is a
+fact about the paper, and it is recorded as absent rather than guessed.
+
+Three rules the server enforces: a number needs a unit, a unit needs a number, and a confidence
+interval needs both bounds and must contain its own estimate. The last one catches transcription
+errors, which are cheap to spot here and expensive to find later, when checking means reopening
+the paper.
+
+The magnitude is **not** part of the duplicate check. What makes a claim the same claim is what
+it is about — the intervention, the tissue, the state, the type — not the number that came out.
+
 ## `curation_origin`
 
 Every Evidence Item records where its statement came from. Four values:
