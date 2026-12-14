@@ -165,6 +165,31 @@ namespace :era do
       clock
     end
 
+    # effect:
+    #   value: 24.5
+    #   unit: Percent
+    #   ci: [12.0, 38.0]
+    #
+    # All of it optional. A paper that reports "significantly extended" and no number gets no
+    # magnitude, and that absence is a fact about the paper rather than a hole in the row.
+    def effect_attrs(effect)
+      return {} if effect.nil?
+      unit = effect["unit"]
+      unless Constants::EFFECT_UNITS.include?(unit)
+        raise StandardError.new("effect unit #{unit.inspect} is not one of #{Constants::EFFECT_UNITS.join(', ')}")
+      end
+      ci = effect["ci"]
+      if ci && ci.size != 2
+        raise StandardError.new("effect ci must be two numbers, got #{ci.inspect}")
+      end
+      {
+        effect_size: effect.fetch("value"),
+        effect_unit: unit,
+        effect_ci_low: ci&.first,
+        effect_ci_high: ci&.last,
+      }
+    end
+
     # ORIGIN= wins over the file so a whole batch can be marked in one go; the file wins over
     # nothing. An unmarked item is Unspecified and says so out loud, because a column that
     # silently defaults to "Human" is worse than no column at all.
@@ -203,11 +228,12 @@ namespace :era do
         causal_test: entry.fetch("causal_test"),
         clock_id: find_clock(entry["clock"])&.id,
         curation_origin: resolve_origin(entry, origin),
-      }
+      }.merge(effect_attrs(entry["effect"]))
 
       # The same duplicate rule the form applies, checked here so a re-run is a no-op rather
       # than a wall of validation errors.
-      duplicate = EvidenceItem.where(attrs.except(:description, :rating, :curation_origin))
+      duplicate = EvidenceItem.where(attrs.except(:description, :rating, :curation_origin,
+        :effect_size, :effect_unit, :effect_ci_low, :effect_ci_high))
         .where(status: [ "submitted", "accepted" ]).first
       return [ :skipped, "EID#{duplicate.id} already covers #{label}" ] if duplicate
 
