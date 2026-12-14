@@ -12,6 +12,172 @@
           <nz-space
             nzDirection="vertical"
             style="width: 100%">
+            <nz-row *nzSpaceItem>
+              <nz-col [nzSpan]="24">
+                <nz-card
+                  nzType="inner"
+                  nzTitle="The ERA data model"
+                  style="width: 100%">
+                  <p>
+                    ERA keeps CIViC's entity graph intact and adds its own axes
+                    on top, so the fork keeps merging cleanly. The chain is five
+                    links:
+                  </p>
+                  <p>
+                    <code
+                      >Feature &rarr; Variant &rarr; Molecular Profile &rarr;
+                      Evidence Item &rarr; Source</code
+                    >
+                  </p>
+                  <ul>
+                    <li>
+                      <b>Feature</b> &mdash; the intervention itself:
+                      <code>OSK</code>, <code>OSKM</code>,
+                      <code>Chemical reprogramming cocktail</code>.
+                    </li>
+                    <li>
+                      <b>Variant</b> &mdash; the concrete regime: delivery
+                      vehicle, cyclic or continuous, pulse length, number of
+                      cycles, dose.
+                    </li>
+                    <li>
+                      <b>Molecular Profile</b> &mdash; combinations of Variants
+                      joined by AND and OR, with mutual exclusivity expressed by
+                      NOT: <i>OSK via AAV2 <b>AND NOT</b> c-Myc</i>.
+                    </li>
+                    <li>
+                      <b>Evidence Item</b> &mdash; one claim, from one paper,
+                      about one tissue in one state.
+                    </li>
+                    <li>
+                      <b>Source</b> &mdash; the paper, by PubMed ID, or an ASCO
+                      abstract.
+                    </li>
+                  </ul>
+                  <p>
+                    <b>Feature and Variant are separate on purpose.</b> More than
+                    roughly two days of continuous Yamanaka-factor expression can
+                    kill a mouse, while cyclic protocols do not. That is a
+                    difference in kind between two Evidence Items with the same
+                    factors in the same animal, and folding the regime into the
+                    factor set would make it invisible.
+                  </p>
+                  <p>
+                    Two of CIViC's entities are used differently here.
+                    <b>Disease</b> is unused: ageing is not a Disease Ontology
+                    term, and requiring one would make every curator invent a
+                    label. <b>Therapy</b> is optional and never required &mdash;
+                    it names a clinical candidate when a study administered one,
+                    such as <code>ER-100</code>, and most reprogramming evidence
+                    tests a construct nobody has named.
+                  </p>
+                </nz-card>
+              </nz-col>
+            </nz-row>
+            <nz-row *nzSpaceItem>
+              <nz-col [nzSpan]="24">
+                <nz-card
+                  nzType="inner"
+                  nzTitle="What an Evidence Item records"
+                  style="width: 100%">
+                  <p>
+                    Beyond the fields ERA inherits, every Evidence Item carries
+                    the axes this atlas exists to make searchable:
+                  </p>
+                  <ul>
+                    <li>
+                      <b>Species and tissue</b> &mdash; NCBI Taxonomy and UBERON
+                      labels.
+                    </li>
+                    <li>
+                      <b>Age group</b> &mdash; the state of the system the
+                      intervention acted on: Young, Aged, Progeroid, Injury,
+                      Mixed, N/A.
+                    </li>
+                    <li>
+                      <b>Causal test</b> &mdash; how hard causality was tested:
+                      Rescue, Dose Response, Single Factor Dropout, Independent
+                      Replication, or None. Cataloguing a molecular change is not
+                      the same as showing it causes anything, and
+                      <i>None</i> is a common and legitimate answer.
+                    </li>
+                    <li>
+                      <b>Effect size</b> &mdash; how large the effect was, with
+                      its unit and confidence interval. Optional: many papers
+                      report a direction and no number, and a missing magnitude
+                      is a fact about the paper rather than a hole in the row.
+                    </li>
+                    <li>
+                      <b>Clock</b> &mdash; which epigenetic clock a molecular
+                      result was read with. Required on every Molecular item and
+                      forbidden on the rest. "Biological age went down" is the
+                      sentence this atlas exists to stop accepting at face value.
+                    </li>
+                    <li>
+                      <b>Curation origin</b> &mdash; whether a person, a person
+                      with machine help, or a model drafted the statement. ERA is
+                      curated with machine help; this is the field that says so,
+                      per item.
+                    </li>
+                  </ul>
+                </nz-card>
+              </nz-col>
+            </nz-row>
+            <nz-row *nzSpaceItem>
+              <nz-col [nzSpan]="24">
+                <nz-card
+                  nzType="inner"
+                  nzTitle="Evidence types, and why there are four"
+                  style="width: 100%">
+                  <p>
+                    CIViC's six clinical types are replaced by four, each with
+                    its own allowed significances:
+                  </p>
+                  <ul>
+                    <li>
+                      <b>Longevity</b> &mdash; Extended Lifespan, Shortened
+                      Lifespan, No Change.
+                    </li>
+                    <li>
+                      <b>Physiology</b> &mdash; Improved Function, Impaired
+                      Function, No Change.
+                    </li>
+                    <li>
+                      <b>Molecular</b> &mdash; Younger Profile, Older Profile, No
+                      Change.
+                    </li>
+                    <li>
+                      <b>Safety</b> &mdash; Tumorigenic, Toxic, Lethal, No
+                      Adverse Effect.
+                    </li>
+                  </ul>
+                  <p>
+                    Safety exists because nothing in CIViC's vocabulary can say
+                    that an intervention killed the animals.
+                    <b>No Change</b> exists so that a null result is publishable
+                    here. Both are the point: an atlas that records only
+                    successes is a brochure, and in this field the harms are
+                    exactly what a reader needs.
+                  </p>
+                  <p>
+                    An Evidence Item is submitted by one person and accepted by a
+                    different one. The server refuses to let anyone accept their
+                    own submission, which is what makes agent-assisted curation
+                    safe: an agent can propose and can never accept.
+                  </p>
+                  <p>
+                    The full guide &mdash; what goes in each field, where the
+                    model does not fit, and how evidence is loaded from YAML
+                    &mdash; is in
+                    <a
+                      href="https://github.com/Vera-Genetics/ERA/blob/main/CURATION.md"
+                      target="_blank"
+                      >CURATION.md</a
+                    >.
+                  </p>
+                </nz-card>
+              </nz-col>
+            </nz-row>
             <nz-row
               [nzGutter]="24"
               *nzSpaceItem>
@@ -29,13 +195,8 @@
                     relevance of specific interventions.
                   </p>
                   <p>
-                    For more on ERA's data model and how it adapts CIViC's,
-                    see the
-                    <a
-                      href="https://github.com/Vera-Genetics/ERA#readme"
-                      target="_blank"
-                      >project README</a
-                    >.
+                    ERA's data model, and how it adapts CIViC's, is described
+                    above on this page.
                   </p>
                 </nz-card>
               </nz-col>

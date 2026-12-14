@@ -30,6 +30,13 @@ module Types::Entities
       description: "Causal test the study performed, if any - rescue, dose response, factor dropout, replication."
     field :curation_origin, Types::CurationOriginType, null: false,
       description: "Where this statement came from: a person, a person with machine help, or a model proposing from the literature. Recorded at submission; it is not evidence about the underlying study, only about how this row was written."
+    field :relations, [ Types::Entities::EvidenceItemRelationType ], null: false,
+      description: "What this item says about other evidence: what it replicates, contradicts or supersedes."
+    field :inverse_relations, [ Types::Entities::EvidenceItemRelationType ], null: false,
+      description: "What other evidence says about this item. An empty list here is itself a finding: nobody has replicated it."
+    field :replication_count, Int, null: false,
+      description: "How many other Evidence Items independently replicate this one. Zero for most of this literature."
+
     field :effect_size, Float, null: true,
       description: "How large the effect was, in effectUnit. Null when the paper reported a direction and no number, which is common and is itself worth knowing."
     field :effect_unit, Types::EffectUnitType, null: true,
@@ -50,6 +57,10 @@ module Types::Entities
     field :acceptance_event, Types::Entities::EventType, null: true
     field :rejection_event, Types::Entities::EventType, null: true
     field :assertions, [ Types::Entities::AssertionType ], null: false
+
+    def replication_count
+      object.inverse_relations.count { |r| r.relation == "Replicates" }
+    end
 
     def disease
       Loaders::RecordLoader.for(Disease).load(object.disease_id)
