@@ -1,0 +1,55 @@
+# de Lazaro et al. 2019, Molecular Therapy Methods & Clinical Development. Plasmid DNA, no virus,
+# no transgenic animal - injected straight into the gastrocnemius.
+#
+# Worth its place for the delivery route alone. Every other item in the atlas needs a transgenic
+# mouse or a virus; this one needs a syringe. If partial reprogramming ever reaches a clinic,
+# the route will matter as much as the factors.
+#
+# TO CURATE: the full text reports that the increase in tetanic force did not reach significance.
+# A functional null that large belongs in the atlas, but the abstract does not carry it, so it
+# waits until someone reads the paper rather than being inferred from a review.
+source:
+  type: PubMed
+  id: "30470628"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "intramuscular plasmid DNA, non-viral"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 3
+    species: Mus musculus
+    tissue: skeletal muscle
+    age_group: Injury
+    causal_test: "None"
+    statement: >-
+      A localised intramuscular injection of plasmid DNA encoding OSKM, given seven days after
+      surgical sectioning of the medial head of the gastrocnemius, accelerated the appearance of
+      centronucleated myofibers and reduced fibrosis. Pluripotency genes Nanog, Ecat1 and Rex1
+      and the early myogenic gene Pax3 were upregulated, and marker-positive mononucleated cells
+      appeared in clusters between myofibers and proliferated only transiently. The endpoints
+      here are histological. The authors' own conclusion is that work remains before the
+      regeneration is functionally meaningful.
+
+  - variant: "intramuscular plasmid DNA, non-viral"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: "No Adverse Effect"
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: skeletal muscle
+    age_group: "N/A"
+    causal_test: "None"
+    statement: >-
+      No dysplasia or tumorigenesis was observed for at least 120 days after intramuscular pOKSM
+      administration, across several mouse strains. The stated follow-up window and the use of
+      more than one strain make this a stronger negative safety result than most in the atlas,
+      and the transient, non-integrating delivery is the plausible reason for it.
