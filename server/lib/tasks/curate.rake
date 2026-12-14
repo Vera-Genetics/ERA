@@ -70,6 +70,13 @@ namespace :era do
 
   # Namespaced away from the task body so each step reads as one idea.
   module Curation
+    FEATURE_TYPES = {
+      "Gene" => Features::Gene,
+      "Factor" => Features::Factor,
+      "Fusion" => Features::Fusion,
+      "Region" => Features::Region,
+    }.freeze
+
     module_function
 
     def find_or_create_source(spec, dry:)
@@ -102,11 +109,17 @@ namespace :era do
 
       return Feature.new(name: name) if dry
 
+      # Actions::CreateFeature calls .new on what it is given, so it wants the class. A fixed
+      # list rather than constantize: a YAML file should not be able to name any class in the
+      # application and have it instantiated.
+      klass = FEATURE_TYPES[type]
+      raise StandardError.new("Unknown feature type #{type}. One of: #{FEATURE_TYPES.keys.join(', ')}") if klass.nil?
+
       cmd = Activities::CreateFeature.new(
         originating_user: user,
         organization_id: nil,
         feature_name: name,
-        feature_instance_type: type
+        feature_instance_type: klass
       )
       cmd.perform
       raise StandardError.new(cmd.errors.join(", ")) unless cmd.succeeded?
