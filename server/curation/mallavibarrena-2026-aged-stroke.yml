@@ -1,0 +1,41 @@
+# Mallavibarrena et al. 2026, Aging Cell. Cyclic OSKM in AGED mice, then permanent middle
+# cerebral artery occlusion.
+#
+# The pair to EID26: Seo 2016 did ischaemia in young animals, this does it in old ones. Ageing is
+# the strongest risk factor for stroke and is associated with worse recovery, so the aged result
+# is the one that matters clinically and the young one is the easier experiment.
+#
+# NOTE ON THE AGE AXIS: these animals are aged AND injured, and age_group holds one value. Filed
+# under Injury to sit beside the other ischaemia models, with the age stated in full in the
+# statement. This is the second clear case for making age_group multi-valued; see also the
+# tauopathy entry, which is neither.
+source:
+  type: PubMed
+  id: "42924487"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "cyclic Rosa26 Tet-ON induction"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: brain
+    age_group: Injury
+    causal_test: "None"
+    statement: >-
+      In aged mice, short-term cyclic OSKM expression before permanent middle cerebral artery
+      occlusion produced a significantly smaller damaged area at 48 hours, with better
+      neurological scores and better tightrope performance. Myelin integrity was preserved,
+      with stable MAG and MBP expression where wild-type animals showed pronounced
+      demyelination, and OSKM animals had more total oligodendrocytes and oligodendrocyte
+      precursors, preserved neuronal density and less astrocytic activation. Microglial
+      responses were comparable. Note that the factors were induced BEFORE the ischaemia: this
+      is evidence of conferred resilience, not of repair after the fact, and the two are
+      different claims with different clinical uses.
