@@ -220,6 +220,13 @@ the field rather than a gap in the data: the Phase 1 interim results have been r
 company, not published, and ERA cites PubMed and ASCO. There is no source, so there is no claim.
 When the trial publishes, the evidence has somewhere to go.
 
+A tracked therapy is visible on `/therapies/home` with an evidence count of zero. CIViC's browse
+view hides therapies with no evidence, which is right in a database where that means somebody
+mistyped something, and wrong here where it means the field has not published yet. The therapies
+table also holds CIViC's full NCIt dictionary — twelve thousand oncology agents — so showing
+every therapy without evidence is not an option either. `therapies.tracked` is the opt-in, set by
+`era:clinical` for the handful ERA follows.
+
 Therapies and trials are registered with their own task, not through `era:curate`:
 
 ```
