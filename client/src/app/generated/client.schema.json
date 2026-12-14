@@ -11324,6 +11324,142 @@
       },
       {
         "kind": "OBJECT",
+        "name": "Clock",
+        "description": "An epigenetic or transcriptomic ageing clock, identified by model, version and platform.",
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "description",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "displayName",
+            "description": "Model, version and platform together, as CURATION.md asks curators to cite a clock.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "evidenceItemCount",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Int",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "id",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Int",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "name",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "platform",
+            "description": "The assay the model was trained or read on. The same model on 450K and on EPICv2 does not give the same answer.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "species",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "url",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "version",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
         "name": "Coi",
         "description": null,
         "isOneOf": null,
@@ -15107,6 +15243,42 @@
           {
             "name": "FACTOR",
             "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "CurationOrigin",
+        "description": null,
+        "isOneOf": null,
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "AGENT_ASSISTED",
+            "description": "A person read the source and wrote the statement with machine help.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AGENT_PROPOSED",
+            "description": "A model drafted the statement from the literature. A human reviewed it before\nsubmission, but may not have read the full text.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "HUMAN",
+            "description": "A person read the source and wrote the statement.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UNSPECIFIED",
+            "description": "Curated before ERA recorded provenance. Not a claim that a human wrote it.",
             "isDeprecated": false,
             "deprecationReason": null
           }
@@ -19185,6 +19357,18 @@
             "deprecationReason": null
           },
           {
+            "name": "clock",
+            "description": "For Molecular evidence, the ageing clock the claim rests on. Null on every other evidence type.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Clock",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "comments",
             "description": "List and filter comments.",
             "args": [
@@ -19303,6 +19487,22 @@
               "ofType": {
                 "name": "CommentConnection",
                 "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "curationOrigin",
+            "description": "Where this statement came from: a person, a person with machine help, or a\nmodel proposing from the literature. Recorded at submission; it is not\nevidence about the underlying study, only about how this row was written.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "CurationOrigin",
+                "kind": "ENUM",
                 "ofType": null
               }
             },
@@ -20409,6 +20609,18 @@
             "deprecationReason": null
           },
           {
+            "name": "clockId",
+            "description": "The ageing clock this Molecular evidence rests on. Required for Molecular evidence, forbidden otherwise.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "description",
             "description": "The Evidence Items's description/summary text.",
             "type": {
@@ -21297,7 +21509,31 @@
             "deprecationReason": null
           },
           {
+            "name": "EXTENDED_LIFESPAN",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "GAIN_OF_FUNCTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "IMPAIRED_FUNCTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "IMPROVED_FUNCTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "LETHAL",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -21340,6 +21576,24 @@
           },
           {
             "name": "NEOMORPHIC",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "NO_ADVERSE_EFFECT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "NO_CHANGE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "OLDER_PROFILE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -21399,6 +21653,24 @@
             "deprecationReason": null
           },
           {
+            "name": "SHORTENED_LIFESPAN",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "TOXIC",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "TUMORIGENIC",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "UNALTERED_FUNCTION",
             "description": null,
             "isDeprecated": false,
@@ -21412,6 +21684,12 @@
           },
           {
             "name": "UNKNOWN",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "YOUNGER_PROFILE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -21717,7 +21995,25 @@
             "deprecationReason": null
           },
           {
+            "name": "LONGEVITY",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "MOLECULAR",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "ONCOGENIC",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PHYSIOLOGY",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -21736,6 +22032,12 @@
           },
           {
             "name": "PROGNOSTIC",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SAFETY",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -48245,6 +48547,18 @@
                 "deprecationReason": null
               },
               {
+                "name": "ageGroup",
+                "description": "Filtering on the state of the system: young, aged, progeroid, injured.",
+                "type": {
+                  "kind": "ENUM",
+                  "name": "AgeGroup",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              },
+              {
                 "name": "assertionId",
                 "description": "Exact match filtering on the ID of the assertion.",
                 "type": {
@@ -48262,6 +48576,18 @@
                 "type": {
                   "kind": "SCALAR",
                   "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              },
+              {
+                "name": "causalTest",
+                "description": "Filtering on how hard causality was tested.",
+                "type": {
+                  "kind": "ENUM",
+                  "name": "CausalTest",
                   "ofType": null
                 },
                 "defaultValue": null,
@@ -48505,6 +48831,18 @@
                 "deprecationReason": null
               },
               {
+                "name": "species",
+                "description": "Substring filtering on the species scientific name.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              },
+              {
                 "name": "status",
                 "description": "Filtering on the evidence status.",
                 "type": {
@@ -48531,6 +48869,18 @@
               {
                 "name": "therapyName",
                 "description": "Substring filtering on therapy name.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              },
+              {
+                "name": "tissue",
+                "description": "Substring filtering on the tissue the result was measured in.",
                 "type": {
                   "kind": "SCALAR",
                   "name": "String",

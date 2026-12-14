@@ -1380,6 +1380,22 @@ export type ClinvarInput = {
   notApplicable?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
+/** An epigenetic or transcriptomic ageing clock, identified by model, version and platform. */
+export type Clock = {
+  __typename: 'Clock';
+  description?: Maybe<Scalars['String']['output']>;
+  /** Model, version and platform together, as CURATION.md asks curators to cite a clock. */
+  displayName: Scalars['String']['output'];
+  evidenceItemCount: Scalars['Int']['output'];
+  id: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  /** The assay the model was trained or read on. The same model on 450K and on EPICv2 does not give the same answer. */
+  platform?: Maybe<Scalars['String']['output']>;
+  species?: Maybe<Scalars['String']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
+  version?: Maybe<Scalars['String']['output']>;
+};
+
 export type Coi = {
   __typename: 'Coi';
   coiPresent: Scalars['Boolean']['output'];
@@ -1865,6 +1881,20 @@ export type CreateVariantPayload = {
 /** Enum representing Feature types that can be user-created */
 export enum CreateableFeatureTypes {
   Factor = 'FACTOR'
+}
+
+export enum CurationOrigin {
+  /** A person read the source and wrote the statement with machine help. */
+  AgentAssisted = 'AGENT_ASSISTED',
+  /**
+   * A model drafted the statement from the literature. A human reviewed it before
+   * submission, but may not have read the full text.
+   */
+  AgentProposed = 'AGENT_PROPOSED',
+  /** A person read the source and wrote the statement. */
+  Human = 'HUMAN',
+  /** Curated before ERA recorded provenance. Not a claim that a human wrote it. */
+  Unspecified = 'UNSPECIFIED'
 }
 
 export type CytogeneticCoordinate = {
@@ -2395,8 +2425,16 @@ export type EvidenceItem = Commentable & EventOriginObject & EventSubject & Flag
   assertions: Array<Assertion>;
   /** Causal test the study performed, if any - rescue, dose response, factor dropout, replication. */
   causalTest?: Maybe<CausalTest>;
+  /** For Molecular evidence, the ageing clock the claim rests on. Null on every other evidence type. */
+  clock?: Maybe<Clock>;
   /** List and filter comments. */
   comments: CommentConnection;
+  /**
+   * Where this statement came from: a person, a person with machine help, or a
+   * model proposing from the literature. Recorded at submission; it is not
+   * evidence about the underlying study, only about how this row was written.
+   */
+  curationOrigin: CurationOrigin;
   description: Scalars['String']['output'];
   descriptionReplaceEidWithSource: Scalars['String']['output'];
   descriptionWithNames: Scalars['String']['output'];
@@ -2520,6 +2558,8 @@ export type EvidenceItemFields = {
   ageGroup: AgeGroup;
   /** The causal test the study performed, if any. */
   causalTest: CausalTest;
+  /** The ageing clock this Molecular evidence rests on. Required for Molecular evidence, forbidden otherwise. */
+  clockId?: InputMaybe<Scalars['Int']['input']>;
   /** The Evidence Items's description/summary text. */
   description: NullableStringInput;
   /** The ID of the disease (if applicable) for this EvidenceItem */
@@ -2616,7 +2656,11 @@ export enum EvidenceSignificance {
   Benign = 'BENIGN',
   BetterOutcome = 'BETTER_OUTCOME',
   DominantNegative = 'DOMINANT_NEGATIVE',
+  ExtendedLifespan = 'EXTENDED_LIFESPAN',
   GainOfFunction = 'GAIN_OF_FUNCTION',
+  ImpairedFunction = 'IMPAIRED_FUNCTION',
+  ImprovedFunction = 'IMPROVED_FUNCTION',
+  Lethal = 'LETHAL',
   LikelyBenign = 'LIKELY_BENIGN',
   /** Likely Oncogenic */
   LikelyOncogenic = 'LIKELY_ONCOGENIC',
@@ -2625,6 +2669,9 @@ export enum EvidenceSignificance {
   Na = 'NA',
   Negative = 'NEGATIVE',
   Neomorphic = 'NEOMORPHIC',
+  NoAdverseEffect = 'NO_ADVERSE_EFFECT',
+  NoChange = 'NO_CHANGE',
+  OlderProfile = 'OLDER_PROFILE',
   Oncogenicity = 'ONCOGENICITY',
   Pathogenic = 'PATHOGENIC',
   PoorOutcome = 'POOR_OUTCOME',
@@ -2634,9 +2681,13 @@ export enum EvidenceSignificance {
   ReducedSensitivity = 'REDUCED_SENSITIVITY',
   Resistance = 'RESISTANCE',
   Sensitivityresponse = 'SENSITIVITYRESPONSE',
+  ShortenedLifespan = 'SHORTENED_LIFESPAN',
+  Toxic = 'TOXIC',
+  Tumorigenic = 'TUMORIGENIC',
   UnalteredFunction = 'UNALTERED_FUNCTION',
   UncertainSignificance = 'UNCERTAIN_SIGNIFICANCE',
-  Unknown = 'UNKNOWN'
+  Unknown = 'UNKNOWN',
+  YoungerProfile = 'YOUNGER_PROFILE'
 }
 
 export type EvidenceSignificanceTypeSearchInput = {
@@ -2686,10 +2737,14 @@ export type EvidenceStatusTypeSearchInput = {
 export enum EvidenceType {
   Diagnostic = 'DIAGNOSTIC',
   Functional = 'FUNCTIONAL',
+  Longevity = 'LONGEVITY',
+  Molecular = 'MOLECULAR',
   Oncogenic = 'ONCOGENIC',
+  Physiology = 'PHYSIOLOGY',
   Predictive = 'PREDICTIVE',
   Predisposing = 'PREDISPOSING',
-  Prognostic = 'PROGNOSTIC'
+  Prognostic = 'PROGNOSTIC',
+  Safety = 'SAFETY'
 }
 
 export type EvidenceTypeTypeSearchInput = {
@@ -6108,8 +6163,10 @@ export type QueryEvidenceItemArgs = {
 
 export type QueryEvidenceItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
+  ageGroup?: InputMaybe<AgeGroup>;
   assertionId?: InputMaybe<Scalars['Int']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
+  causalTest?: InputMaybe<CausalTest>;
   clinicalTrialId?: InputMaybe<Scalars['Int']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   diseaseId?: InputMaybe<Scalars['Int']['input']>;
@@ -6129,9 +6186,11 @@ export type QueryEvidenceItemsArgs = {
   significance?: InputMaybe<EvidenceSignificance>;
   sortBy?: InputMaybe<EvidenceSort>;
   sourceId?: InputMaybe<Scalars['Int']['input']>;
+  species?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<EvidenceStatusFilter>;
   therapyId?: InputMaybe<Scalars['Int']['input']>;
   therapyName?: InputMaybe<Scalars['String']['input']>;
+  tissue?: InputMaybe<Scalars['String']['input']>;
   userId?: InputMaybe<Scalars['Int']['input']>;
   variantId?: InputMaybe<Scalars['Int']['input']>;
   variantOrigin?: InputMaybe<VariantOrigin>;
@@ -9854,12 +9913,15 @@ export type EvidenceBrowseQueryVariables = Exact<{
   clinicalTrialId?: InputMaybe<Scalars['Int']['input']>;
   molecularProfileName?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<EvidenceStatusFilter>;
+  tissue?: InputMaybe<Scalars['String']['input']>;
+  ageGroup?: InputMaybe<AgeGroup>;
+  causalTest?: InputMaybe<CausalTest>;
 }>;
 
 
-export type EvidenceBrowseQuery = { __typename: 'Query', evidenceItems: { __typename: 'EvidenceItemConnection', totalCount: number, pageInfo: { __typename: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: string | undefined, endCursor?: string | undefined }, edges: Array<{ __typename: 'EvidenceItemEdge', cursor: string, node?: { __typename: 'EvidenceItem', id: number, name: string, link: string, status: EvidenceStatus, flagged: boolean, therapyInteractionType?: TherapyInteraction | undefined, description: string, evidenceType: EvidenceType, evidenceDirection: EvidenceDirection, evidenceLevel: EvidenceLevel, evidenceRating?: number | undefined, significance: EvidenceSignificance, variantOrigin: VariantOrigin, disease?: { __typename: 'Disease', id: number, name: string, link: string, deprecated: boolean } | undefined, therapies: Array<{ __typename: 'Therapy', id: number, name: string, link: string, deprecated: boolean }>, molecularProfile: { __typename: 'MolecularProfile', id: number, name: string, link: string, deprecated: boolean, parsedName: Array<{ __typename: 'Feature', id: number, name: string, link: string, deprecated: boolean, flagged: boolean } | { __typename: 'MolecularProfileTextSegment', text: string } | { __typename: 'Variant', id: number, name: string, link: string, deprecated: boolean, flagged: boolean }> } } | undefined }> } };
+export type EvidenceBrowseQuery = { __typename: 'Query', evidenceItems: { __typename: 'EvidenceItemConnection', totalCount: number, pageInfo: { __typename: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: string | undefined, endCursor?: string | undefined }, edges: Array<{ __typename: 'EvidenceItemEdge', cursor: string, node?: { __typename: 'EvidenceItem', id: number, name: string, link: string, status: EvidenceStatus, flagged: boolean, therapyInteractionType?: TherapyInteraction | undefined, description: string, evidenceType: EvidenceType, evidenceDirection: EvidenceDirection, evidenceLevel: EvidenceLevel, evidenceRating?: number | undefined, significance: EvidenceSignificance, variantOrigin: VariantOrigin, tissue?: string | undefined, ageGroup?: AgeGroup | undefined, causalTest?: CausalTest | undefined, disease?: { __typename: 'Disease', id: number, name: string, link: string, deprecated: boolean } | undefined, therapies: Array<{ __typename: 'Therapy', id: number, name: string, link: string, deprecated: boolean }>, molecularProfile: { __typename: 'MolecularProfile', id: number, name: string, link: string, deprecated: boolean, parsedName: Array<{ __typename: 'Feature', id: number, name: string, link: string, deprecated: boolean, flagged: boolean } | { __typename: 'MolecularProfileTextSegment', text: string } | { __typename: 'Variant', id: number, name: string, link: string, deprecated: boolean, flagged: boolean }> } } | undefined }> } };
 
-export type EvidenceGridFieldsFragment = { __typename: 'EvidenceItem', id: number, name: string, link: string, status: EvidenceStatus, flagged: boolean, therapyInteractionType?: TherapyInteraction | undefined, description: string, evidenceType: EvidenceType, evidenceDirection: EvidenceDirection, evidenceLevel: EvidenceLevel, evidenceRating?: number | undefined, significance: EvidenceSignificance, variantOrigin: VariantOrigin, disease?: { __typename: 'Disease', id: number, name: string, link: string, deprecated: boolean } | undefined, therapies: Array<{ __typename: 'Therapy', id: number, name: string, link: string, deprecated: boolean }>, molecularProfile: { __typename: 'MolecularProfile', id: number, name: string, link: string, deprecated: boolean, parsedName: Array<{ __typename: 'Feature', id: number, name: string, link: string, deprecated: boolean, flagged: boolean } | { __typename: 'MolecularProfileTextSegment', text: string } | { __typename: 'Variant', id: number, name: string, link: string, deprecated: boolean, flagged: boolean }> } };
+export type EvidenceGridFieldsFragment = { __typename: 'EvidenceItem', id: number, name: string, link: string, status: EvidenceStatus, flagged: boolean, therapyInteractionType?: TherapyInteraction | undefined, description: string, evidenceType: EvidenceType, evidenceDirection: EvidenceDirection, evidenceLevel: EvidenceLevel, evidenceRating?: number | undefined, significance: EvidenceSignificance, variantOrigin: VariantOrigin, tissue?: string | undefined, ageGroup?: AgeGroup | undefined, causalTest?: CausalTest | undefined, disease?: { __typename: 'Disease', id: number, name: string, link: string, deprecated: boolean } | undefined, therapies: Array<{ __typename: 'Therapy', id: number, name: string, link: string, deprecated: boolean }>, molecularProfile: { __typename: 'MolecularProfile', id: number, name: string, link: string, deprecated: boolean, parsedName: Array<{ __typename: 'Feature', id: number, name: string, link: string, deprecated: boolean, flagged: boolean } | { __typename: 'MolecularProfileTextSegment', text: string } | { __typename: 'Variant', id: number, name: string, link: string, deprecated: boolean, flagged: boolean }> } };
 
 export type FeaturePopoverQueryVariables = Exact<{
   featureId: Scalars['Int']['input'];
@@ -13217,6 +13279,9 @@ export const EvidenceGridFieldsFragmentDoc = gql`
   evidenceRating
   significance
   variantOrigin
+  tissue
+  ageGroup
+  causalTest
 }
     ${MolecularProfileParsedNameFragmentDoc}`;
 export const FeaturePopoverFragmentDoc = gql`
@@ -16953,7 +17018,7 @@ export const EvidencePopoverDocument = gql`
     }
   }
 export const EvidenceBrowseDocument = gql`
-    query EvidenceBrowse($first: Int, $last: Int, $before: String, $after: String, $diseaseName: String, $therapyName: String, $id: Int, $ids: [Int!], $description: String, $evidenceLevel: EvidenceLevel, $evidenceDirection: EvidenceDirection, $significance: EvidenceSignificance, $evidenceType: EvidenceType, $evidenceRating: Int, $variantOrigin: VariantOrigin, $variantId: Int, $molecularProfileId: Int, $assertionId: Int, $organization: OrganizationFilter, $userId: Int, $sortBy: EvidenceSort, $phenotypeId: Int, $diseaseId: Int, $therapyId: Int, $sourceId: Int, $clinicalTrialId: Int, $molecularProfileName: String, $status: EvidenceStatusFilter) {
+    query EvidenceBrowse($first: Int, $last: Int, $before: String, $after: String, $diseaseName: String, $therapyName: String, $id: Int, $ids: [Int!], $description: String, $evidenceLevel: EvidenceLevel, $evidenceDirection: EvidenceDirection, $significance: EvidenceSignificance, $evidenceType: EvidenceType, $evidenceRating: Int, $variantOrigin: VariantOrigin, $variantId: Int, $molecularProfileId: Int, $assertionId: Int, $organization: OrganizationFilter, $userId: Int, $sortBy: EvidenceSort, $phenotypeId: Int, $diseaseId: Int, $therapyId: Int, $sourceId: Int, $clinicalTrialId: Int, $molecularProfileName: String, $status: EvidenceStatusFilter, $tissue: String, $ageGroup: AgeGroup, $causalTest: CausalTest) {
   evidenceItems(
     first: $first
     last: $last
@@ -16982,6 +17047,9 @@ export const EvidenceBrowseDocument = gql`
     clinicalTrialId: $clinicalTrialId
     molecularProfileName: $molecularProfileName
     status: $status
+    tissue: $tissue
+    ageGroup: $ageGroup
+    causalTest: $causalTest
     sortBy: $sortBy
   ) {
     totalCount

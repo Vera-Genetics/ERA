@@ -2149,6 +2149,29 @@ input ClinvarInput {
   notApplicable: Boolean
 }
 
+"""
+An epigenetic or transcriptomic ageing clock, identified by model, version and platform.
+"""
+type Clock {
+  description: String
+
+  """
+  Model, version and platform together, as CURATION.md asks curators to cite a clock.
+  """
+  displayName: String!
+  evidenceItemCount: Int!
+  id: Int!
+  name: String!
+
+  """
+  The assay the model was trained or read on. The same model on 450K and on EPICv2 does not give the same answer.
+  """
+  platform: String
+  species: String
+  url: String
+  version: String
+}
+
 type Coi {
   coiPresent: Boolean!
   coiStatement: String
@@ -2850,6 +2873,29 @@ Enum representing Feature types that can be user-created
 """
 enum CreateableFeatureTypes {
   FACTOR
+}
+
+enum CurationOrigin {
+  """
+  A person read the source and wrote the statement with machine help.
+  """
+  AGENT_ASSISTED
+
+  """
+  A model drafted the statement from the literature. A human reviewed it before
+  submission, but may not have read the full text.
+  """
+  AGENT_PROPOSED
+
+  """
+  A person read the source and wrote the statement.
+  """
+  HUMAN
+
+  """
+  Curated before ERA recorded provenance. Not a claim that a human wrote it.
+  """
+  UNSPECIFIED
 }
 
 type CytogeneticCoordinate {
@@ -3577,6 +3623,11 @@ type EvidenceItem implements Commentable & EventOriginObject & EventSubject & Fl
   causalTest: CausalTest
 
   """
+  For Molecular evidence, the ageing clock the claim rests on. Null on every other evidence type.
+  """
+  clock: Clock
+
+  """
   List and filter comments.
   """
   comments(
@@ -3625,6 +3676,13 @@ type EvidenceItem implements Commentable & EventOriginObject & EventSubject & Fl
     """
     sortBy: DateSort
   ): CommentConnection!
+
+  """
+  Where this statement came from: a person, a person with machine help, or a
+  model proposing from the literature. Recorded at submission; it is not
+  evidence about the underlying study, only about how this row was written.
+  """
+  curationOrigin: CurationOrigin!
   description: String!
   descriptionReplaceEidWithSource: String!
   descriptionWithNames: String!
@@ -3856,6 +3914,11 @@ input EvidenceItemFields {
   causalTest: CausalTest!
 
   """
+  The ageing clock this Molecular evidence rests on. Required for Molecular evidence, forbidden otherwise.
+  """
+  clockId: Int
+
+  """
   The Evidence Items's description/summary text.
   """
   description: NullableStringInput!
@@ -3993,7 +4056,11 @@ enum EvidenceSignificance {
   BENIGN
   BETTER_OUTCOME
   DOMINANT_NEGATIVE
+  EXTENDED_LIFESPAN
   GAIN_OF_FUNCTION
+  IMPAIRED_FUNCTION
+  IMPROVED_FUNCTION
+  LETHAL
   LIKELY_BENIGN
 
   """
@@ -4005,6 +4072,9 @@ enum EvidenceSignificance {
   NA
   NEGATIVE
   NEOMORPHIC
+  NO_ADVERSE_EFFECT
+  NO_CHANGE
+  OLDER_PROFILE
   ONCOGENICITY
   PATHOGENIC
   POOR_OUTCOME
@@ -4014,9 +4084,13 @@ enum EvidenceSignificance {
   REDUCED_SENSITIVITY
   RESISTANCE
   SENSITIVITYRESPONSE
+  SHORTENED_LIFESPAN
+  TOXIC
+  TUMORIGENIC
   UNALTERED_FUNCTION
   UNCERTAIN_SIGNIFICANCE
   UNKNOWN
+  YOUNGER_PROFILE
 }
 
 input EvidenceSignificanceTypeSearchInput {
@@ -4071,10 +4145,14 @@ input EvidenceStatusTypeSearchInput {
 enum EvidenceType {
   DIAGNOSTIC
   FUNCTIONAL
+  LONGEVITY
+  MOLECULAR
   ONCOGENIC
+  PHYSIOLOGY
   PREDICTIVE
   PREDISPOSING
   PROGNOSTIC
+  SAFETY
 }
 
 input EvidenceTypeTypeSearchInput {
@@ -10122,6 +10200,11 @@ type Query {
     after: String
 
     """
+    Filtering on the state of the system: young, aged, progeroid, injured.
+    """
+    ageGroup: AgeGroup
+
+    """
     Exact match filtering on the ID of the assertion.
     """
     assertionId: Int
@@ -10130,6 +10213,11 @@ type Query {
     Returns the elements in the list that come before the specified cursor.
     """
     before: String
+
+    """
+    Filtering on how hard causality was tested.
+    """
+    causalTest: CausalTest
 
     """
     Exact match filtering of the evidence items based on the CIViC clinical trial id linked to the evidence item's source
@@ -10227,6 +10315,11 @@ type Query {
     sourceId: Int
 
     """
+    Substring filtering on the species scientific name.
+    """
+    species: String
+
+    """
     Filtering on the evidence status.
     """
     status: EvidenceStatusFilter
@@ -10240,6 +10333,11 @@ type Query {
     Substring filtering on therapy name.
     """
     therapyName: String
+
+    """
+    Substring filtering on the tissue the result was measured in.
+    """
+    tissue: String
 
     """
     Exact match filtering on the ID of the user who submitted the evidence item.
