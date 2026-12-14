@@ -44,6 +44,16 @@ class EvidenceItemValidator < ActiveModel::Validator
       record.errors.add :therapy_interaction_type, "Therapy interaction type cannot be set unless multiple therapies are specified."
     end
 
+    # A Molecular claim is a claim about a specific model's reading. Without the model the
+    # claim cannot be checked, compared or replicated, and "biological age went down" is the
+    # sentence this atlas exists to stop accepting at face value. Clock::UNSPECIFIED is the
+    # honest placeholder for a paper whose methods nobody has read yet.
+    if record.evidence_type == "Molecular" && record.clock_id.nil?
+      record.errors.add :clock_id, "A clock is required for Molecular evidence. Use the 'Unspecified' clock if the paper's model has not been checked yet."
+    elsif record.evidence_type != "Molecular" && record.clock_id.present?
+      record.errors.add :clock_id, "A clock can only be set on Molecular evidence. Record the molecular result as its own Evidence Item."
+    end
+
     if record.molecular_profile.deprecated
       record.errors.add :molecular_profile_id, "Molecular Profile is deprecated."
     end

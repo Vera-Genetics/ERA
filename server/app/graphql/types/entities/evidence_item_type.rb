@@ -28,6 +28,8 @@ module Types::Entities
       description: "Age or state of the system: young, aged, progeroid, injury."
     field :causal_test, Types::CausalTestType, null: true,
       description: "Causal test the study performed, if any - rescue, dose response, factor dropout, replication."
+    field :clock, Types::Entities::ClockType, null: true,
+      description: "For Molecular evidence, the ageing clock the claim rests on. Null on every other evidence type."
     field :phenotypes, [ Types::Entities::PhenotypeType ], null: false
     field :source, Types::Entities::SourceType, null: false
     field :status, Types::EvidenceStatusType, null: false

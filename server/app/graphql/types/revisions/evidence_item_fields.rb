@@ -34,6 +34,12 @@ module Types::Revisions
       description: "UBERON label for the tissue or cell type, or \"whole organism\" for organism-level endpoints."
     argument :age_group, Types::AgeGroupType, required: true,
       description: "The age or state of the system studied."
+    # Optional, unlike the four context fields: a nullable argument does not break clients
+    # built against the previous schema, and the validator already refuses a Molecular item
+    # without one.
+    argument :clock_id, Int, required: false,
+      description: "The ageing clock this Molecular evidence rests on. Required for Molecular evidence, forbidden otherwise."
+
     argument :causal_test, Types::CausalTestType, required: true,
       description: "The causal test the study performed, if any."
   end
