@@ -92,6 +92,10 @@ module Constants
   # a claim nobody made.
   CURATION_ORIGINS = [ "Unspecified", "Human", "Agent Assisted", "Agent Proposed" ]
 
+  # Units an effect size can be reported in. Deliberately short: a long list of units is a long
+  # list of ways for two comparable results to end up incomparable. Percent covers most of it.
+  EFFECT_UNITS = [ "Percent", "Percentage Points", "Days", "Weeks", "Months", "Years", "Fold Change" ]
+
   NCCN_GUIDELINES = [
     "Acute Lymphoblastic Leukemia",
     "Acute Myeloid Leukemia",
