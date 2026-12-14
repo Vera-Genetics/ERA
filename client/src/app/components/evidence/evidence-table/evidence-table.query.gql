@@ -109,4 +109,7 @@ fragment EvidenceGridFields on EvidenceItem {
   evidenceRating
   significance
   variantOrigin
+  tissue
+  ageGroup
+  causalTest
 }
