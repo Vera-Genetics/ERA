@@ -90,9 +90,20 @@ same sample, and reviews of reproducibility argue that single-model intervention
 false positives. An atlas that averages over that inherits the problem. One that marks it is
 useful.
 
-For the same reason, the clock recorded as a Phenotype must name **model, version and platform**
-(`Horvath2013 (450K)`, `GrimAge2 (EPICv2)`), not "epigenetic age". Where the training cohort or
-sex-stratification matters to the claim, say so in the description.
+For the same reason, a clock is a **record**, not a sentence. Every `Molecular` Evidence Item
+points at a clock with a model, a version and a platform — `Horvath multi-tissue 2013 (450K)`,
+`GrimAge2 2022 (EPIC)` — and the server refuses a Molecular item without one. The platform is
+not decoration: the same model read on 450K and on EPICv2 does not agree with itself.
+
+Where the training cohort or sex-stratification matters to the claim, say so in the description.
+
+If the paper used a clock but you have not read its methods, cite **`Unspecified`**. That is not
+a loophole, it is the point: `Molecular` evidence whose clock is `Unspecified` is a query, and
+that query is the curation to-do list. Inventing a plausible model would hide the same gap and
+look finished.
+
+`bin/rails era:clocks` seeds the models in common use. There is no registry to import from, so
+the list is curated like everything else here: add to it rather than inventing strings.
 
 ## `causal_test`
 

@@ -80,6 +80,7 @@ class InputAdaptors::EvidenceItemInputAdaptor
         tissue: input.tissue,
         age_group: input.age_group,
         causal_test: input.causal_test,
+        clock_id: input.clock_id,
     }
   end
 end

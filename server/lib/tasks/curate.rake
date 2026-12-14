@@ -145,6 +145,16 @@ namespace :era do
       cmd.variant
     end
 
+    # Matched by name, which the seeded list keeps unique. Nil for everything that is not
+    # Molecular evidence; the validator enforces that in both directions.
+    def find_clock(name)
+      return nil if name.blank?
+
+      clock = Clock.find_by(name: name)
+      raise StandardError.new("No clock named '#{name}'. Run bin/rails era:clocks, or add it there first.") if clock.nil?
+      clock
+    end
+
     def submit(entry, source:, variant:, user:, dry:)
       label = "#{entry['tissue']} / #{entry['age_group']}"
       return [ :dry, label ] if dry
@@ -166,6 +176,7 @@ namespace :era do
         tissue: entry.fetch("tissue"),
         age_group: entry.fetch("age_group"),
         causal_test: entry.fetch("causal_test"),
+        clock_id: find_clock(entry["clock"])&.id,
       }
 
       # The same duplicate rule the form applies, checked here so a re-run is a no-op rather

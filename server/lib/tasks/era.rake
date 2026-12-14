@@ -27,6 +27,7 @@ namespace :era do
     UpdateNciThesaurus.perform_now
     puts "  #{Therapy.count} therapies."
 
+    Rake::Task["era:clocks"].invoke
     Rake::Task["era:refresh_views"].invoke
 
     puts <<~NEXT
@@ -36,6 +37,38 @@ namespace :era do
       and repeat for a second person as editor. Curating and accepting from one
       account is not possible, and that is deliberate.
     NEXT
+  end
+
+  # Not an ontology mirror: there is no registry of ageing clocks to import from, so this list
+  # is curated like everything else here. Add to it rather than inventing strings, and keep the
+  # platform, because the same model read on 450K and on EPICv2 does not agree with itself.
+  CLOCKS = [
+    { name: "Unspecified", description: "The paper uses a clock whose model has not been checked against its methods yet. A visible gap, not a value." },
+    { name: "Horvath multi-tissue", version: "2013", platform: "27K/450K", species: "Homo sapiens", url: "https://doi.org/10.1186/gb-2013-14-10-r115" },
+    { name: "Hannum", version: "2013", platform: "450K", species: "Homo sapiens", url: "https://doi.org/10.1016/j.molcel.2012.10.016" },
+    { name: "Skin and blood", version: "2018", platform: "450K", species: "Homo sapiens", url: "https://doi.org/10.18632/aging.101508" },
+    { name: "PhenoAge", version: "2018", platform: "450K", species: "Homo sapiens", url: "https://doi.org/10.18632/aging.101414" },
+    { name: "GrimAge", version: "2019", platform: "450K", species: "Homo sapiens", url: "https://doi.org/10.18632/aging.101684" },
+    { name: "GrimAge2", version: "2022", platform: "EPIC", species: "Homo sapiens", url: "https://doi.org/10.18632/aging.204434" },
+    { name: "DunedinPACE", version: "2022", platform: "450K", species: "Homo sapiens", description: "Pace of ageing rather than age.", url: "https://doi.org/10.7554/eLife.73420" },
+    { name: "Petkovich", version: "2017", platform: "RRBS", species: "Mus musculus", url: "https://doi.org/10.1016/j.cmet.2017.03.016" },
+    { name: "Stubbs multi-tissue", version: "2017", platform: "RRBS", species: "Mus musculus", url: "https://doi.org/10.1186/s13059-017-1203-5" },
+    { name: "Thompson", version: "2018", platform: "RRBS", species: "Mus musculus", url: "https://doi.org/10.18632/aging.101590" },
+    { name: "Meer multi-tissue", version: "2018", platform: "RRBS", species: "Mus musculus", url: "https://doi.org/10.18632/aging.101590" },
+    { name: "rDNA clock", version: "2019", platform: "RRBS", species: "Mus musculus", description: "Ribosomal DNA methylation; Wang and Lemos.", url: "https://doi.org/10.1111/acel.12948" },
+  ].freeze
+
+  desc "Seed the ageing clocks an Evidence Item can cite"
+  task clocks: :environment do
+    created = 0
+    CLOCKS.each do |attrs|
+      clock = Clock.find_or_initialize_by(name: attrs[:name], version: attrs[:version], platform: attrs[:platform])
+      next if clock.persisted?
+      clock.assign_attributes(attrs)
+      clock.save!
+      created += 1
+    end
+    puts "Clocks: #{created} added, #{Clock.count} total."
   end
 
   desc "Rebuild the browse tables so imported data shows up in the UI and the API"

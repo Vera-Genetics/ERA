@@ -47,6 +47,10 @@ evidence:
     evidence_type: Molecular
     evidence_direction: Supports
     significance: Younger Profile
+    # The paper is usually cited for the rDNA clock, but nobody on this side has read its
+    # methods. Unspecified is the honest answer until someone does, and it is queryable:
+    # "which Molecular evidence has no verified clock" is a curation to-do list.
+    clock: Unspecified
     variant_origin: "N/A"
     evidence_level: D
     rating: 4
