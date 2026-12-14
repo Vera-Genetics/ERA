@@ -15,6 +15,12 @@ class EvidenceItem < ActiveRecord::Base
   has_and_belongs_to_many :phenotypes
   has_and_belongs_to_many :assertions
   has_many :approvals, through: :assertions
+
+  # What this item says about others, and what others say about it. Both directions are worth
+  # reading: "nobody has replicated this" is as informative as "this replicates EID18", and it is
+  # only visible from the other end.
+  has_many :relations, class_name: "EvidenceItemRelation", foreign_key: :source_evidence_item_id, dependent: :destroy
+  has_many :inverse_relations, class_name: "EvidenceItemRelation", foreign_key: :target_evidence_item_id, dependent: :destroy
   has_many :comment_mentions, foreign_key: :comment_id, class_name: "EntityMention"
 
   enum :evidence_type, Constants::EVIDENCE_TYPES, suffix: true
