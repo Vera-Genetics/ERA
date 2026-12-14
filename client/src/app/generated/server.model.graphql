@@ -2875,6 +2875,29 @@ enum CreateableFeatureTypes {
   FACTOR
 }
 
+enum CurationOrigin {
+  """
+  A person read the source and wrote the statement with machine help.
+  """
+  AGENT_ASSISTED
+
+  """
+  A model drafted the statement from the literature. A human reviewed it before
+  submission, but may not have read the full text.
+  """
+  AGENT_PROPOSED
+
+  """
+  A person read the source and wrote the statement.
+  """
+  HUMAN
+
+  """
+  Curated before ERA recorded provenance. Not a claim that a human wrote it.
+  """
+  UNSPECIFIED
+}
+
 type CytogeneticCoordinate {
   chromosome: String!
   cytogeneticRegion: CytogeneticRegion!
@@ -3653,6 +3676,13 @@ type EvidenceItem implements Commentable & EventOriginObject & EventSubject & Fl
     """
     sortBy: DateSort
   ): CommentConnection!
+
+  """
+  Where this statement came from: a person, a person with machine help, or a
+  model proposing from the literature. Recorded at submission; it is not
+  evidence about the underlying study, only about how this row was written.
+  """
+  curationOrigin: CurationOrigin!
   description: String!
   descriptionReplaceEidWithSource: String!
   descriptionWithNames: String!
@@ -10170,6 +10200,11 @@ type Query {
     after: String
 
     """
+    Filtering on the state of the system: young, aged, progeroid, injured.
+    """
+    ageGroup: AgeGroup
+
+    """
     Exact match filtering on the ID of the assertion.
     """
     assertionId: Int
@@ -10178,6 +10213,11 @@ type Query {
     Returns the elements in the list that come before the specified cursor.
     """
     before: String
+
+    """
+    Filtering on how hard causality was tested.
+    """
+    causalTest: CausalTest
 
     """
     Exact match filtering of the evidence items based on the CIViC clinical trial id linked to the evidence item's source
@@ -10275,6 +10315,11 @@ type Query {
     sourceId: Int
 
     """
+    Substring filtering on the species scientific name.
+    """
+    species: String
+
+    """
     Filtering on the evidence status.
     """
     status: EvidenceStatusFilter
@@ -10288,6 +10333,11 @@ type Query {
     Substring filtering on therapy name.
     """
     therapyName: String
+
+    """
+    Substring filtering on the tissue the result was measured in.
+    """
+    tissue: String
 
     """
     Exact match filtering on the ID of the user who submitted the evidence item.

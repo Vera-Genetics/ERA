@@ -1883,6 +1883,20 @@ export enum CreateableFeatureTypes {
   Factor = 'FACTOR'
 }
 
+export enum CurationOrigin {
+  /** A person read the source and wrote the statement with machine help. */
+  AgentAssisted = 'AGENT_ASSISTED',
+  /**
+   * A model drafted the statement from the literature. A human reviewed it before
+   * submission, but may not have read the full text.
+   */
+  AgentProposed = 'AGENT_PROPOSED',
+  /** A person read the source and wrote the statement. */
+  Human = 'HUMAN',
+  /** Curated before ERA recorded provenance. Not a claim that a human wrote it. */
+  Unspecified = 'UNSPECIFIED'
+}
+
 export type CytogeneticCoordinate = {
   __typename: 'CytogeneticCoordinate';
   chromosome: Scalars['String']['output'];
@@ -2415,6 +2429,12 @@ export type EvidenceItem = Commentable & EventOriginObject & EventSubject & Flag
   clock?: Maybe<Clock>;
   /** List and filter comments. */
   comments: CommentConnection;
+  /**
+   * Where this statement came from: a person, a person with machine help, or a
+   * model proposing from the literature. Recorded at submission; it is not
+   * evidence about the underlying study, only about how this row was written.
+   */
+  curationOrigin: CurationOrigin;
   description: Scalars['String']['output'];
   descriptionReplaceEidWithSource: Scalars['String']['output'];
   descriptionWithNames: Scalars['String']['output'];
@@ -6143,8 +6163,10 @@ export type QueryEvidenceItemArgs = {
 
 export type QueryEvidenceItemsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
+  ageGroup?: InputMaybe<AgeGroup>;
   assertionId?: InputMaybe<Scalars['Int']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
+  causalTest?: InputMaybe<CausalTest>;
   clinicalTrialId?: InputMaybe<Scalars['Int']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   diseaseId?: InputMaybe<Scalars['Int']['input']>;
@@ -6164,9 +6186,11 @@ export type QueryEvidenceItemsArgs = {
   significance?: InputMaybe<EvidenceSignificance>;
   sortBy?: InputMaybe<EvidenceSort>;
   sourceId?: InputMaybe<Scalars['Int']['input']>;
+  species?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<EvidenceStatusFilter>;
   therapyId?: InputMaybe<Scalars['Int']['input']>;
   therapyName?: InputMaybe<Scalars['String']['input']>;
+  tissue?: InputMaybe<Scalars['String']['input']>;
   userId?: InputMaybe<Scalars['Int']['input']>;
   variantId?: InputMaybe<Scalars['Int']['input']>;
   variantOrigin?: InputMaybe<VariantOrigin>;
@@ -9889,6 +9913,9 @@ export type EvidenceBrowseQueryVariables = Exact<{
   clinicalTrialId?: InputMaybe<Scalars['Int']['input']>;
   molecularProfileName?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<EvidenceStatusFilter>;
+  tissue?: InputMaybe<Scalars['String']['input']>;
+  ageGroup?: InputMaybe<AgeGroup>;
+  causalTest?: InputMaybe<CausalTest>;
 }>;
 
 
@@ -16991,7 +17018,7 @@ export const EvidencePopoverDocument = gql`
     }
   }
 export const EvidenceBrowseDocument = gql`
-    query EvidenceBrowse($first: Int, $last: Int, $before: String, $after: String, $diseaseName: String, $therapyName: String, $id: Int, $ids: [Int!], $description: String, $evidenceLevel: EvidenceLevel, $evidenceDirection: EvidenceDirection, $significance: EvidenceSignificance, $evidenceType: EvidenceType, $evidenceRating: Int, $variantOrigin: VariantOrigin, $variantId: Int, $molecularProfileId: Int, $assertionId: Int, $organization: OrganizationFilter, $userId: Int, $sortBy: EvidenceSort, $phenotypeId: Int, $diseaseId: Int, $therapyId: Int, $sourceId: Int, $clinicalTrialId: Int, $molecularProfileName: String, $status: EvidenceStatusFilter) {
+    query EvidenceBrowse($first: Int, $last: Int, $before: String, $after: String, $diseaseName: String, $therapyName: String, $id: Int, $ids: [Int!], $description: String, $evidenceLevel: EvidenceLevel, $evidenceDirection: EvidenceDirection, $significance: EvidenceSignificance, $evidenceType: EvidenceType, $evidenceRating: Int, $variantOrigin: VariantOrigin, $variantId: Int, $molecularProfileId: Int, $assertionId: Int, $organization: OrganizationFilter, $userId: Int, $sortBy: EvidenceSort, $phenotypeId: Int, $diseaseId: Int, $therapyId: Int, $sourceId: Int, $clinicalTrialId: Int, $molecularProfileName: String, $status: EvidenceStatusFilter, $tissue: String, $ageGroup: AgeGroup, $causalTest: CausalTest) {
   evidenceItems(
     first: $first
     last: $last
@@ -17020,6 +17047,9 @@ export const EvidenceBrowseDocument = gql`
     clinicalTrialId: $clinicalTrialId
     molecularProfileName: $molecularProfileName
     status: $status
+    tissue: $tissue
+    ageGroup: $ageGroup
+    causalTest: $causalTest
     sortBy: $sortBy
   ) {
     totalCount
