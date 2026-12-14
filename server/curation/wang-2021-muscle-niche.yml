@@ -1,0 +1,49 @@
+# Wang et al. 2021, Nature Communications. Myofiber-specific versus satellite-cell-specific OSKM.
+#
+# The cleanest controlled contrast in the atlas, and the first No Change item. The same factors,
+# the same tissue, the same injury - and the benefit appears only when the factors are expressed
+# in the myofibers, not in the stem cells that do the regenerating. That inverts the obvious
+# reading of every other regeneration paper here: the effect is on the niche, not on the cell.
+source:
+  type: PubMed
+  id: "34035273"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "myofiber-specific short-term induction"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: skeletal muscle
+    age_group: Young
+    causal_test: "None"
+    statement: >-
+      Short-term OSKM expression restricted to myofibers activated muscle satellite cells and
+      accelerated muscle regeneration in young mice. The proposed mechanism is indirect:
+      OSKM in the myofiber upregulates p21, which downregulates Wnt4, and myofiber-secreted
+      Wnt4 is what holds satellite cells quiescent. Recorded as no causal test because the
+      mechanism was traced by expression rather than by restoring Wnt4 to abolish the effect.
+
+  - variant: "satellite-cell-specific short-term induction"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: "No Change"
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: skeletal muscle
+    age_group: Young
+    causal_test: "None"
+    statement: >-
+      Expressing OSKM directly in satellite cells did not improve muscle regeneration. This is
+      the control that gives the positive result its meaning: reprogramming the cell that
+      rebuilds the tissue does nothing, while reprogramming its neighbours works. Any account of
+      partial reprogramming as cell-autonomous rejuvenation has to explain this result.

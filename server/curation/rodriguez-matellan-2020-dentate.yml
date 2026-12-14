@@ -1,0 +1,34 @@
+# Rodriguez-Matellan et al. 2020, Stem Cell Reports. Cyclic OSKM induction, hippocampal dentate
+# gyrus, aged mice.
+#
+# One item, not two. The paper's molecular result - loss of H3K9me3 with age prevented - is a
+# chromatin mark, not an ageing clock, and ERA requires a clock on every Molecular item. Rather
+# than attach a false clock the molecular finding is written into the physiology statement. This
+# is a known gap in the model, recorded here so it is visible in the data and not only in a note.
+source:
+  type: PubMed
+  id: "33096049"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "cyclic whole-body induction"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 3
+    species: Mus musculus
+    tissue: dentate gyrus
+    age_group: Aged
+    causal_test: "None"
+    statement: >-
+      Cyclic induction of the Yamanaka factors in aged mice prevented the age-dependent fall in
+      H3K9 trimethylation in dentate gyrus neurons, raised the number of migrating cells
+      positive for doublecortin and calretinin, and raised levels of the NMDA receptor subunit
+      GluN2B. These changes were accompanied by better performance in the object recognition
+      test over long intervals. The behavioural endpoint is what is recorded; the chromatin and
+      marker changes are the proposed route to it, not independent confirmation of it.

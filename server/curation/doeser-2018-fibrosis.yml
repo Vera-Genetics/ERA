@@ -1,0 +1,51 @@
+# Doeser et al. 2018, Stem Cells. OSKM induced in cutaneous wounds.
+#
+# This paper is the reason the curation queue carries a warning about its own source. The Paine
+# 2024 review lists it as a harm. Its actual title is "Reduction of Fibrosis and Scar Formation
+# by Partial Reprogramming In Vivo" and its actual finding is less scarring with no tumours. The
+# review is useful for finding papers and unreliable for classifying them; every entry in this
+# atlas is checked against the paper, not against the review.
+source:
+  type: PubMed
+  id: "29761584"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "wound-localised transient induction"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 3
+    species: Mus musculus
+    tissue: skin
+    age_group: Injury
+    causal_test: "None"
+    statement: >-
+      OSKM induction in excisional wounds of transgenic mice reduced fibroblast
+      transdifferentiation to myofibroblasts and reduced wound contraction, with downregulation
+      of the profibrotic genes TGF-beta-1, Collagen I and VEGF. In incisional wounds, induction
+      resulted in less scar tissue. Reduced scarring is a different kind of benefit from the
+      rest of this atlas: it is the absence of a maladaptive repair response rather than the
+      restoration of a lost function.
+
+  - variant: "wound-localised transient induction"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: "No Adverse Effect"
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 3
+    species: Mus musculus
+    tissue: skin
+    age_group: "N/A"
+    causal_test: "None"
+    statement: >-
+      The authors report the benefit without tumour formation. The induction was transient and
+      localised to the wound, which is the same pattern that distinguishes the safe arms from
+      the tumorigenic ones throughout this atlas: duration and locality, not the choice of
+      factors.
