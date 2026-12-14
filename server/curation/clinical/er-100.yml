@@ -1,0 +1,23 @@
+# ER-100 — the first partial reprogramming therapy to reach humans.
+#
+# Life Biosciences' OSK gene therapy: the three Yamanaka factors minus MYC, delivered in an AAV
+# by a single intravitreal injection and switched on by oral doxycycline. The preclinical basis
+# is Lu et al. 2020 (EID5, EID6, EID9 here), which restored vision in aged mice and after optic
+# nerve crush.
+#
+# It is registered here with no evidence attached, and that is the honest state of the field
+# rather than an omission. The Phase 1 interim results have been reported by the company, not
+# published: ERA takes PubMed and ASCO, so there is no source to cite and therefore no Evidence
+# Item to write. The entry exists so that the trial is findable and so the first published
+# result has somewhere to attach.
+therapy:
+  name: ER-100
+  description: >-
+    OSK (OCT4, SOX2, KLF4) delivered in an adeno-associated virus by a single intravitreal
+    injection, with expression controlled by oral doxycycline. Developed by Life Biosciences.
+    The first partial epigenetic reprogramming therapy administered to humans.
+
+trial:
+  nct_id: NCT07290244
+  # Name and description are left blank on purpose: ClinicalTrial fetches them from
+  # clinicaltrials.gov on create, so the registry stays the source of truth rather than us.
