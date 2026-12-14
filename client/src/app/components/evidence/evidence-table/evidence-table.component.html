@@ -63,17 +63,22 @@
           Molecular Profile
         </th>
         <th
-          nzWidth="250px"
-          [nzColumnKey]="sortColumns.DiseaseName"
-          [nzSortFn]="true">
-          Disease
-        </th>
-        <th nzWidth="400px">Therapies</th>
-        <th
-          nzWidth="40px"
+          nzWidth="200px"
           nz-tooltip
-          nzTooltipTitle="Therapy Interaction Type">
-          IT
+          nzTooltipTitle="Tissue the result was measured in">
+          Tissue
+        </th>
+        <th
+          nzWidth="130px"
+          nz-tooltip
+          nzTooltipTitle="State of the system: young, aged, progeroid or injured">
+          Age Group
+        </th>
+        <th
+          nzWidth="170px"
+          nz-tooltip
+          nzTooltipTitle="How hard causality was tested">
+          Causal Test
         </th>
         <th
           nzWidth="60px"
@@ -162,20 +167,8 @@
               filterChange$.next()
             "></cvc-clearable-input-filter>
         </th>
-        <th>
-          <cvc-clearable-input-filter
-            [(inputModel)]="diseaseNameInput"
-            (inputModelChange)="
-              filterChange$.next()
-            "></cvc-clearable-input-filter>
-        </th>
-        <th>
-          <cvc-clearable-input-filter
-            [(inputModel)]="therapyNameInput"
-            (inputModelChange)="
-              filterChange$.next()
-            "></cvc-clearable-input-filter>
-        </th>
+        <th></th>
+        <th></th>
         <th></th>
         <th
           nzAlign="center"
@@ -451,62 +444,24 @@
               [truncateLongName]="40"></cvc-molecular-profile-tag>
           </td>
           <td>
-            <ng-container *ngIf="eid.disease; else diseaseElse">
-              <cvc-disease-tag
-                [disease]="eid.disease"
-                [enablePopover]="!isScrolling"
-                [truncateLongName]="true"></cvc-disease-tag>
-            </ng-container>
-            <ng-template #diseaseElse>
-              <i>N/A</i>
-            </ng-template>
-          </td>
-          <td>
-            <div *ngIf="eid.therapies.length > 0; else therapiesElse">
-              <cvc-tag-list>
-                <ng-container *ngFor="let therapy of eid.therapies">
-                  <cvc-therapy-tag
-                    [therapy]="therapy"
-                    [enablePopover]="!isScrolling"
-                    [truncateLongName]="true"></cvc-therapy-tag>
-                </ng-container>
-              </cvc-tag-list>
-            </div>
-            <ng-template #therapiesElse>
+            <span *ngIf="eid.tissue; else tissueElse">{{ eid.tissue }}</span>
+            <ng-template #tissueElse>
               <i
                 nz-typography
                 nzType="secondary"
-                >N/A</i
+                >&mdash;</i
               >
             </ng-template>
           </td>
           <td>
-            <ng-container *ngIf="eid.therapyInteractionType">
-              <nz-tag
-                nz-tooltip
-                nzTooltipPlacement="top"
-                [nzTooltipTitle]="
-                  !isScrolling
-                    ? (eid.therapyInteractionType
-                      | therapyInteractionEnumDisplay)
-                    : ''
-                ">
-                <i
-                  nz-icon
-                  [nzType]="
-                    eid.therapyInteractionType
-                      | therapyInteractionEnumDisplay: 'icon-name'
-                  "
-                  class="attribute-icon"></i>
-              </nz-tag>
-            </ng-container>
-            <ng-container *ngIf="!eid.therapyInteractionType">
-              <i
-                nz-typography
-                nzType="secondary"
-                >N/A</i
-              >
-            </ng-container>
+            <nz-tag *ngIf="eid.ageGroup">{{
+              eid.ageGroup | enumToTitle
+            }}</nz-tag>
+          </td>
+          <td>
+            <nz-tag *ngIf="eid.causalTest">{{
+              eid.causalTest | enumToTitle
+            }}</nz-tag>
           </td>
           <td
             nzAlign="center"
