@@ -30,6 +30,14 @@ module Types::Entities
       description: "Causal test the study performed, if any - rescue, dose response, factor dropout, replication."
     field :curation_origin, Types::CurationOriginType, null: false,
       description: "Where this statement came from: a person, a person with machine help, or a model proposing from the literature. Recorded at submission; it is not evidence about the underlying study, only about how this row was written."
+    field :effect_size, Float, null: true,
+      description: "How large the effect was, in effectUnit. Null when the paper reported a direction and no number, which is common and is itself worth knowing."
+    field :effect_unit, Types::EffectUnitType, null: true,
+      description: "The unit effectSize is measured in. Always present when effectSize is."
+    field :effect_ci_low, Float, null: true,
+      description: "Lower bound of the reported confidence interval, in the same unit."
+    field :effect_ci_high, Float, null: true,
+      description: "Upper bound of the reported confidence interval, in the same unit."
     field :clock, Types::Entities::ClockType, null: true,
       description: "For Molecular evidence, the ageing clock the claim rests on. Null on every other evidence type."
     field :phenotypes, [ Types::Entities::PhenotypeType ], null: false
