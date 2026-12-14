@@ -27,6 +27,9 @@ query EvidenceBrowse(
   $clinicalTrialId: Int
   $molecularProfileName: String
   $status: EvidenceStatusFilter
+  $tissue: String
+  $ageGroup: AgeGroup
+  $causalTest: CausalTest
 ) {
   evidenceItems(
     first: $first
@@ -56,6 +59,9 @@ query EvidenceBrowse(
     clinicalTrialId: $clinicalTrialId
     molecularProfileName: $molecularProfileName
     status: $status
+    tissue: $tissue
+    ageGroup: $ageGroup
+    causalTest: $causalTest
     sortBy: $sortBy
   ) {
     totalCount
