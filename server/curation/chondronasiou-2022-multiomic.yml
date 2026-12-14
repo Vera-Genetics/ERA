@@ -1,0 +1,92 @@
+# Chondronasiou et al. 2022, Aging Cell. A single cycle of transient OSKM in naturally aged mice,
+# read out across the methylome, transcriptome and metabolome in four tissues.
+#
+# Four items from one paper, one per tissue, because "multiple tissues" is exactly the claim an
+# atlas should refuse to store as a single row. The curation queue inherited a classification of
+# this paper as a null result from the Paine 2024 review. The abstract says the opposite. That is
+# the third such correction, after Doeser 2018 and Alle 2022.
+#
+# All four are Molecular, so all four carry a clock - and all four carry Unspecified, because the
+# paper reports reversal of age-associated methylation changes, which is not the same thing as a
+# clock age estimate going down. Whether any published clock was applied has not been checked.
+# These four rows are therefore also a curation to-do list.
+source:
+  type: PubMed
+  id: "35235716"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "single cycle transient systemic induction"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: Younger Profile
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Mus musculus
+    tissue: pancreas
+    age_group: Aged
+    causal_test: "None"
+    clock: Unspecified
+    statement: >-
+      A single period of transient OSKM expression in naturally aged mice was sufficient to
+      reverse DNA methylation changes that occur with age in the pancreas, together with
+      reversion of age-associated transcriptional changes. No functional endpoint was measured
+      in this tissue, so the claim is about the readout, not about what the pancreas can do.
+
+  - variant: "single cycle transient systemic induction"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: Younger Profile
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Mus musculus
+    tissue: liver
+    age_group: Aged
+    causal_test: "None"
+    clock: Unspecified
+    statement: >-
+      The same single cycle reversed age-associated DNA methylation and transcriptional changes
+      in the liver. Compare EID4, where hepatocyte-specific OSKM produced a functional result in
+      the same organ: the molecular and the functional claims are separate rows on purpose,
+      because a methylome moving is not a liver working.
+
+  - variant: "single cycle transient systemic induction"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: Younger Profile
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Mus musculus
+    tissue: spleen
+    age_group: Aged
+    causal_test: "None"
+    clock: Unspecified
+    statement: >-
+      Reversal of age-associated DNA methylation and transcriptional changes was also seen in
+      the spleen. The spleen appears nowhere else in this atlas, which is the point of recording
+      it: the tissue coverage of this field is narrow and visible only when every tissue
+      measured gets its own row.
+
+  - variant: "single cycle transient systemic induction"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: Younger Profile
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Mus musculus
+    tissue: blood
+    age_group: Aged
+    causal_test: "None"
+    clock: Unspecified
+    statement: >-
+      Age-associated methylation and transcriptional changes were reversed in blood, and some
+      serum metabolites and biomarkers altered with age were restored to young levels. Blood is
+      the only tissue here that is sampled the same way in humans, which makes it the most
+      translatable readout in the paper and the one most worth pinning to a named clock.

@@ -1,0 +1,38 @@
+# Kwak et al. 2026, Nature Communications. Mosaic, reversible OSKM in mouse epidermis.
+#
+# The companion to EID29 and EID30. Wang 2021 showed that reprogramming the myofiber, not the
+# stem cell, is what regenerates muscle. This shows the same shape in skin: reprogramming a
+# FRACTION of cells changes their neighbours, the T cells around them and the dermis beneath,
+# and the healing benefit appears across tissue that was never reprogrammed at all.
+#
+# Two papers, two tissues, the same conclusion: the effect travels. That has a practical
+# consequence worth stating plainly - if the benefit is non-cell-autonomous, then the fraction of
+# cells you reprogram is a dose, and a smaller dose may carry the same benefit at a lower risk.
+source:
+  type: PubMed
+  id: "41617708"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "mosaic reversible epidermal induction"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: skin
+    age_group: Injury
+    causal_test: "None"
+    statement: >-
+      Transient dedifferentiation of a fraction of epidermal stem cell progeny conferred healing
+      characteristics across the whole skin even without injury, affecting neighbouring
+      epithelial cells and T cells as well as the reprogrammed cells themselves. On wounding,
+      re-epithelialisation accelerated in both wild-type and hyperglycaemic diabetic-model mice,
+      and the effect reached the dermis, with reduced scarring and altered angiogenesis. The
+      hyperglycaemic arm matters: impaired wound healing is one of the few places where a
+      regenerative therapy has an obvious patient population waiting.

@@ -1,0 +1,40 @@
+# Kalies et al. 2026, Basic Research in Cardiology. Non-genetic induction of the Yamanaka
+# factors by a pharmacological cocktail, then hind-limb ischaemia in 21-month-old mice.
+#
+# A third delivery route, and a strange one: not a transgene, not a vector, not mRNA, but drugs
+# that drive the animal's own OSKM. The compounds are individually approved for other
+# indications, which the authors note and which is the whole point of the approach.
+#
+# The feature is OSKM, not the chemical cocktail feature: these compounds induce the Yamanaka
+# factors themselves, whereas the chemical reprogramming cocktails of EID28 and the Mitchell
+# entries work without them. Same bottle, different mechanism, and the atlas should not merge
+# them.
+source:
+  type: PubMed
+  id: "42360485"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "pharmacological non-genetic induction"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 3
+    species: Mus musculus
+    tissue: hindlimb
+    age_group: Injury
+    causal_test: "None"
+    statement: >-
+      A pharmacological cocktail produced robust but time-limited activation of Oct3/4, Sox2,
+      Klf4 and c-Myc without any genetic modification. In 21-month-old C57BL/6 mice, blood flow
+      after hind-limb ischaemia was significantly improved at both 7 and 14 days. The
+      supporting in vitro work in replicative senescent endothelial cells showed reduced p16INK4a
+      and p14ARF, stabilised telomere length by qPCR, and improved proliferation, migration,
+      sprouting and tube formation, with p16 and p14 staying low on long-term culture. Only the
+      in vivo perfusion result is recorded as evidence here; the cell work describes the
+      mechanism proposed for it.

@@ -1,0 +1,37 @@
+# Zhang et al. 2026, Journal of Controlled Release. OSK delivered as mRNA in a lipid
+# nanoparticle, hepatocyte-selective, in CCl4-induced liver fibrosis.
+#
+# Curated for the delivery route as much as the result. Every other entry in this atlas needs a
+# transgenic animal, a virus or a bare plasmid. This is mRNA in an LNP - the platform that has
+# already been given to billions of people. Nothing is integrated, nothing persists, and the dose
+# is the thing you stop giving. If partial reprogramming reaches a clinic for anything other than
+# the eye, this is the likeliest shape of it.
+source:
+  type: PubMed
+  id: "41443352"
+
+feature:
+  type: Factor
+  name: OSK
+
+evidence:
+  - variant: "hepatocyte-selective OSK mRNA lipid nanoparticle"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: liver
+    age_group: Injury
+    causal_test: "None"
+    statement: >-
+      A phospholipid-free three-component lipid nanoparticle built on a fatty-alcohol ionizable
+      lipid delivered OSK mRNA selectively to hepatocytes in a CCl4-induced liver fibrosis
+      model. Fibrotic hepatocytes were transiently reprogrammed to progenitor-like cells,
+      hepatic gene expression was rejuvenated and function recovered, with downregulation of the
+      fibrogenic mediators Tgfb1 and Pdgfb, disrupted hepatocyte-stellate signalling and halted
+      extracellular matrix deposition. The authors report minimal immunogenicity and a
+      favourable safety profile, which is not the same as a safety study and is not recorded as
+      one here.

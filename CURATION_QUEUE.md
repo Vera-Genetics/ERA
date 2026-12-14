@@ -4,8 +4,38 @@ Candidate papers for curation, in the order we mean to work through them.
 
 Found via Paine, Nguyen & Ocampo 2024, *Aging Cell* 23:e14039 (PMID 38040663). **All PMIDs below
 were verified against PubMed on 2026-12-14**: author, year and title match. The review is a good
-way to find the papers and a bad way to classify them — twice its framing contradicted the
-paper's own abstract (see Browder and Doeser). Read the paper, not the review.
+way to find the papers and a bad way to classify them — **three times** its framing contradicted
+the paper's own abstract: Browder, Doeser, and Chondronasiou 2022, listed as a null result when
+it reports methylome, transcriptome and metabolome reversion in four tissues. Read the paper,
+not the review.
+
+Later batches were found by querying PubMed directly rather than by following a review, which is
+the method to prefer from here on.
+
+## How big is this field
+
+Measured on 2026-12-14, not estimated:
+
+| Scope | Papers |
+|---|---|
+| `("partial reprogramming" OR "transient reprogramming" OR "in vivo reprogramming" OR "Yamanaka factors" OR OSKM OR OSK) AND (aging OR ageing OR rejuvenation OR lifespan OR regeneration OR epigenetic)` | 419 |
+| …excluding reviews | 267 |
+| …and mentioning an animal or in vivo work | **176** |
+| …published in the last five years | 106 |
+| Chemical reprogramming, primary research (partly overlapping) | 125 |
+
+**176 is the curatable field.** At the ratio this atlas actually runs at — 1.9 Evidence Items
+per source — that is roughly 330 Evidence Items, about 400 counting the chemical cocktails.
+
+Two larger numbers are traps. *Epigenetic clock* returns 1,156 papers, but clocks are modelled
+here as entities, not evidence, and `bin/rails era:clocks` already seeds thirteen. *Alternative
+factor sets* (Glis1, Esrrb, Zscan4, miR-302, Nanog) returns 1,121, but nearly all of it is iPSC
+work in a dish; perhaps twenty to thirty are in vivo rejuvenation.
+
+The consequence worth planning around: finding papers is not the bottleneck and neither is
+writing them. **Every one of those ~400 items needs an editor who is not its submitter.** At two
+minutes each that is thirteen hours of one person's attention, and it is the only part of this
+that does not parallelise by working harder.
 
 ## How these become Evidence Items
 
@@ -91,6 +121,15 @@ to 57% but in MEFs; its in vivo status is unclear and the review gives no DOI.
 
 - No independent replication of Lu 2020 found. Worth saying so out loud once ERA has enough
   evidence to make the absence visible.
-- Human data: one phase 1 trial in optic neuropathies was reported as dosing its first
-  participant in June 2026, with no results. The source was a wiki. Verify against the trial
-  registry before curating anything as ERA level A or B.
+- Human data: **ER-100** (Life Biosciences), OSK in an AAV delivered by a single intravitreal
+  injection with expression induced by systemic doxycycline, is in a Phase 1 open-label trial,
+  **NCT07290244**, in open-angle glaucoma and NAION. It is the clinical translation of Lu 2020,
+  which is already EID5, EID6 and EID9 here — and our Variant name for those, *OSK AAV2
+  intravitreal, continuous dox*, describes ER-100's mechanism without having meant to.
+
+  Interim data announced by the company report a low dose well tolerated in three glaucoma
+  participants through day 56. **That is a press release, not a paper, and nothing in this atlas
+  comes from a press release.** Register the therapy and the trial, which are verifiable facts;
+  wait for a publication before curating a level A or B Evidence Item from it.
+
+  Levels A and B are both empty. They were built for this.

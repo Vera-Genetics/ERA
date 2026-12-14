@@ -1,0 +1,47 @@
+# Seo et al. 2016, Cell Transplantation. Pluripotency factors delivered into the lateral
+# ventricle after bilateral common carotid artery occlusion.
+source:
+  type: PubMed
+  id: "27455881"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "intracerebroventricular doxycycline, transient"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 3
+    species: Mus musculus
+    tissue: brain
+    age_group: Injury
+    causal_test: "None"
+    statement: >-
+      Transient in situ expression of Pou5f1, Sox2, Myc and Klf4 after transient bilateral common
+      carotid artery occlusion improved performance on rotarod and ladder walking tests.
+      Histology showed proliferation of astrocytes and neural progenitors, increased
+      neovascularisation with upregulated angiogenic factors, and more mature neurons and
+      synaptic markers in the striatum - but no new neurons and no glial scar. The functional
+      endpoint is behavioural, which is the right kind of endpoint; the mechanism behind it is
+      not established by this design.
+
+  - variant: "intracerebroventricular doxycycline, transient"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: "No Adverse Effect"
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 3
+    species: Mus musculus
+    tissue: brain
+    age_group: "N/A"
+    causal_test: "None"
+    statement: >-
+      No dysplasia or tumour development was observed in this model. Recorded because the
+      negative safety result is evidence and because the follow-up period and the sample size
+      that back it are not stated in the abstract. A tumour not seen in a short study is weaker
+      evidence than a tumour seen.

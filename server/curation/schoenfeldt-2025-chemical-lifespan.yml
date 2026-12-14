@@ -1,0 +1,40 @@
+# Schoenfeldt et al. 2025, EMBO Molecular Medicine. Two small molecules, lifespan in C. elegans.
+#
+# The first non-mammalian entry in the atlas, and it exposes a gap in the evidence level ladder.
+# Level C is "Mammal In Vivo, Functional" and level D is "Molecular Only, or In Vitro". A worm
+# lifespan study is an in vivo functional result in an organism that is neither, so it is filed
+# as D with this note rather than claimed as C. The ladder needs a rung for non-mammalian in
+# vivo work, which is not a small omission in a field that does a great deal of it.
+#
+# It also sits in direct tension with the Mitchell entries, where a chemical cocktail did nothing
+# to the transcriptomic age of mouse liver or kidney and was toxic at higher doses. Chemical
+# reprogramming extends lifespan in a worm and has not been shown to move biological age in a
+# mouse. Both rows are true and the atlas should show them together.
+source:
+  type: PubMed
+  id: "40588563"
+
+feature:
+  type: Factor
+  name: Chemical reprogramming cocktail
+
+evidence:
+  - variant: "two-molecule combination, systemic"
+    evidence_type: Longevity
+    evidence_direction: Supports
+    significance: Extended Lifespan
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 3
+    species: Caenorhabditis elegans
+    tissue: whole organism
+    age_group: "N/A"
+    causal_test: "None"
+    statement: >-
+      An optimised combination of two reprogramming molecules significantly extended lifespan
+      and healthspan in C. elegans. The supporting work in aged human cells reported improvement
+      in genomic instability and epigenetic alterations, and the two-molecule combination
+      additionally ameliorated cellular senescence and oxidative stress. The lifespan claim
+      rests on an invertebrate; the human results are in culture. Neither is a mammal, and the
+      only mammalian test of chemical reprogramming against biological age in this atlas found
+      no effect.
