@@ -84,6 +84,14 @@ module Constants
   # lets a reader sort description from demonstration.
   CAUSAL_TESTS = [ "Rescue", "Dose Response", "Single Factor Dropout", "Independent Replication", "None" ]
 
+  # Where the statement came from. ERA is curated with machine help; this is the column that says
+  # so, per item, instead of leaving it to be inferred from a username.
+  #
+  # Order matters: these map to integers by position, and "Unspecified" must stay at 0 so every
+  # row curated before the column existed keeps an honest value rather than being backfilled into
+  # a claim nobody made.
+  CURATION_ORIGINS = [ "Unspecified", "Human", "Agent Assisted", "Agent Proposed" ]
+
   NCCN_GUIDELINES = [
     "Acute Lymphoblastic Leukemia",
     "Acute Myeloid Leukemia",

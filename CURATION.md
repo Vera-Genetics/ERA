@@ -194,6 +194,39 @@ clock, not that every molecular claim does.
 When you hit one of these, do not work around it quietly. Put the reasoning in a comment at the
 top of the YAML file, as the existing ones do.
 
+## `curation_origin`
+
+Every Evidence Item records where its statement came from. Four values:
+
+| Value | What it means |
+| --- | --- |
+| `Human` | A person read the source and wrote the statement. |
+| `Agent Assisted` | A person read the source and wrote the statement with machine help. |
+| `Agent Proposed` | A model drafted the statement from the literature. A human reviewed it before submission, but may not have read the full text. |
+| `Unspecified` | Curated before ERA recorded provenance. Not a claim that a human wrote it. |
+
+ERA is curated with machine help, and an agent that reads the literature and proposes evidence is
+coming. That is a reasonable way to build an atlas. What is not reasonable is building it that way
+without saying so, because the first serious question anyone asks of an AI-assisted database is
+"which parts did the model write, and how many of those survived review?" — and that question is
+answerable only if the answer is recorded at the moment of submission. It cannot be reconstructed
+later: once there are three hundred rows, nobody can tell which were drafted by a person reading a
+PDF and which by a model reading an abstract.
+
+`Unspecified` is the default rather than `Human`, and the forty-two items that predate this column
+keep it. They were drafted with machine help from a mix of abstracts and full texts; recording
+them as `Human` to make the column look tidy would put a falsehood in every one of them.
+
+The value describes **how this row was written**, not how good the underlying study is. An
+`Agent Proposed` item at rating 5 drawn from a well-powered paper is better evidence than a
+`Human` item at rating 2. Provenance and quality are different axes, which is why they are
+different columns.
+
+Note what this does *not* do: it does not make agent-proposed evidence acceptable without review.
+Acceptance still requires an editor who is not the submitter, enforced by the server. The column
+exists so that a reader can weigh a row, and so the field can later be audited — not so that
+anything can be waved through.
+
 ## Loading evidence from YAML
 
 Curating through the web form is fine for one Evidence Item and miserable for twelve. The
@@ -221,6 +254,22 @@ the source; nothing else is.
 
 In production the files live inside the image, so loading a new batch without a rebuild means
 copying them in first — see `DEPLOY.md`.
+
+Provenance is set per entry, or for a whole run:
+
+```yaml
+evidence:
+  - tissue: liver
+    origin: Agent Proposed
+```
+
+```
+bin/rails era:curate AS=username ORIGIN="Agent Proposed"
+```
+
+`ORIGIN=` overrides the files. An entry with neither loads as `Unspecified` and prints a note;
+that is accurate for a hand-written backlog and wrong for anything an agent drafted, so a batch
+that came from an agent must be marked.
 
 ## Submitting and accepting
 

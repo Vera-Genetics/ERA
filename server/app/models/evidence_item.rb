@@ -27,6 +27,7 @@ class EvidenceItem < ActiveRecord::Base
   enum :therapy_interaction_type, Constants::THERAPY_INTERACTION_TYPES
   enum :age_group, Constants::AGE_GROUPS, suffix: true
   enum :causal_test, Constants::CAUSAL_TESTS, suffix: true
+  enum :curation_origin, Constants::CURATION_ORIGINS, suffix: true
 
   has_one :submission_event,
     ->() { where(action: "submitted").includes(:originating_user) },
