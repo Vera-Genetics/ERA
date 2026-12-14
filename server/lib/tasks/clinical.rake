@@ -21,6 +21,7 @@ namespace :era do
     abort "No files in #{dir}." if files.empty?
 
     puts "Registering clinical entities#{dry ? ' (dry run, nothing will be written)' : ''}"
+    created = 0
 
     files.each do |path|
       doc = YAML.safe_load_file(path)
@@ -35,6 +36,7 @@ namespace :era do
           puts "  would create therapy #{name}"
         else
           therapy = Therapy.create!(name: name, description: t["description"], ncit_id: t["ncit_id"])
+          created += 1
           puts "  created therapy #{name} (##{therapy.id})"
         end
       end
@@ -48,11 +50,20 @@ namespace :era do
           puts "  would create trial #{nct}"
         else
           trial = ClinicalTrial.create!(nct_id: nct, name: c["name"], description: c["description"])
+          created += 1
           puts "  created trial #{nct} (##{trial.id}); name and description will arrive from clinicaltrials.gov"
         end
       end
     end
 
-    puts "\n  done."
+    # The browse pages read materialized views, not the tables. Without this a therapy exists,
+    # answers the API, and is invisible at /therapies/home - which looks exactly like the task
+    # having silently done nothing.
+    unless dry || created.zero?
+      puts "\nRefreshing the browse tables..."
+      RefreshMaterializedViews.perform_now(views: "all")
+    end
+
+    puts "  done."
   end
 end
