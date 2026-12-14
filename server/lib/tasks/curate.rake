@@ -75,6 +75,12 @@ namespace :era do
       puts "Refreshing the browse tables..."
       RefreshMaterializedViews.perform_now(views: "all")
       puts "  done."
+
+      # The search box reads Elasticsearch, not Postgres. Without this the evidence exists,
+      # the browse tables show it, the API answers for it, and searching for it finds nothing.
+      puts "Reindexing search..."
+      ReindexSearch.perform_now
+      puts "  done."
     end
   end
 
