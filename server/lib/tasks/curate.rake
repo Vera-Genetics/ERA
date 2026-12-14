@@ -70,12 +70,10 @@ namespace :era do
 
   # Namespaced away from the task body so each step reads as one idea.
   module Curation
-    FEATURE_TYPES = {
-      "Gene" => Features::Gene,
-      "Factor" => Features::Factor,
-      "Fusion" => Features::Fusion,
-      "Region" => Features::Region,
-    }.freeze
+    # Names, not classes. A rake file is loaded during assets:precompile while the image is
+    # being built, and naming Features::Gene there raises NameError before the app's classes
+    # are loadable. The constant is resolved when the task actually runs.
+    FEATURE_TYPES = %w[Gene Factor Fusion Region].freeze
 
     module_function
 
@@ -112,8 +110,10 @@ namespace :era do
       # Actions::CreateFeature calls .new on what it is given, so it wants the class. A fixed
       # list rather than constantize: a YAML file should not be able to name any class in the
       # application and have it instantiated.
-      klass = FEATURE_TYPES[type]
-      raise StandardError.new("Unknown feature type #{type}. One of: #{FEATURE_TYPES.keys.join(', ')}") if klass.nil?
+      unless FEATURE_TYPES.include?(type)
+        raise StandardError.new("Unknown feature type #{type}. One of: #{FEATURE_TYPES.join(', ')}")
+      end
+      klass = "Features::#{type}".constantize
 
       cmd = Activities::CreateFeature.new(
         originating_user: user,
