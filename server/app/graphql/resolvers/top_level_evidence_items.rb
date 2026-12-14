@@ -76,6 +76,24 @@ class Resolvers::TopLevelEvidenceItems < GraphQL::Schema::Resolver
   option(:significance, type: Types::EvidenceSignificanceType, description: "Filtering on the evidence significance.") do |scope, value|
     scope.where(significance: value)
   end
+  # ERA's own axes. Without these the four context fields are visible and unusable: the browse
+  # table could show tissue and age group but not filter on them, and any client wanting
+  # "everything measured in aged kidney" had to pull the whole table and filter it itself.
+  #
+  # tissue and species are substring matches because they are free text against UBERON and NCBI
+  # Taxonomy labels rather than enums; "muscle" should find "skeletal muscle".
+  option(:tissue, type: GraphQL::Types::String, description: "Substring filtering on the tissue the result was measured in.") do |scope, value|
+    scope.where("evidence_items.tissue ILIKE ?", "%#{value}%")
+  end
+  option(:species, type: GraphQL::Types::String, description: "Substring filtering on the species scientific name.") do |scope, value|
+    scope.where("evidence_items.species ILIKE ?", "%#{value}%")
+  end
+  option(:age_group, type: Types::AgeGroupType, description: "Filtering on the state of the system: young, aged, progeroid, injured.") do |scope, value|
+    scope.where(age_group: value)
+  end
+  option(:causal_test, type: Types::CausalTestType, description: "Filtering on how hard causality was tested.") do |scope, value|
+    scope.where(causal_test: value)
+  end
   option(:variant_origin, type: Types::VariantOriginType, description: "Filtering on the evidence variant origin.") do |scope, value|
     scope.where(variant_origin: value)
   end
