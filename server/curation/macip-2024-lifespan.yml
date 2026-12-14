@@ -1,0 +1,71 @@
+# Macip et al. 2024, Cellular Reprogramming. Systemic AAV-delivered inducible OSK in 124-week-old
+# wild-type mice.
+#
+# The most important paper in the atlas so far, and the one to read critically. Ocampo 2016
+# extended lifespan in a progeroid mouse, which is a disease model; this reports it in naturally
+# aged wild-type animals, which is the claim that matters. A 109% extension of *median remaining*
+# lifespan is not a 109% extension of lifespan - the animals were already 124 weeks old, so the
+# baseline remaining span was short and the percentage is large for that reason. The statement
+# says so, because the headline number travels further than the caveat.
+source:
+  type: PubMed
+  id: "38381405"
+
+feature:
+  type: Factor
+  name: OSK
+
+evidence:
+  - variant: "AAV systemic, inducible, aged wild-type"
+    evidence_type: Longevity
+    evidence_direction: Supports
+    significance: Extended Lifespan
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: whole organism
+    age_group: Aged
+    causal_test: "None"
+    statement: >-
+      Systemically delivered adeno-associated viruses encoding an inducible OSK system, given to
+      124-week-old male wild-type mice, extended median remaining lifespan by 109% over
+      wild-type controls. The denominator matters: the animals were already old at treatment, so
+      this is a large proportional gain on a short remaining span, not a doubling of lifespan.
+      Reported in males only. No factor dropout or rescue arm was run, so the result establishes
+      that the intervention extends survival in this model, not which factor does it.
+
+  - variant: "AAV systemic, inducible, aged wild-type"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 3
+    species: Mus musculus
+    tissue: whole organism
+    age_group: Aged
+    causal_test: "None"
+    statement: >-
+      The same cohort showed significant improvement in frailty scores alongside the survival
+      benefit, indicating the added time was not spent in a worse state. Frailty indices are
+      composite and observer-scored; the improvement is recorded here as organismal function
+      rather than as a specific tissue endpoint.
+
+  - variant: "exogenous OSK in human keratinocytes"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: Younger Profile
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 2
+    species: Homo sapiens
+    tissue: skin
+    age_group: "N/A"
+    causal_test: "None"
+    clock: Unspecified
+    statement: >-
+      Human keratinocytes expressing exogenous OSK showed epigenetic markers of age reversal.
+      This is in vitro and in a different species from the survival result above, so it supports
+      the mechanism rather than the lifespan claim. The clock is recorded as Unspecified because
+      which model was used has not been checked against the paper's methods.
