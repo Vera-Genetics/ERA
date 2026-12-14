@@ -1,0 +1,173 @@
+# Loads Evidence Items from the YAML files in server/curation/.
+#
+# Typing thirty-five Evidence Items into a web form is not curation, it is data entry, and the
+# form gives you nowhere to record why a value was chosen. A YAML file does: it lives in git, a
+# reviewer can read the diff, a mistake is one line to fix, and rebuilding the database from
+# scratch replays every decision in order.
+#
+#   bin/rails era:curate AS=username              # load everything not already loaded
+#   bin/rails era:curate AS=username DRY=1        # say what would happen, change nothing
+#   bin/rails era:curate AS=username ONLY=lu-2020 # one file
+#
+# Everything is submitted as the named user, exactly as if they had used the form, and lands in
+# 'submitted' state waiting for an editor. The task never accepts anything: the one-person-cannot-
+# -accept-their-own-work rule is the point of ERA, not an obstacle to route around.
+#
+# Re-running is safe. Sources, features and variants are found before they are created, and an
+# Evidence Item whose duplicate already exists is skipped with a note rather than failing.
+require "yaml"
+
+namespace :era do
+  desc "Load Evidence Items from the YAML files in server/curation/"
+  task curate: :environment do
+    username = ENV["AS"].presence
+    abort "Usage: bin/rails era:curate AS=<username>  (see bin/rails era:users)" if username.nil?
+
+    user = User.find_by(username: username)
+    abort "No user named #{username}. Run bin/rails era:users to see who exists." if user.nil?
+
+    dry = ENV["DRY"].present?
+    only = ENV["ONLY"].presence
+
+    dir = Rails.root.join("curation")
+    files = Dir[dir.join("*.yml")].sort
+    files = files.select { |f| File.basename(f).include?(only) } if only
+    abort "No curation files matched in #{dir}." if files.empty?
+
+    puts "Curating as #{user.username}#{dry ? ' (dry run, nothing will be written)' : ''}"
+    loaded = skipped = 0
+
+    files.each do |path|
+      name = File.basename(path)
+      doc = YAML.safe_load_file(path)
+      puts "\n#{name}"
+
+      begin
+        source = Curation.find_or_create_source(doc.fetch("source"), dry: dry)
+        feature = Curation.find_or_create_feature(doc.fetch("feature"), user: user, dry: dry)
+
+        doc.fetch("evidence").each do |entry|
+          variant = Curation.find_or_create_variant(entry.fetch("variant"), feature: feature, user: user, dry: dry)
+          result = Curation.submit(entry, source: source, variant: variant, user: user, dry: dry)
+          case result
+          in [ :loaded, eid ] then loaded += 1; puts "  EID#{eid}  #{entry['tissue']} / #{entry['age_group']}"
+          in [ :skipped, why ] then skipped += 1; puts "  skipped: #{why}"
+          in [ :dry, label ] then puts "  would submit: #{label}"
+          end
+        end
+      rescue StandardError => e
+        puts "  FAILED: #{e.message}"
+      end
+    end
+
+    puts "\n#{loaded} loaded, #{skipped} already present."
+    unless dry || loaded.zero?
+      puts "Refreshing the browse tables..."
+      RefreshMaterializedViews.perform_now(views: "all")
+      puts "  done."
+    end
+  end
+
+  # Namespaced away from the task body so each step reads as one idea.
+  module Curation
+    module_function
+
+    def find_or_create_source(spec, dry:)
+      type = spec.fetch("type")
+      id = spec.fetch("id").to_s
+      existing = Source.find_by(source_type: type, citation_id: id)
+      return existing if existing
+
+      return Source.new(source_type: type, citation_id: id) if dry
+
+      source = Source.new(source_type: type, citation_id: id)
+      # Without this the Source exists but shows up as a bare number everywhere in the UI.
+      FetchSourceData.perform_now(source)
+      source.save!
+      puts "  created source #{type}:#{id} - #{source.citation}"
+      source
+    end
+
+    def find_or_create_feature(spec, user:, dry:)
+      name = spec.fetch("name")
+      type = spec.fetch("type")
+      existing = Feature.joins(:feature_instance)
+        .where(name: name, feature_instances: { type: "Features::#{type}" })
+        .first
+      existing ||= Feature.find_by(name: name)
+      return existing if existing
+
+      return Feature.new(name: name) if dry
+
+      cmd = Activities::CreateFeature.new(
+        originating_user: user,
+        organization_id: nil,
+        feature_name: name,
+        feature_instance_type: type
+      )
+      cmd.perform
+      raise StandardError.new(cmd.errors.join(", ")) unless cmd.succeeded?
+      puts "  created feature #{type} #{name}"
+      cmd.feature
+    end
+
+    def find_or_create_variant(name, feature:, user:, dry:)
+      existing = Variant.find_by(feature_id: feature.id, name: name) if feature.persisted?
+      return existing if existing
+
+      return Variant.new(name: name) if dry
+
+      cmd = Activities::CreateVariant.new(
+        originating_user: user,
+        organization_id: nil,
+        variant_name: name,
+        feature_id: feature.id
+      )
+      cmd.perform
+      raise StandardError.new(cmd.errors.join(", ")) unless cmd.succeeded?
+      puts "  created variant #{name}"
+      cmd.variant
+    end
+
+    def submit(entry, source:, variant:, user:, dry:)
+      label = "#{entry['tissue']} / #{entry['age_group']}"
+      return [ :dry, label ] if dry
+
+      mp = variant.single_variant_molecular_profile
+      raise StandardError.new("Variant #{variant.name} has no single-variant molecular profile") if mp.nil?
+
+      attrs = {
+        molecular_profile_id: mp.id,
+        source_id: source.id,
+        evidence_type: entry.fetch("evidence_type"),
+        evidence_direction: entry.fetch("evidence_direction"),
+        significance: entry.fetch("significance"),
+        evidence_level: entry.fetch("evidence_level"),
+        variant_origin: entry.fetch("variant_origin"),
+        rating: entry.fetch("rating"),
+        description: entry.fetch("statement").strip,
+        species: entry.fetch("species"),
+        tissue: entry.fetch("tissue"),
+        age_group: entry.fetch("age_group"),
+        causal_test: entry.fetch("causal_test"),
+      }
+
+      # The same duplicate rule the form applies, checked here so a re-run is a no-op rather
+      # than a wall of validation errors.
+      duplicate = EvidenceItem.where(attrs.except(:description, :rating))
+        .where(status: [ "submitted", "accepted" ]).first
+      return [ :skipped, "EID#{duplicate.id} already covers #{label}" ] if duplicate
+
+      evidence = EvidenceItem.new(attrs)
+      cmd = Activities::SubmitEvidenceItem.new(
+        originating_user: user,
+        evidence_item: evidence,
+        organization_id: nil,
+        note: entry["note"] || "Loaded from #{source.source_type}:#{source.citation_id} by era:curate."
+      )
+      cmd.perform
+      raise StandardError.new(cmd.errors.join(", ")) unless cmd.succeeded?
+      [ :loaded, evidence.id ]
+    end
+  end
+end
