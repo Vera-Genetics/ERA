@@ -101,6 +101,10 @@ class EvidenceItem < ActiveRecord::Base
       :rating,
       :therapy_interaction_type,
       :therapy_ids,
+      :species,
+      :tissue,
+      :age_group,
+      :causal_test,
     ]
   end
 end
