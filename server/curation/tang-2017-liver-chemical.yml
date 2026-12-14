@@ -1,0 +1,37 @@
+# Tang et al. 2017, Scientific Reports. Small-molecule cocktails, no transgene and no virus.
+#
+# The first non-OSKM feature in the atlas, and the reason the Feature axis exists. Everything
+# else here is a Yamanaka factor set delivered by a transgenic animal or a vector. This is a drug
+# given to a normal mouse. Whatever its effect size, it is the only entry whose delivery route
+# already exists in a clinic.
+#
+# Rated low on purpose: the abstract does not name the compounds in the cocktail, so the
+# intervention cannot be identified from what has been read. The variant name should be replaced
+# with the actual compound list once someone reads the paper.
+source:
+  type: PubMed
+  id: "28190217"
+
+feature:
+  type: Factor
+  name: Chemical reprogramming cocktail
+
+evidence:
+  - variant: "drug cocktail, systemic, acute liver injury"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 2
+    species: Mus musculus
+    tissue: liver
+    age_group: Injury
+    causal_test: "None"
+    statement: >-
+      Cocktails of small chemical compounds selected for promoting cell reprogramming in vitro
+      were given to mice with acute liver injury from partial hepatectomy or toxic treatment,
+      and improved liver regeneration and hepatic function. The proposed mechanism is that
+      pluripotency genes already activated by the injury are further upregulated by the
+      cocktail. The compounds are not named in the abstract, so this entry identifies an effect
+      without yet identifying the intervention that produced it.
