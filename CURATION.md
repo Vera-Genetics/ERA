@@ -34,8 +34,8 @@ what we put in each layer.
 | Feature (Factor) | The intervention: `OSK`, `OSKM`, `7c`, `dCas9-TET1` |
 | Variant | The concrete regime: delivery vehicle, cyclic or continuous, pulse length, number of cycles, dose |
 | MolecularProfile | Combinations: *OSK via AAV2 **AND NOT** c-Myc* |
-| Disease | The indication, when there is one (glaucoma, NAION, Hutchinson-Gilford progeria) |
-| Therapy | The delivery agent or co-treatment (AAV serotype, doxycycline, an LNP formulation) |
+| Disease | Unused. The four ERA evidence types forbid it: ageing is not a Disease Ontology term, and demanding one would make every curator invent a label |
+| Therapy | A named clinical candidate, when the study administered one — `ER-100`. Optional, never required, and never the construct: the delivery vehicle and regime belong in the Variant |
 | Phenotype | What was measured, including the clock: `Horvath2013 (EPICv2)`, `DunedinPACE` |
 | Source | The paper, by PubMed ID |
 
@@ -193,6 +193,43 @@ clock, not that every molecular claim does.
 
 When you hit one of these, do not work around it quietly. Put the reasoning in a comment at the
 top of the YAML file, as the existing ones do.
+
+## Therapies
+
+ERA's four evidence types allow a therapy and never require one. CIViC needs only two states —
+a therapy is either the subject of the claim or irrelevant to it — but ERA has a third case.
+
+Most reprogramming evidence tests a construct nobody has named. "OSKM dox-inducible, cyclic 2d
+on / 5d off" is a method, not a product, and it belongs in the Molecular Profile where it already
+lives. Requiring a therapy would force a curator to invent a product name for a mouse experiment,
+which is how an atlas starts lying.
+
+But some evidence tests a named clinical candidate, and when it does, that name is the first
+thing a reader wants to follow. ER-100 is the first: Life Biosciences' OSK gene therapy, one
+intravitreal AAV injection switched on by oral doxycycline, in Phase 1 as NCT07290244. Its
+preclinical basis is Lu et al. 2020, which is EID5, EID6 and EID9 here.
+
+**Do not retrofit a therapy onto preclinical evidence.** Lu 2020 tested an OSK AAV construct in
+mice; it did not test ER-100. Tagging those three items with the product name would quietly
+convert "this modality worked in mice" into "this drug has evidence", which is exactly the
+inference the atlas exists to prevent. A therapy goes on an item only when the study administered
+that therapy.
+
+This is why ER-100 is registered with zero evidence attached, and why that is the honest state of
+the field rather than a gap in the data: the Phase 1 interim results have been reported by the
+company, not published, and ERA cites PubMed and ASCO. There is no source, so there is no claim.
+When the trial publishes, the evidence has somewhere to go.
+
+Therapies and trials are registered with their own task, not through `era:curate`:
+
+```
+bin/rails era:clinical DRY=1
+bin/rails era:clinical
+```
+
+They are entities, not claims: a therapy asserts nothing by itself, needs no source and no
+reviewer. Keeping the tasks apart stops a product name from arriving through the same door as a
+result.
 
 ## `curation_origin`
 

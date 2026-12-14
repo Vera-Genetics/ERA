@@ -23,16 +23,23 @@ class EvidenceItemValidator < ActiveModel::Validator
       record.errors.add :disease_id, "Disease is deprecated. Select a different term or - if the current term is a duplicate - delete and reenter it to switch to the non-deprecated one."
     end
 
-    if validator[:therapy]
+    # Three states, not two. CIViC needs only "required" and "forbidden" because a therapy is
+    # either the subject of the claim or irrelevant to it. ERA has a third case: most of its
+    # evidence tests a construct nobody has named - "OSKM dox-inducible, cyclic" is a method, not
+    # a product - but some of it will test a named clinical candidate, and when it does, the
+    # name is the thing a reader most wants to follow. So therapies are allowed and never
+    # demanded: requiring one would force a curator to invent a product name for a mouse
+    # experiment, which is how an atlas starts lying.
+    therapy_rule = validator[:therapy]
+    if therapy_rule == :optional
+      flag_deprecated_therapies(record) if record.therapy_ids.present?
+    elsif therapy_rule
       if record.therapy_ids.blank?
         record.errors.add :therapy_ids, "Therapy required for #{record.evidence_type} evidence type"
       else
-        deprecated_therapies = record.therapies.select { |t| t.deprecated }
-        if deprecated_therapies.count > 0
-          record.errors.add :therapy_ids, "One or more Therapy is deprecated. Select a different term. The current term may have been added into CIViC twice on accident and has been deprecated. Switch to the non-deprecated term by deleting the current term from the Revise form and re-entering it."
-        end
+        flag_deprecated_therapies(record)
       end
-    elsif !validator[:therapy] && !record.therapy_ids.blank?
+    elsif record.therapy_ids.present?
       record.errors.add :therapy_ids, "Therapy cannot be set for #{record.evidence_type} evidence type"
     end
 
@@ -69,6 +76,11 @@ class EvidenceItemValidator < ActiveModel::Validator
     if record.source.deprecated
       record.errors.add :source_id, "Source has been deprecated"
     end
+  end
+
+  def flag_deprecated_therapies(record)
+    return if record.therapies.none? { |t| t.deprecated }
+    record.errors.add :therapy_ids, "One or more Therapy is deprecated. Select a different term. The current term may have been added into CIViC twice on accident and has been deprecated. Switch to the non-deprecated term by deleting the current term from the Revise form and re-entering it."
   end
 
   def valid_types
@@ -116,25 +128,25 @@ class EvidenceItemValidator < ActiveModel::Validator
         significance: [ "Extended Lifespan", "Shortened Lifespan", "No Change" ],
         evidence_direction: [ "Supports", "Does Not Support" ],
         disease: false,
-        therapy: false,
+        therapy: :optional,
       },
       "Physiology" => {
         significance: [ "Improved Function", "Impaired Function", "No Change" ],
         evidence_direction: [ "Supports", "Does Not Support" ],
         disease: false,
-        therapy: false,
+        therapy: :optional,
       },
       "Molecular" => {
         significance: [ "Younger Profile", "Older Profile", "No Change" ],
         evidence_direction: [ "Supports", "Does Not Support" ],
         disease: false,
-        therapy: false,
+        therapy: :optional,
       },
       "Safety" => {
         significance: [ "Tumorigenic", "Toxic", "Lethal", "No Adverse Effect" ],
         evidence_direction: [ "Supports", "Does Not Support" ],
         disease: false,
-        therapy: false,
+        therapy: :optional,
       },
     }
   end
