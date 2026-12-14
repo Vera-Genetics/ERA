@@ -28,6 +28,7 @@ class EvidenceItem < ActiveRecord::Base
   enum :age_group, Constants::AGE_GROUPS, suffix: true
   enum :causal_test, Constants::CAUSAL_TESTS, suffix: true
   enum :curation_origin, Constants::CURATION_ORIGINS, suffix: true
+  enum :effect_unit, Constants::EFFECT_UNITS, suffix: true
 
   has_one :submission_event,
     ->() { where(action: "submitted").includes(:originating_user) },
