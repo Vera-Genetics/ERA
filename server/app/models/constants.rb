@@ -96,6 +96,11 @@ module Constants
   # list of ways for two comparable results to end up incomparable. Percent covers most of it.
   EFFECT_UNITS = [ "Percent", "Percentage Points", "Days", "Weeks", "Months", "Years", "Fold Change" ]
 
+  # What one Evidence Item can say about another. Directed: a 2026 paper replicating a 2020 one
+  # is a fact about the 2026 paper. Short on purpose - every extra relation is one more thing a
+  # curator has to choose between, and three cover what this literature actually does.
+  EVIDENCE_RELATIONS = [ "Replicates", "Contradicts", "Supersedes" ]
+
   NCCN_GUIDELINES = [
     "Acute Lymphoblastic Leukemia",
     "Acute Myeloid Leukemia",
