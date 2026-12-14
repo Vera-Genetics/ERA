@@ -1380,6 +1380,22 @@ export type ClinvarInput = {
   notApplicable?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
+/** An epigenetic or transcriptomic ageing clock, identified by model, version and platform. */
+export type Clock = {
+  __typename: 'Clock';
+  description?: Maybe<Scalars['String']['output']>;
+  /** Model, version and platform together, as CURATION.md asks curators to cite a clock. */
+  displayName: Scalars['String']['output'];
+  evidenceItemCount: Scalars['Int']['output'];
+  id: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  /** The assay the model was trained or read on. The same model on 450K and on EPICv2 does not give the same answer. */
+  platform?: Maybe<Scalars['String']['output']>;
+  species?: Maybe<Scalars['String']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
+  version?: Maybe<Scalars['String']['output']>;
+};
+
 export type Coi = {
   __typename: 'Coi';
   coiPresent: Scalars['Boolean']['output'];
@@ -2395,6 +2411,8 @@ export type EvidenceItem = Commentable & EventOriginObject & EventSubject & Flag
   assertions: Array<Assertion>;
   /** Causal test the study performed, if any - rescue, dose response, factor dropout, replication. */
   causalTest?: Maybe<CausalTest>;
+  /** For Molecular evidence, the ageing clock the claim rests on. Null on every other evidence type. */
+  clock?: Maybe<Clock>;
   /** List and filter comments. */
   comments: CommentConnection;
   description: Scalars['String']['output'];
@@ -2520,6 +2538,8 @@ export type EvidenceItemFields = {
   ageGroup: AgeGroup;
   /** The causal test the study performed, if any. */
   causalTest: CausalTest;
+  /** The ageing clock this Molecular evidence rests on. Required for Molecular evidence, forbidden otherwise. */
+  clockId?: InputMaybe<Scalars['Int']['input']>;
   /** The Evidence Items's description/summary text. */
   description: NullableStringInput;
   /** The ID of the disease (if applicable) for this EvidenceItem */
@@ -2616,7 +2636,11 @@ export enum EvidenceSignificance {
   Benign = 'BENIGN',
   BetterOutcome = 'BETTER_OUTCOME',
   DominantNegative = 'DOMINANT_NEGATIVE',
+  ExtendedLifespan = 'EXTENDED_LIFESPAN',
   GainOfFunction = 'GAIN_OF_FUNCTION',
+  ImpairedFunction = 'IMPAIRED_FUNCTION',
+  ImprovedFunction = 'IMPROVED_FUNCTION',
+  Lethal = 'LETHAL',
   LikelyBenign = 'LIKELY_BENIGN',
   /** Likely Oncogenic */
   LikelyOncogenic = 'LIKELY_ONCOGENIC',
@@ -2625,6 +2649,9 @@ export enum EvidenceSignificance {
   Na = 'NA',
   Negative = 'NEGATIVE',
   Neomorphic = 'NEOMORPHIC',
+  NoAdverseEffect = 'NO_ADVERSE_EFFECT',
+  NoChange = 'NO_CHANGE',
+  OlderProfile = 'OLDER_PROFILE',
   Oncogenicity = 'ONCOGENICITY',
   Pathogenic = 'PATHOGENIC',
   PoorOutcome = 'POOR_OUTCOME',
@@ -2634,9 +2661,13 @@ export enum EvidenceSignificance {
   ReducedSensitivity = 'REDUCED_SENSITIVITY',
   Resistance = 'RESISTANCE',
   Sensitivityresponse = 'SENSITIVITYRESPONSE',
+  ShortenedLifespan = 'SHORTENED_LIFESPAN',
+  Toxic = 'TOXIC',
+  Tumorigenic = 'TUMORIGENIC',
   UnalteredFunction = 'UNALTERED_FUNCTION',
   UncertainSignificance = 'UNCERTAIN_SIGNIFICANCE',
-  Unknown = 'UNKNOWN'
+  Unknown = 'UNKNOWN',
+  YoungerProfile = 'YOUNGER_PROFILE'
 }
 
 export type EvidenceSignificanceTypeSearchInput = {
@@ -2686,10 +2717,14 @@ export type EvidenceStatusTypeSearchInput = {
 export enum EvidenceType {
   Diagnostic = 'DIAGNOSTIC',
   Functional = 'FUNCTIONAL',
+  Longevity = 'LONGEVITY',
+  Molecular = 'MOLECULAR',
   Oncogenic = 'ONCOGENIC',
+  Physiology = 'PHYSIOLOGY',
   Predictive = 'PREDICTIVE',
   Predisposing = 'PREDISPOSING',
-  Prognostic = 'PROGNOSTIC'
+  Prognostic = 'PROGNOSTIC',
+  Safety = 'SAFETY'
 }
 
 export type EvidenceTypeTypeSearchInput = {
