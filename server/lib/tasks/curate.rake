@@ -80,7 +80,10 @@ namespace :era do
 
       return Source.new(source_type: type, citation_id: id) if dry
 
-      source = Source.new(source_type: type, citation_id: id)
+      # Saved first on purpose: the PubMed scraper writes AuthorsSource rows as it goes, and
+      # those require a source that exists. Fetching against an unsaved record fails with
+      # "Validation failed: Source must exist".
+      source = Source.create!(source_type: type, citation_id: id)
       # Without this the Source exists but shows up as a bare number everywhere in the UI.
       FetchSourceData.perform_now(source)
       source.save!
