@@ -18,6 +18,8 @@ import {
 } from '@app/core/utilities/datatable-helpers'
 import { ScrollEvent } from '@app/directives/table-scroll/table-scroll.directive'
 import {
+  AgeGroup,
+  CausalTest,
   EvidenceBrowseGQL,
   EvidenceBrowseQuery,
   EvidenceBrowseQueryVariables,
@@ -64,6 +66,9 @@ export interface EvidenceTableUserFilters {
   molecularProfileNameInput?: Maybe<string>
   geneSymbolInput?: Maybe<string>
   statusInput?: Maybe<EvidenceStatusFilter>
+  tissueInput?: Maybe<string>
+  ageGroupInput?: Maybe<AgeGroup>
+  causalTestInput?: Maybe<CausalTest>
 }
 
 @UntilDestroy()
@@ -126,6 +131,9 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
 
   // filters
   SignificanceInput: Maybe<EvidenceSignificance>
+  tissueInput: Maybe<string>
+  ageGroupInput: Maybe<AgeGroup>
+  causalTestInput: Maybe<CausalTest>
   descriptionInput: Maybe<string>
   diseaseNameInput: Maybe<string>
   therapyNameInput: Maybe<string>
@@ -167,6 +175,9 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
     this.queryRef = this.gql.watch({
       assertionId: this.assertionId,
       significance: this.SignificanceInput ? this.SignificanceInput : undefined,
+      tissue: this.tissueInput,
+      ageGroup: this.ageGroupInput ? this.ageGroupInput : undefined,
+      causalTest: this.causalTestInput ? this.causalTestInput : undefined,
       clinicalTrialId: this.clinicalTrialId,
       description: this.descriptionInput,
       diseaseId: this.diseaseId,
@@ -330,11 +341,45 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
         molecularProfileName: this.molecularProfileNameInput
           ? this.molecularProfileNameInput
           : undefined,
+        tissue: this.tissueInput,
+        ageGroup: this.ageGroupInput ? this.ageGroupInput : undefined,
+        causalTest: this.causalTestInput ? this.causalTestInput : undefined,
         ids: this.ids ? this.ids : undefined,
       })
       .then(() => this.scrollIndex$.next(0))
 
     this.cdr.detectChanges()
+  }
+
+  // The four ERA significances that mean the intervention helped, and the six that mean it did
+  // harm. 'No Change' and 'No Adverse Effect' are deliberately on opposite sides of that line:
+  // a result that failed to show a benefit has not shown a harm.
+  private static BENEFIT = new Set<string>([
+    'EXTENDED_LIFESPAN',
+    'IMPROVED_FUNCTION',
+    'YOUNGER_PROFILE',
+    'NO_ADVERSE_EFFECT',
+  ])
+  private static HARM = new Set<string>([
+    'SHORTENED_LIFESPAN',
+    'IMPAIRED_FUNCTION',
+    'OLDER_PROFILE',
+    'TUMORIGENIC',
+    'TOXIC',
+    'LETHAL',
+  ])
+
+  // A 'Does Not Support' direction inverts the claim rather than reversing its sign, so it is
+  // neither: the paper argues against the significance, whatever that significance was.
+  outcomeColor(
+    significance: Maybe<EvidenceSignificance>,
+    direction: Maybe<EvidenceDirection>
+  ): string {
+    if (!significance) return 'default'
+    if (direction === 'DOES_NOT_SUPPORT') return 'orange'
+    if (CvcEvidenceTableComponent.HARM.has(significance)) return 'red'
+    if (CvcEvidenceTableComponent.BENEFIT.has(significance)) return 'green'
+    return 'default'
   }
 
   statusChanged() {
