@@ -195,6 +195,69 @@ setup** (a stray indent on a heredoc's closing `EOF`, a lost quote splitting
 `heredoc>` or `dquote>` prompt, `Ctrl+C` out and prefer short single-quoted
 one-liners, or `nano` a file and run that instead of piping a heredoc.
 
+## Regenerating the GraphQL types
+
+Change a `*.gql` document or a GraphQL type on the server and the generated TypeScript goes
+stale. The Angular build then fails with `TS2339: Property 'x' does not exist`, often naming
+something you did not touch.
+
+**`client/src/app/generated/server.model.graphql` is generated code that must be committed.**
+Codegen reads the schema from that file, not from a running server. If the file is behind the
+Ruby types, the next `yarn generate-apollo` regenerates `civic.apollo.ts` from the stale schema
+and **silently deletes** whatever the schema no longer declares. Nothing fails at that point.
+The build fails later, far from the change that caused it. This has happened: the vocabulary PR
+committed `civic.apollo.ts` and not the schema dump, and the next codegen run removed every
+enum value it had added.
+
+So: dump the schema, copy it out, regenerate, and commit **both** files.
+
+```bash
+# The production image carries the built client in server/public, not the source tree, so the
+# directory the rake task writes into does not exist until you make it.
+docker compose -f docker-compose.prod.yml --env-file .env.production exec -u root server mkdir -p /client/src/app/generated
+docker compose -f docker-compose.prod.yml --env-file .env.production exec -u root server bin/rails graphql:schema:dump
+docker cp era-production-server-1:/client/src/app/generated/server.model.graphql client/src/app/generated/server.model.graphql
+```
+
+Check the dump actually carries the change before going on — an empty or unchanged file here is
+the failure mode that wastes the most time:
+
+```bash
+grep -c LONGEVITY client/src/app/generated/server.model.graphql
+```
+
+Then regenerate. **This must be pasted as a single line.** Split across two, `sh` runs `yarn` on
+its own and then looks for a program called `generate-apollo`, giving
+`sh: 2: generate-apollo: not found`:
+
+```bash
+docker run --rm -v "$PWD/client":/client -w /client node:22-bookworm sh -c "yarn install --frozen-lockfile && yarn generate-apollo"
+```
+
+`git status client/src/app/generated` should now show **two** modified files. One means codegen
+did not run.
+
+Note `--env-file .env.production` on every `exec`. Without it, compose fails to interpolate
+`SECRET_KEY_BASE` and refuses before reaching the container.
+
+## Loading a curation batch without rebuilding
+
+`server/curation/*.yml` lives inside the image, so a `git pull` on the host does not put new
+files where `era:curate` looks. For data-only changes, copy them in:
+
+```bash
+git pull
+docker cp server/curation/. era-production-server-1:/rails/curation/
+docker compose -f docker-compose.prod.yml --env-file .env.production exec server bin/rails era:curate AS=username DRY=1
+```
+
+Watch the byte count `docker cp` prints. If it is smaller than the directory on disk, the pull
+did not land — `git pull` says *Already up to date* when the current branch is not `main`, even
+as it fetches new commits into `origin/main`. Check with `git branch --show-current`.
+
+The copy is not durable: a rebuild restores the image's own copy. Do the ordinary
+`up -d --build` afterwards so the container and the repository agree.
+
 ## Known quirks / already-fixed footguns
 
 These were real bugs hit getting this deployment working; documented in case
