@@ -99,6 +99,33 @@ class EvidenceItemValidator < ActiveModel::Validator
         disease: false,
         therapy: false,
       },
+      # --- ERA ------------------------------------------------------------------------------
+      # None of the four requires a disease. Ageing is not a disease in the Disease Ontology,
+      # and demanding one would force every curator to invent a term.
+      "Longevity" => {
+        significance: [ "Extended Lifespan", "Shortened Lifespan", "No Change" ],
+        evidence_direction: [ "Supports", "Does Not Support" ],
+        disease: false,
+        therapy: false,
+      },
+      "Physiology" => {
+        significance: [ "Improved Function", "Impaired Function", "No Change" ],
+        evidence_direction: [ "Supports", "Does Not Support" ],
+        disease: false,
+        therapy: false,
+      },
+      "Molecular" => {
+        significance: [ "Younger Profile", "Older Profile", "No Change" ],
+        evidence_direction: [ "Supports", "Does Not Support" ],
+        disease: false,
+        therapy: false,
+      },
+      "Safety" => {
+        significance: [ "Tumorigenic", "Toxic", "Lethal", "No Adverse Effect" ],
+        evidence_direction: [ "Supports", "Does Not Support" ],
+        disease: false,
+        therapy: false,
+      },
     }
   end
 end

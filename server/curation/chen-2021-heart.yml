@@ -1,8 +1,7 @@
 # Chen et al. 2021, Science. Cardiomyocyte-specific OSKM.
 #
-# Held back until the vocabulary covers harm: the same paper reports that extended OSKM
-# expression in cardiomyocytes causes heart tumours. Under the inherited oncology significance
-# values there is no honest way to record that, so it is not here. See CURATION_QUEUE.md.
+# Two items from one paper, and the reason the vocabulary had to change: the same intervention
+# regenerates myocardium at one duration and grows tumours at another.
 source:
   type: PubMed
   id: "34554778"
@@ -13,9 +12,9 @@ feature:
 
 evidence:
   - variant: "cardiomyocyte-specific transient induction"
-    evidence_type: Functional
+    evidence_type: Physiology
     evidence_direction: Supports
-    significance: Gain of Function
+    significance: Improved Function
     variant_origin: "N/A"
     evidence_level: C
     rating: 4
@@ -29,3 +28,20 @@ evidence:
       expression before and during myocardial infarction reduced myocardial damage and improved
       cardiac function. The window matters: extended expression in the same model produced
       cardiac tumours.
+
+  - variant: "cardiomyocyte-specific extended induction"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: Tumorigenic
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: heart
+    age_group: "N/A"
+    causal_test: Dose Response
+    statement: >-
+      Extended OSKM expression in cardiomyocytes, beyond the window that produced regeneration,
+      led to full reprogramming and cardiac tumour formation. The harm and the benefit come from
+      the same intervention in the same tissue and differ only in duration, which is why the
+      duration is recorded as the variant and the causal test is dose response.

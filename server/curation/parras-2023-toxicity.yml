@@ -1,0 +1,76 @@
+# Parras et al. 2023, Nature Aging. The clearest harm result in the field, and the one ERA
+# could not record at all until the Safety evidence type existed.
+#
+# The causal test is unusually good: a strain that keeps OSKM out of liver and intestine does
+# not die, which is a dropout experiment on the toxicity rather than on the benefit.
+source:
+  type: PubMed
+  id: "38012287"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "continuous whole-body induction"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: Lethal
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 5
+    species: Mus musculus
+    tissue: whole organism
+    age_group: "N/A"
+    causal_test: Rescue
+    statement: >-
+      Continuous in vivo induction of OSKM caused decreased body weight and premature death
+      within one week. A transgenic strain that avoids OSKM expression in liver and intestine
+      survived, identifying those two organs as the cause rather than a general effect of
+      reprogramming.
+
+  - variant: "continuous whole-body induction"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: Toxic
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 5
+    species: Mus musculus
+    tissue: liver
+    age_group: "N/A"
+    causal_test: Rescue
+    statement: >-
+      Continuous OSKM induction produced hepatic dysfunction. Sparing the liver from expression
+      reduced the early lethality, which is what makes this causal rather than correlative.
+
+  - variant: "continuous whole-body induction"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: Toxic
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 5
+    species: Mus musculus
+    tissue: intestine
+    age_group: "N/A"
+    causal_test: Rescue
+    statement: >-
+      Continuous OSKM induction produced intestinal dysfunction, contributing with hepatic
+      failure to death within a week. Sparing the intestine from expression reduced it.
+
+  - variant: "continuous induction sparing liver and intestine"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: Younger Profile
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Mus musculus
+    tissue: whole organism
+    age_group: "N/A"
+    causal_test: None
+    statement: >-
+      With liver and intestine spared, longer-term continuous OSKM induction became tolerable
+      and decreased organismal biological age. The positive result and the lethal one come from
+      the same paper and differ only in where the factors were allowed to act.

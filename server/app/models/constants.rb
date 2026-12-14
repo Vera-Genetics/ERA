@@ -11,7 +11,11 @@ module Constants
 
   DISPLAY_NAME_QUERY = "users.username ILIKE :query OR users.email ILIKE :query OR users.name ILIKE :query"
 
-  EVIDENCE_TYPES = [ :Diagnostic, :Prognostic, :Predictive, :Predisposing, :Functional, :Oncogenic ]
+  # The first six are CIViC's, kept because array-backed enums are stored as the element's
+  # index: removing one would renumber every row after it. They are hidden from the curation
+  # form instead (see EvidenceState#getTypeOptions). The last four are ERA's.
+  EVIDENCE_TYPES = [ :Diagnostic, :Prognostic, :Predictive, :Predisposing, :Functional, :Oncogenic,
+                     :Longevity, :Physiology, :Molecular, :Safety ]
   ASSERTION_TYPES = [ :Diagnostic, :Prognostic, :Predictive, :Predisposing, :Oncogenic ]
 
   EVIDENCE_LEVELS = [ :A, :B, :C, :D, :E ]
@@ -48,6 +52,24 @@ module Constants
     "Predisposition",
     "Protectiveness",
     "Oncogenicity",
+    # --- ERA. Appended for the same reason as the evidence types above. ---------------------
+    # Longevity: an endpoint measured in time alive or time healthy.
+    "Extended Lifespan",
+    "Shortened Lifespan",
+    # Physiology: an organ or tissue did more or less of its job.
+    "Improved Function",
+    "Impaired Function",
+    # Molecular: a clock, a methylation pattern or a transcriptome moved.
+    "Younger Profile",
+    "Older Profile",
+    # Shared by the three above, and the value that makes a null result publishable here.
+    "No Change",
+    # Safety. The reason this list had to grow: nothing in CIViC's vocabulary can say that an
+    # intervention killed the animals.
+    "Tumorigenic",
+    "Toxic",
+    "Lethal",
+    "No Adverse Effect",
   ]
 
   THERAPY_INTERACTION_TYPES = [ "Combination", "Sequential", "Substitutes" ]

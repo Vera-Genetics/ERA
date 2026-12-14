@@ -9,9 +9,9 @@ feature:
 
 evidence:
   - variant: "hepatocyte-specific transient induction"
-    evidence_type: Functional
+    evidence_type: Physiology
     evidence_direction: Supports
-    significance: Gain of Function
+    significance: Improved Function
     variant_origin: "N/A"
     evidence_level: C
     rating: 4

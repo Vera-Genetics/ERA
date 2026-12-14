@@ -1,0 +1,30 @@
+# Ohnishi et al. 2014, Cell. Cancer from reprogramming that was stopped early, not from mutation.
+# The most uncomfortable result for partial reprogramming as a therapy, because partial is
+# precisely what "stopped early" means.
+source:
+  type: PubMed
+  id: "24529372"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "dox-inducible transient induction, then withdrawn"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: Tumorigenic
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 5
+    species: Mus musculus
+    tissue: kidney
+    age_group: "N/A"
+    causal_test: Dose Response
+    statement: >-
+      Transient expression of reprogramming factors followed by withdrawal produced tumours of
+      undifferentiated dysplastic cells with global DNA methylation changes, resembling Wilms
+      tumour in the kidney. Cells from those tumours gave rise to normal kidney tissue in mice,
+      showing the transformation was epigenetic and not a genetic mutation. The outcome depends
+      on when induction stops, which is what makes it a dose-response result and what makes it
+      directly relevant to partial reprogramming.
