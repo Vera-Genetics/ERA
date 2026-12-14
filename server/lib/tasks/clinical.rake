@@ -30,12 +30,17 @@ namespace :era do
       if (t = doc["therapy"])
         name = t.fetch("name")
         existing = Therapy.find_by(name: name)
-        if existing
+        if existing && existing.tracked?
           puts "  therapy #{name} already exists (##{existing.id}, #{existing.evidence_items.count} evidence)"
         elsif dry
-          puts "  would create therapy #{name}"
+          puts existing ? "  would mark therapy #{name} as tracked" : "  would create therapy #{name}"
+        elsif existing
+          # Already in CIViC's dictionary under this name, or created before tracking existed.
+          existing.update!(tracked: true)
+          created += 1
+          puts "  marked therapy #{name} as tracked (##{existing.id})"
         else
-          therapy = Therapy.create!(name: name, description: t["description"], ncit_id: t["ncit_id"])
+          therapy = Therapy.create!(name: name, description: t["description"], ncit_id: t["ncit_id"], tracked: true)
           created += 1
           puts "  created therapy #{name} (##{therapy.id})"
         end
