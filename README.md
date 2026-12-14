@@ -33,6 +33,61 @@ like you, please open an issue or start a discussion:
 - **Ontology / data engineers** — map ERA onto existing ontologies (cell types,
   tissues, aging hallmarks, assays).
 
+## Data model
+
+ERA keeps CIViC's entity graph intact and adds its own axes on top, so the fork keeps merging
+cleanly. The chain is five links, not three:
+
+```
+Feature (Factor)  ->  Variant  ->  MolecularProfile  ->  Evidence Item  ->  Source
+   OSK, OSKM          the regime     combinations        the claim          the paper
+```
+
+| Entity | In ERA |
+| --- | --- |
+| **Feature** | The intervention: `OSK`, `OSKM`, `Chemical reprogramming cocktail` |
+| **Variant** | The concrete regime: delivery vehicle, cyclic or continuous, pulse length, dose |
+| **MolecularProfile** | Combinations, with AND / OR / NOT: *OSK via AAV2 **AND NOT** c-Myc* |
+| **Evidence Item** | One claim, from one paper, about one tissue in one state |
+| **Source** | The paper, by PubMed ID, or an ASCO abstract |
+| **Clock** | The epigenetic clock a molecular result was read with |
+| **Therapy** | A named clinical candidate, when a study administered one. Optional |
+| **Disease** | Unused: ageing is not a Disease Ontology term |
+
+**Feature and Variant are separate on purpose.** More than roughly two days of continuous
+Yamanaka-factor expression can kill a mouse, while cyclic protocols do not. That is a difference
+in kind between two Evidence Items with the same gene in the same animal, and collapsing the
+regime into the factor set would make it invisible.
+
+### What an Evidence Item records
+
+Beyond CIViC's fields, every Evidence Item carries:
+
+| Field | What it is for |
+| --- | --- |
+| `species`, `tissue` | NCBI Taxonomy and UBERON labels, as free text |
+| `age_group` | The state of the system: Young, Aged, Progeroid, Injury, Mixed, N/A |
+| `causal_test` | How hard causality was tested: Rescue, Dose Response, Single Factor Dropout, Independent Replication, None |
+| `effect_size`, `effect_unit`, CI | How large the effect was, not only its direction |
+| `clock` | Required on every Molecular item, forbidden on the rest |
+| `curation_origin` | Whether a person, a person with machine help, or a model drafted the statement |
+
+Four evidence types replace CIViC's six, each with its own allowed significances:
+
+| Type | May claim |
+| --- | --- |
+| **Longevity** | Extended Lifespan, Shortened Lifespan, No Change |
+| **Physiology** | Improved Function, Impaired Function, No Change |
+| **Molecular** | Younger Profile, Older Profile, No Change |
+| **Safety** | Tumorigenic, Toxic, Lethal, No Adverse Effect |
+
+Safety exists because nothing in CIViC's vocabulary can say that an intervention killed the
+animals. `No Change` exists so a null result is publishable here. Both are the point: an atlas
+that records only successes is a brochure.
+
+[CURATION.md](CURATION.md) is the full guide — what goes in each field, where the model does
+not fit, and how to load evidence from YAML.
+
 ## Donations
 
 ERA is unfunded and volunteer-run. If you would like to support the project,
@@ -65,8 +120,15 @@ The backend creates and loads its database automatically on first boot. Then:
 * GraphiQL: <http://localhost:3000/api/graphiql>
 * Sidekiq:  <http://localhost:3000/jobs>
 
-The database starts empty (`server/db/seeds.rb` has no data yet). To make search
-work once you have data: `docker compose exec server bin/rails searchkick:reindex:all`.
+The database starts with CIViC's ontologies and no evidence. To load ERA's curated
+evidence from `server/curation/`:
+
+```
+docker compose exec server bin/rails era:curate AS=<your username> DRY=1
+docker compose exec server bin/rails era:curate AS=<your username>
+```
+
+Then make search work: `docker compose exec server bin/rails searchkick:reindex:all`.
 
 After changing the GraphQL schema or a client `.gql` file, regenerate the typed
 client: `docker compose exec client yarn generate-apollo`.
