@@ -51,6 +51,8 @@ class EvidenceItemValidator < ActiveModel::Validator
       record.errors.add :therapy_interaction_type, "Therapy interaction type cannot be set unless multiple therapies are specified."
     end
 
+    validate_effect_size(record)
+
     # A Molecular claim is a claim about a specific model's reading. Without the model the
     # claim cannot be checked, compared or replicated, and "biological age went down" is the
     # sentence this atlas exists to stop accepting at face value. Clock::UNSPECIFIED is the
@@ -75,6 +77,32 @@ class EvidenceItemValidator < ActiveModel::Validator
 
     if record.source.deprecated
       record.errors.add :source_id, "Source has been deprecated"
+    end
+  end
+
+  # A number without a unit is not a measurement, and a confidence interval that does not
+  # contain its own point estimate is a transcription error - both are cheap to catch here and
+  # expensive to find later, when the only way to check is to reopen the paper.
+  def validate_effect_size(record)
+    if record.effect_size.present? && record.effect_unit.blank?
+      record.errors.add :effect_unit, "An effect size needs a unit"
+    end
+
+    if record.effect_unit.present? && record.effect_size.blank?
+      record.errors.add :effect_size, "A unit without an effect size says nothing; leave both blank instead"
+    end
+
+    low, high = record.effect_ci_low, record.effect_ci_high
+    if low.present? ^ high.present?
+      record.errors.add :effect_ci_low, "A confidence interval needs both bounds"
+    elsif low.present? && high.present?
+      if record.effect_size.blank?
+        record.errors.add :effect_size, "A confidence interval needs the estimate it is around"
+      elsif low > high
+        record.errors.add :effect_ci_low, "Confidence interval is inverted: #{low} is above #{high}"
+      elsif record.effect_size < low || record.effect_size > high
+        record.errors.add :effect_size, "Effect size #{record.effect_size} falls outside its own confidence interval #{low}-#{high}"
+      end
     end
   end
 
