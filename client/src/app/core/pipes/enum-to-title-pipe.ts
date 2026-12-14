@@ -14,6 +14,10 @@ export class EnumToTitlePipe implements PipeTransform {
       if (enum_text === 'NEGATIVE') {
         return '-'
       }
+      // Without this, AgeGroup.NA and VariantOrigin.NA title-case to "Na".
+      if (enum_text === 'NA') {
+        return 'N/A'
+      }
       if (enum_text === 'DESC') {
         return 'Descending'
       }

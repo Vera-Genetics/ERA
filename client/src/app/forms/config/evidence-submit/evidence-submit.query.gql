@@ -46,6 +46,10 @@ fragment SubmittableEvidenceFields on EvidenceItem {
   evidenceDirection
   evidenceRating
   therapyInteractionType
+  species
+  tissue
+  ageGroup
+  causalTest
   source {
     id
     citation

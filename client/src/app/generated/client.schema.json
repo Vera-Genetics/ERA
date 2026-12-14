@@ -1865,6 +1865,54 @@
       },
       {
         "kind": "ENUM",
+        "name": "AgeGroup",
+        "description": null,
+        "isOneOf": null,
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "AGED",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "INJURY",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "MIXED",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "NA",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PROGEROID",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "YOUNG",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
         "name": "AmpLevel",
         "description": null,
         "isOneOf": null,
@@ -8965,7 +9013,7 @@
                   "name": "Int",
                   "ofType": null
                 },
-                "defaultValue": "56",
+                "defaultValue": "64",
                 "isDeprecated": false,
                 "deprecationReason": null
               }
@@ -10350,6 +10398,48 @@
         "inputFields": null,
         "interfaces": [],
         "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "CausalTest",
+        "description": null,
+        "isOneOf": null,
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "DOSE_RESPONSE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "INDEPENDENT_REPLICATION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "NONE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RESCUE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SINGLE_FACTOR_DROPOUT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
         "possibleTypes": null
       },
       {
@@ -19047,6 +19137,18 @@
             "deprecationReason": null
           },
           {
+            "name": "ageGroup",
+            "description": "Age or state of the system: young, aged, progeroid, injury.",
+            "args": [],
+            "type": {
+              "kind": "ENUM",
+              "name": "AgeGroup",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "assertions",
             "description": null,
             "args": [],
@@ -19066,6 +19168,18 @@
                   }
                 }
               }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "causalTest",
+            "description": "Causal test the study performed, if any - rescue, dose response, factor dropout, replication.",
+            "args": [],
+            "type": {
+              "kind": "ENUM",
+              "name": "CausalTest",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -19931,6 +20045,18 @@
             "deprecationReason": null
           },
           {
+            "name": "species",
+            "description": "NCBI Taxonomy scientific name of the organism the intervention acted on.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "status",
             "description": null,
             "args": [],
@@ -20009,6 +20135,18 @@
             "type": {
               "kind": "ENUM",
               "name": "TherapyInteraction",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "tissue",
+            "description": "UBERON label for the tissue or cell type, or \"whole organism\".",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
               "ofType": null
             },
             "isDeprecated": false,
@@ -20239,6 +20377,38 @@
         "fields": null,
         "inputFields": [
           {
+            "name": "ageGroup",
+            "description": "The age or state of the system studied.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "AgeGroup",
+                "kind": "ENUM",
+                "ofType": null
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "causalTest",
+            "description": "The causal test the study performed, if any.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "CausalTest",
+                "kind": "ENUM",
+                "ofType": null
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "description",
             "description": "The Evidence Items's description/summary text.",
             "type": {
@@ -20407,6 +20577,22 @@
             "deprecationReason": null
           },
           {
+            "name": "species",
+            "description": "NCBI Taxonomy scientific name of the organism the intervention acted on.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "therapyIds",
             "description": "List of IDs of CIViC Therapy entries for this EvidenceItem. An empty list indicates none.",
             "type": {
@@ -20439,6 +20625,22 @@
               "ofType": {
                 "name": "NullableTherapyInteractionTypeInput",
                 "kind": "INPUT_OBJECT",
+                "ofType": null
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "tissue",
+            "description": "UBERON label for the tissue or cell type, or \"whole organism\" for organism-level endpoints.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
                 "ofType": null
               }
             },
@@ -34027,7 +34229,7 @@
                   "name": "Int",
                   "ofType": null
                 },
-                "defaultValue": "56",
+                "defaultValue": "64",
                 "isDeprecated": false,
                 "deprecationReason": null
               }
@@ -34778,7 +34980,7 @@
                   "name": "Int",
                   "ofType": null
                 },
-                "defaultValue": "56",
+                "defaultValue": "64",
                 "isDeprecated": false,
                 "deprecationReason": null
               }
@@ -43018,7 +43220,7 @@
                   "name": "Int",
                   "ofType": null
                 },
-                "defaultValue": "56",
+                "defaultValue": "64",
                 "isDeprecated": false,
                 "deprecationReason": null
               }
@@ -67036,7 +67238,7 @@
                   "name": "Int",
                   "ofType": null
                 },
-                "defaultValue": "56",
+                "defaultValue": "64",
                 "isDeprecated": false,
                 "deprecationReason": null
               }
