@@ -59,18 +59,13 @@ evidence:
       Continuous OSKM induction produced intestinal dysfunction, contributing with hepatic
       failure to death within a week. Sparing the intestine from expression reduced it.
 
-  - variant: "continuous induction sparing liver and intestine"
-    evidence_type: Molecular
-    evidence_direction: Supports
-    significance: Younger Profile
-    variant_origin: "N/A"
-    evidence_level: D
-    rating: 4
-    species: Mus musculus
-    tissue: whole organism
-    age_group: "N/A"
-    causal_test: None
-    statement: >-
-      With liver and intestine spared, longer-term continuous OSKM induction became tolerable
-      and decreased organismal biological age. The positive result and the lethal one come from
-      the same paper and differ only in where the factors were allowed to act.
+# Held back: the abstract says the sparing strain "induced a decrease in organismal biological
+# age" without naming the clock, and a Molecular Evidence Item now has to name one. Curating it
+# as Unspecified would be legal but lazy - the paper is in front of us, the methods are not.
+# Add it once someone has read them:
+#
+#   - variant: "continuous induction sparing liver and intestine"
+#     evidence_type: Molecular
+#     significance: Younger Profile
+#     tissue: whole organism
+#     clock: <the model the paper used>
