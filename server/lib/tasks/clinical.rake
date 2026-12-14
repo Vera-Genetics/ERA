@@ -67,6 +67,10 @@ namespace :era do
     unless dry || created.zero?
       puts "\nRefreshing the browse tables..."
       RefreshMaterializedViews.perform_now(views: "all")
+
+      # A therapy nobody can search for is a therapy nobody will find.
+      puts "Reindexing search..."
+      ReindexSearch.perform_now
     end
 
     puts "  done."
