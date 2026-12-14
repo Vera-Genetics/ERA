@@ -1,0 +1,88 @@
+# Mitchell et al. 2026, Aging Cell. Chemical reprogramming cocktail in genetically diverse
+# UM-HET3 mice, by implantable osmotic pump.
+#
+# Four items, and all four are negative or null. This is the first paper in the atlas that tested
+# a chemical cocktail against biological age in a mammal and found nothing, and then found harm
+# when it pushed the dose. It sits directly against EID28, where a chemical cocktail helped an
+# injured liver, and against the lifespan claim in schoenfeldt-2025. Same family of
+# intervention, three different answers, which is exactly what an atlas is for.
+#
+# The published Aging Cell version is used here, not the 2025 bioRxiv preprint of the same work.
+source:
+  type: PubMed
+  id: "41589348"
+
+feature:
+  type: Factor
+  name: Chemical reprogramming cocktail
+
+evidence:
+  - variant: "osmotic pump, low dose, middle-aged"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: "No Change"
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Mus musculus
+    tissue: liver
+    age_group: Aged
+    causal_test: "None"
+    clock: Unspecified
+    statement: >-
+      At a dose that could be safely administered to middle-aged mice by implantable osmotic
+      pump, partial chemical reprogramming had no effect on the transcriptomic age of liver
+      tissue, and only a modest effect on the expression of OXPHOS complexes. A null result in
+      a genetically diverse strain is harder to dismiss than a null in an inbred one.
+
+  - variant: "osmotic pump, low dose, middle-aged"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: "No Change"
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Mus musculus
+    tissue: kidney
+    age_group: Aged
+    causal_test: "None"
+    clock: Unspecified
+    statement: >-
+      The same null in kidney: no effect on transcriptomic age at the tolerated dose. The clock
+      is recorded as Unspecified because transcriptomic age estimators are not the methylation
+      clocks the rest of this atlas refers to, and which estimator was used has not been checked
+      against the paper's methods.
+
+  - variant: "osmotic pump, high dose, middle-aged"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: Toxic
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: liver
+    age_group: "N/A"
+    causal_test: Dose Response
+    statement: >-
+      At higher doses the cocktail caused a drastic reduction in body weight and body condition
+      score, and livers showed significant increases in oil red O staining indicating excessive
+      lipid droplet accumulation. The authors propose the lipid droplets as the toxicity that
+      hinders rejuvenation rather than an incidental finding. The dose separates the null from
+      the harm, which is why this is recorded as a dose response.
+
+  - variant: "osmotic pump, high dose, middle-aged"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: Toxic
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: kidney
+    age_group: "N/A"
+    causal_test: Dose Response
+    statement: >-
+      The same excessive lipid droplet accumulation was seen in kidney at the high dose. Chemical
+      cocktails are often presented as the safer route because they need no vector and no
+      transgene; this is the entry that says the route is not the risk.
