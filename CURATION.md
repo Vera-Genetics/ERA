@@ -238,6 +238,32 @@ They are entities, not claims: a therapy asserts nothing by itself, needs no sou
 reviewer. Keeping the tasks apart stops a product name from arriving through the same door as a
 result.
 
+## What replicates what
+
+`causal_test: Independent Replication` says a study replicated something. Until now there was
+nowhere to say *what*, so the label pointed at nothing — and the consequence showed up a level
+up: evidence level **A** means "validated, replicated in an independent laboratory", and it could
+not be awarded to anything, because the database did not know what had been replicated.
+
+Relations are directed statements by one Evidence Item about another: `Replicates`,
+`Contradicts`, `Supersedes`. Directed because they are not symmetric — a 2026 paper replicating a
+2020 one is a fact about the 2026 paper.
+
+They live in `server/curation/relations/`, are loaded with `bin/rails era:relate`, and identify
+each side by PubMed ID, tissue and evidence type rather than by EID. EIDs are assigned in load
+order, so a database rebuilt from scratch renumbers and every relation would quietly point
+somewhere else.
+
+**`Replicates` is not for a group repeating its own experiment.** That is a larger n. It is for a
+different laboratory reproducing the finding, and it is the only route to level A.
+
+**`Contradicts` is not a null result.** A study that found no change has its own significance and
+contradicts nothing. A study that found harm where another found benefit contradicts it.
+
+The useful consequence is the empty case. "Nothing replicates this" is only visible from the
+other end of the link, and in a literature this young it is likely to be the common answer. An
+atlas that cannot show you that is flattering the field.
+
 ## Effect size
 
 How much, not only which way.
