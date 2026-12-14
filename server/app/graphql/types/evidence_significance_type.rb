@@ -24,5 +24,16 @@ module Types
     value "PROTECTIVENESS", value: "Protectiveness"
     value "ONCOGENICITY", value: "Oncogenicity"
     value "LIKELY_ONCOGENIC", "Likely Oncogenic"
+    value "EXTENDED_LIFESPAN", value: "Extended Lifespan"
+    value "SHORTENED_LIFESPAN", value: "Shortened Lifespan"
+    value "IMPROVED_FUNCTION", value: "Improved Function"
+    value "IMPAIRED_FUNCTION", value: "Impaired Function"
+    value "YOUNGER_PROFILE", value: "Younger Profile"
+    value "OLDER_PROFILE", value: "Older Profile"
+    value "NO_CHANGE", value: "No Change"
+    value "TUMORIGENIC", value: "Tumorigenic"
+    value "TOXIC", value: "Toxic"
+    value "LETHAL", value: "Lethal"
+    value "NO_ADVERSE_EFFECT", value: "No Adverse Effect"
   end
 end

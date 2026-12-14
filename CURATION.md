@@ -112,12 +112,37 @@ Evidence Item declares what causal test, if any, the study performed.
 reader sort description from demonstration, which is precisely what the field is accused of
 blurring.
 
-## Evidence direction and significance
+## Evidence type and significance
+
+The evidence type says **what kind of claim** the study makes. Pick it from what was measured,
+not from what the abstract emphasises.
+
+| Type | Use it when the endpoint is | Significance values |
+| --- | --- | --- |
+| `Longevity` | Time alive or time healthy | `Extended Lifespan`, `Shortened Lifespan`, `No Change` |
+| `Physiology` | An organ or tissue doing its job | `Improved Function`, `Impaired Function`, `No Change` |
+| `Molecular` | A clock, methylation, a transcriptome | `Younger Profile`, `Older Profile`, `No Change` |
+| `Safety` | Harm | `Tumorigenic`, `Toxic`, `Lethal`, `No Adverse Effect` |
+
+One paper often needs several. Lu 2020 restored vision (`Physiology`) *and* reverted methylation
+(`Molecular`); Chen 2021 regenerated myocardium (`Physiology`) *and* produced heart tumours on
+longer induction (`Safety`). Splitting them is not pedantry: it is what lets a reader ask
+whether anything here improves function rather than only moving a clock.
+
+CIViC's own six types — Predictive, Diagnostic, Prognostic, Predisposing, Oncogenic, Functional
+— remain in the database so that nothing already curated changes meaning, but they are not
+offered on the form.
+
+## Direction, and why `No Change` exists
 
 Negative results count. An intervention that did nothing, or made things worse, is evidence, and
-burying it would make ERA a marketing surface rather than a database. Use
-`Does Not Support` where the study contradicts the claim, and record harms — tumorigenesis, loss
-of cell identity, mortality — as readily as benefits.
+burying it would make ERA a marketing surface rather than a database.
+
+Use `Does Not Support` where the study contradicts the claim it is cited for. Use `No Change`
+where the study measured the right endpoint and found nothing — that is a result, and it is the
+one the literature loses. `Safety` with `No Adverse Effect` is the same idea: a study that
+looked for harm and did not find it is worth recording, and is not the same as a study that
+never looked.
 
 ## Ratings
 

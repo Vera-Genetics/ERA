@@ -10,9 +10,9 @@ feature:
 
 evidence:
   - variant: "AAV2 intravitreal, continuous dox induction"
-    evidence_type: Functional
+    evidence_type: Physiology
     evidence_direction: Supports
-    significance: Gain of Function
+    significance: Improved Function
     variant_origin: "N/A"
     evidence_level: C
     rating: 5
@@ -27,9 +27,9 @@ evidence:
       reported in the in vivo partial reprogramming literature to date.
 
   - variant: "AAV2 intravitreal, continuous dox induction"
-    evidence_type: Functional
+    evidence_type: Physiology
     evidence_direction: Supports
-    significance: Gain of Function
+    significance: Improved Function
     variant_origin: "N/A"
     evidence_level: C
     rating: 5
@@ -42,3 +42,20 @@ evidence:
       and reversed vision loss in a mouse model of glaucoma. As in the aged retina, the effect
       depended on TET1 and TET2, placing the mechanism in active DNA demethylation rather than in
       a general dedifferentiation response.
+
+  - variant: "AAV2 intravitreal, continuous dox induction"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: Younger Profile
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Mus musculus
+    tissue: retina
+    age_group: Aged
+    causal_test: Rescue
+    statement: >-
+      OSK expression restored youthful DNA methylation patterns and transcriptomes in retinal
+      ganglion cells of aged mice. Recorded separately from the functional result because a
+      methylation change is not a restored tissue, and the distinction is the one this atlas
+      exists to keep. Level D under the rule that molecular endpoints alone cap there.

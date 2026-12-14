@@ -15,9 +15,9 @@ feature:
 
 evidence:
   - variant: "dox-inducible single short induction in early life"
-    evidence_type: Functional
+    evidence_type: Longevity
     evidence_direction: Supports
-    significance: Gain of Function
+    significance: Extended Lifespan
     variant_origin: "N/A"
     evidence_level: C
     rating: 4

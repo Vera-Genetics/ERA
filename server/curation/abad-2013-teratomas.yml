@@ -1,0 +1,27 @@
+# Abad et al. 2013, Nature. The first demonstration that reprogramming works in a living animal,
+# and simultaneously the first demonstration of what it costs when it goes all the way.
+source:
+  type: PubMed
+  id: "24025773"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "transitory whole-body induction"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: Tumorigenic
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 5
+    species: Mus musculus
+    tissue: whole organism
+    age_group: "N/A"
+    causal_test: None
+    statement: >-
+      Transitory induction of Oct4, Sox2, Klf4 and c-Myc in mice produced teratomas emerging
+      from multiple organs, with dedifferentiated NANOG-expressing cells found in stomach,
+      intestine, pancreas and kidney, and induced pluripotent cells circulating in the blood.
+      Full reprogramming in vivo is achievable; this is the paper that shows what it does.

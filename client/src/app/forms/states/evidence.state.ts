@@ -267,6 +267,97 @@ class EvidenceState extends BaseState {
       requiresAmpLevel: false,
       allowsFdaApproval: false,
     })
+
+    // --- ERA ------------------------------------------------------------------------------
+    // None of the four requires a disease or a therapy. Ageing has no Disease Ontology term,
+    // and a reprogramming regimen is not a drug in the NCI Thesaurus.
+    this.validStates.set(EvidenceType.Longevity, {
+      entityType: EvidenceType.Longevity,
+      significance: [
+        EvidenceSignificance.ExtendedLifespan,
+        EvidenceSignificance.ShortenedLifespan,
+        EvidenceSignificance.NoChange,
+      ],
+      entityDirection: [
+        EvidenceDirection.Supports,
+        EvidenceDirection.DoesNotSupport,
+      ],
+      requiresDisease: false,
+      requiresTherapy: false,
+      requiresAcmgCodes: false,
+      requiresClingenCodes: false,
+      requiresAmpLevel: false,
+      allowsFdaApproval: false,
+    })
+
+    this.validStates.set(EvidenceType.Physiology, {
+      entityType: EvidenceType.Physiology,
+      significance: [
+        EvidenceSignificance.ImprovedFunction,
+        EvidenceSignificance.ImpairedFunction,
+        EvidenceSignificance.NoChange,
+      ],
+      entityDirection: [
+        EvidenceDirection.Supports,
+        EvidenceDirection.DoesNotSupport,
+      ],
+      requiresDisease: false,
+      requiresTherapy: false,
+      requiresAcmgCodes: false,
+      requiresClingenCodes: false,
+      requiresAmpLevel: false,
+      allowsFdaApproval: false,
+    })
+
+    this.validStates.set(EvidenceType.Molecular, {
+      entityType: EvidenceType.Molecular,
+      significance: [
+        EvidenceSignificance.YoungerProfile,
+        EvidenceSignificance.OlderProfile,
+        EvidenceSignificance.NoChange,
+      ],
+      entityDirection: [
+        EvidenceDirection.Supports,
+        EvidenceDirection.DoesNotSupport,
+      ],
+      requiresDisease: false,
+      requiresTherapy: false,
+      requiresAcmgCodes: false,
+      requiresClingenCodes: false,
+      requiresAmpLevel: false,
+      allowsFdaApproval: false,
+    })
+
+    this.validStates.set(EvidenceType.Safety, {
+      entityType: EvidenceType.Safety,
+      significance: [
+        EvidenceSignificance.Tumorigenic,
+        EvidenceSignificance.Toxic,
+        EvidenceSignificance.Lethal,
+        EvidenceSignificance.NoAdverseEffect,
+      ],
+      entityDirection: [
+        EvidenceDirection.Supports,
+        EvidenceDirection.DoesNotSupport,
+      ],
+      requiresDisease: false,
+      requiresTherapy: false,
+      requiresAcmgCodes: false,
+      requiresClingenCodes: false,
+      requiresAmpLevel: false,
+      allowsFdaApproval: false,
+    })
+
+    // The six inherited types stay in the database so that existing rows keep their meaning,
+    // but nobody should be curating a Predictive Evidence Item in a rejuvenation atlas. The
+    // base class offers every value of the enum; this narrows the form to ERA's four without
+    // renumbering anything.
+    this.enums.entityType$.next([
+      EvidenceType.Longevity,
+      EvidenceType.Physiology,
+      EvidenceType.Molecular,
+      EvidenceType.Safety,
+    ])
   }
 }
 
