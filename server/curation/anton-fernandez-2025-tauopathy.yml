@@ -1,0 +1,33 @@
+# Anton-Fernandez et al. 2025, Progress in Neurobiology. Cyclic OSKM in a P301S tauopathy mouse.
+#
+# NOTE ON THE AGE AXIS: a tauopathy model is neither young, aged, progeroid nor injured. It is a
+# disease model, and the axis has no value for that, so this is filed as N/A. Together with the
+# aged-stroke entry this is the second kind of case the age axis cannot express. Ageing research
+# runs on disease models; an atlas of it needs somewhere to put them.
+source:
+  type: PubMed
+  id: "40021076"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "cyclic induction in a P301S tauopathy model"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 3
+    species: Mus musculus
+    tissue: hippocampus
+    age_group: "N/A"
+    causal_test: "None"
+    statement: >-
+      A new transgenic line carrying both doxycycline-inducible Yamanaka factors and the
+      Tau-P301S mutation showed, on cyclic induction, reversed tauopathy in the hippocampus,
+      alleviated reactive astrogliosis, reversal of the age-related reduction in the H3K9me3
+      mark, and improved spatial memory in a model where that memory is known to deteriorate.
+      The H3K9me3 result repeats what EID25 found in the dentate gyrus of normally aged mice,
+      which makes two independent papers pointing at the same chromatin mark.
