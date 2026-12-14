@@ -167,6 +167,61 @@ never looked.
 
 The single-clock rule caps this at 2 regardless.
 
+## Where the model does not fit
+
+Three things the schema cannot express, each found by trying to curate a real paper. They are
+listed because a gap that is written down is a decision waiting to be made, and a gap that is
+not is a silent distortion of the data.
+
+- **`age_group` holds one value, and animals have more than one state.** Mallavibarrena 2026
+  induces a stroke in *aged* mice. The animals are aged and injured; the field takes one.
+  Current practice: file under `Injury` so it sits beside the other ischaemia models, and put
+  the age in the first sentence of the statement. The fix is to make `age_group` multi-valued.
+- **`age_group` has no value for a disease model that is not progeria.** A P301S tauopathy mouse
+  is not young, aged, progeroid or injured. Filed `N/A`. Ageing research runs on disease models,
+  so `N/A` is carrying real information badly.
+- **The level ladder has no rung for non-mammalian in vivo work.** `C` is *Mammal In Vivo,
+  Functional* and `D` is *Molecular Only, or In Vitro*. A *C. elegans* lifespan study is an in
+  vivo functional result in neither category, and is filed `D` with a note rather than claimed
+  as `C`. The field does a great deal of invertebrate work; this is not a small omission.
+
+A fourth, about clocks: **requiring a clock on every `Molecular` item is too strong.** Marion
+2017 measures telomere length and Rodriguez-Matellan 2020 measures H3K9me3. Neither is a clock,
+neither is Physiology, so the first could not be entered at all and the second had to be folded
+into a Physiology statement. The rule should be that a claim about *biological age* needs a
+clock, not that every molecular claim does.
+
+When you hit one of these, do not work around it quietly. Put the reasoning in a comment at the
+top of the YAML file, as the existing ones do.
+
+## Loading evidence from YAML
+
+Curating through the web form is fine for one Evidence Item and miserable for twelve. The
+loader exists for batches:
+
+```bash
+bin/rails era:curate AS=username DRY=1        # say what would happen, change nothing
+bin/rails era:curate AS=username              # load everything not already loaded
+bin/rails era:curate AS=username ONLY=lu-2020 # one file
+```
+
+It reads every `*.yml` in `server/curation/`. One file per paper; see any existing file for the
+shape. Re-running is safe: sources, features and variants are found before they are created, and
+an Evidence Item that already exists is skipped by the same duplicate rule the form applies.
+
+Two things about the files matter more than the schema.
+
+**The comment block at the top is not optional.** It says why the paper is in the atlas, what
+the statement deliberately does not claim, and what still needs reading. That is the curation,
+and it survives in the repository where the Evidence Item's description cannot carry it.
+
+**Verify the PMID against PubMed before you write the file**, author, year and title. Three
+entries in `CURATION_QUEUE.md` were misclassified by the review that found them. The paper is
+the source; nothing else is.
+
+In production the files live inside the image, so loading a new batch without a rebuild means
+copying them in first — see `DEPLOY.md`.
+
 ## Submitting and accepting
 
 Everything you submit enters as **submitted** and is not yet part of the atlas. An **editor**
