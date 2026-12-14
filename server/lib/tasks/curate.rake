@@ -91,9 +91,9 @@ namespace :era do
     def find_or_create_feature(spec, user:, dry:)
       name = spec.fetch("name")
       type = spec.fetch("type")
-      existing = Feature.joins(:feature_instance)
-        .where(name: name, feature_instances: { type: "Features::#{type}" })
-        .first
+      # feature_instance is a delegated_type, so it cannot be joined - the type lives in a
+      # column on features itself.
+      existing = Feature.find_by(name: name, feature_instance_type: "Features::#{type}")
       existing ||= Feature.find_by(name: name)
       return existing if existing
 
