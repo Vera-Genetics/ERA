@@ -3,6 +3,14 @@ class Clock < ActiveRecord::Base
 
   validates :name, presence: true
 
+  enum :modality, Constants::CLOCK_MODALITIES
+
+  searchkick callbacks: :async, text_middle: [ :name ], case_sensitive: false
+
+  def search_data
+    { name: name, version: version, platform: platform, species: species }
+  end
+
   # "Horvath multi-tissue 2013 (450K)" - the form CURATION.md asks curators to write.
   def display_name
     [ name, version, platform.present? ? "(#{platform})" : nil ].compact.join(" ")

@@ -101,6 +101,11 @@ module Constants
   # curator has to choose between, and three cover what this literature actually does.
   EVIDENCE_RELATIONS = [ "Replicates", "Contradicts", "Supersedes" ]
 
+  # What kind of measurement a clock is. "Epigenetic clock" is used in conversation as though
+  # methylation were the only option; ERA's own evidence already includes a transcriptomic age,
+  # and a transcriptomic age and a methylation age on the same sample are not the same number.
+  CLOCK_MODALITIES = [ "DNA Methylation", "Transcriptomic", "Proteomic", "Composite" ]
+
   NCCN_GUIDELINES = [
     "Acute Lymphoblastic Leukemia",
     "Acute Myeloid Leukemia",

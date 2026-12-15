@@ -238,6 +238,38 @@ They are entities, not claims: a therapy asserts nothing by itself, needs no sou
 reviewer. Keeping the tasks apart stops a product name from arriving through the same door as a
 result.
 
+## Clocks, and when there is no clock
+
+A clock is **optional**, and allowed only on Molecular evidence. Name it with model, version and
+platform — `Horvath 2013 (450K)`, not "epigenetic age" — because validated laboratories
+disagree on the same sample and the same model read on 450K and on EPICv2 does not give the same
+answer.
+
+Record the `modality` too. "Epigenetic clock" is spoken as though methylation were the only
+option, and ERA's own evidence already includes a transcriptomic age. A transcriptomic age and a
+methylation age on the same sample are different numbers and must not be compared.
+
+**Leave the clock empty when the paper estimates no age.** This is not a gap to be filled later.
+Browder 2022 reports reversal of age-associated differentially methylated regions across four
+tissues and names no clock anywhere in its full text; searching it for "epigenetic age", "DNAm
+age", "methylation age", "predicted age" and "age predictor" returns nothing. That is a real
+molecular result and it is not an age claim. `Younger Profile` covers both, which is why the
+clock carries the distinction.
+
+The clock used to be mandatory, with an `Unspecified` placeholder for papers nobody had read.
+Every one of the eight Molecular items said `Unspecified`. A required field with an escape hatch
+collects the escape hatch, and an optional field that is genuinely empty says more than a
+required one filled uniformly with a shrug.
+
+Clocks live in `server/curation/clocks/` and are loaded with `bin/rails era:attach_clocks`, which also
+attaches them to the Evidence Items that were measured with them — by PubMed ID, tissue and
+evidence type, never by EID.
+
+**Say where a weak attribution came from.** Where a paper runs its methylation through a service
+and names the algorithm only for some panels, the attribution is by elimination rather than by
+statement. Put that in the `note`. A curator who cannot tell a stated clock from an inferred one
+is being misled by the record.
+
 ## Three stores, one task
 
 Curation writes to Postgres, the browse pages read materialized views, and the search box reads
