@@ -238,8 +238,12 @@ namespace :era do
 
       # The same duplicate rule the form applies, checked here so a re-run is a no-op rather
       # than a wall of validation errors.
+      # clock_id is excluded for the same reason as description and rating: it is a fact about
+      # the paper that a curator may correct later, and correcting it must not mint a second
+      # copy of the row. It did exactly that once - eight Molecular items duplicated - because
+      # the clock was fixed in the database while the YAML still said Unspecified.
       duplicate = EvidenceItem.where(attrs.except(:description, :rating, :curation_origin,
-        :effect_size, :effect_unit, :effect_ci_low, :effect_ci_high))
+        :clock_id, :effect_size, :effect_unit, :effect_ci_low, :effect_ci_high))
         .where(status: [ "submitted", "accepted" ]).first
       return [ :skipped, "EID#{duplicate.id} already covers #{label}" ] if duplicate
 

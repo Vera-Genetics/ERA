@@ -30,7 +30,6 @@ evidence:
     tissue: pancreas
     age_group: Aged
     causal_test: "None"
-    clock: Unspecified
     statement: >-
       A single period of transient OSKM expression in naturally aged mice was sufficient to
       reverse DNA methylation changes that occur with age in the pancreas, together with
@@ -48,7 +47,6 @@ evidence:
     tissue: liver
     age_group: Aged
     causal_test: "None"
-    clock: Unspecified
     statement: >-
       The same single cycle reversed age-associated DNA methylation and transcriptional changes
       in the liver. Compare EID4, where hepatocyte-specific OSKM produced a functional result in
@@ -66,7 +64,6 @@ evidence:
     tissue: spleen
     age_group: Aged
     causal_test: "None"
-    clock: Unspecified
     statement: >-
       Reversal of age-associated DNA methylation and transcriptional changes was also seen in
       the spleen. The spleen appears nowhere else in this atlas, which is the point of recording
@@ -84,7 +81,6 @@ evidence:
     tissue: blood
     age_group: Aged
     causal_test: "None"
-    clock: Unspecified
     statement: >-
       Age-associated methylation and transcriptional changes were reversed in blood, and some
       serum metabolites and biomarkers altered with age were restored to young levels. Blood is

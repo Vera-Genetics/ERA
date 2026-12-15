@@ -63,7 +63,7 @@ evidence:
     tissue: skin
     age_group: "N/A"
     causal_test: "None"
-    clock: Unspecified
+    clock: Lifespan Uber Correlation clock
     statement: >-
       Human keratinocytes expressing exogenous OSK showed epigenetic markers of age reversal.
       This is in vitro and in a different species from the survival result above, so it supports
