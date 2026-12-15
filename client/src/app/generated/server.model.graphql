@@ -12933,6 +12933,7 @@ type SearchResult {
 
 enum SearchableEntities {
   ASSERTION
+  CLOCK
   DISEASE
   EVIDENCE_ITEM
   FEATURE

@@ -7511,6 +7511,7 @@ export type SearchResult = {
 
 export enum SearchableEntities {
   Assertion = 'ASSERTION',
+  Clock = 'CLOCK',
   Disease = 'DISEASE',
   EvidenceItem = 'EVIDENCE_ITEM',
   Feature = 'FEATURE',

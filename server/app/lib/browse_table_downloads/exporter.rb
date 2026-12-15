@@ -5,7 +5,10 @@ module BrowseTableDownloads
   class Exporter
     def initialize(table_name:, variables:)
       @table_export = TableExports.all.fetch(table_name.to_s)
-      @variables = self.class.normalize_variables(variables)
+      @variables = self.class.coerce_enums(
+        self.class.normalize_variables(variables),
+        @table_export.resolver
+      )
     end
 
     def each_line
@@ -43,6 +46,29 @@ module BrowseTableDownloads
         .except(*IGNORED_KEYS)
         .reject { |_key, value| value.nil? }
         .transform_values { |value| normalize_value(value) }
+    end
+
+    # The client sends enum filters by their GraphQL name ("TOXIC"), and the resolvers expect the
+    # value behind it ("Toxic"). GraphQL translates one into the other before a resolver runs, but
+    # an export calls the resolver directly. Untranslated, these filters matched no rows and the
+    # download came out with nothing but its header line.
+    def self.coerce_enums(variables, resolver)
+      enums = resolver.arguments.values
+        .select { |argument| argument.type.unwrap.kind.enum? }
+        .to_h { |argument| [ argument.keyword.to_s, argument.type.unwrap ] }
+
+      variables.to_h do |name, value|
+        enum = enums[name.to_s]
+        next [ name, value ] if enum.nil?
+
+        coerced = value.is_a?(Array) ? value.map { |v| enum_value(enum, v) } : enum_value(enum, value)
+        [ name, coerced ]
+      end
+    end
+
+    def self.enum_value(enum, name)
+      definition = enum.values[name.to_s]
+      definition ? definition.value : name
     end
 
     def self.normalize_value(value)

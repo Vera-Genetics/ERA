@@ -9,5 +9,6 @@ module Types::Quicksearch
     value "MOLECULAR_PROFILE", value: MolecularProfile
     value "THERAPY", value: Therapy
     value "DISEASE", value: Disease
+    value "CLOCK", value: Clock
   end
 end

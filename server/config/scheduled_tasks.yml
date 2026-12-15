@@ -1,3 +1,12 @@
+# ERA runs fewer tasks than CIViC. Removed, because none of them can work here:
+#   - CIViCpy cache and VCF files: need the `civicpy` program, which the image does not have.
+#   - Nightly and monthly TSV dumps: link to a path that exists only on CIViC's servers.
+#   - Uploads to AWS and NDEx: publish those dumps to CIViC's own accounts.
+#   - UpdatePreprints, FlagDuplicateAlleleRegistryIds, UpdateEntrezSymbols: act as CIViC's bot,
+#     user 385, which ERA does not have.
+# The job classes are still in app/jobs. Deleting an entry here also unschedules it at the next
+# start (see config/initializers/sidekiq.rb).
+
 SetAlleleRegistryIds:
   cron: '0 0 * * *'
   description: Check for unpopulated allele registry ids and attempt to populate them
@@ -9,12 +18,6 @@ UpdateAlleleRegistryIds:
   description: Check for unpopulated allele registry ids and prune invalid ones
   queue: default
   class: UpdateAlleleRegistryIds
-
-FlagDuplicateAlleleRegistryIds:
-  cron: '0 0 * * 1'
-  description: Check for duplicated allele registry IDs and flag Variants using them
-  queue: default
-  class: FlagDuplicateAlleleRegistryIds
 
 RefreshFeatureView:
   cron: '0 */2 * * *'
@@ -31,30 +34,6 @@ RefreshBrowseViews:
   class: RefreshMaterializedViews
   args:
     views: except_features
-
-GenerateMonthlyTsvs:
-  cron: '20 0 1 * *'
-  description: Update the monthly TSV dumps
-  queue: default
-  class: GenerateMonthlyTsvs
-
-GenerateNightlyTsvs:
-  cron: '0 0 * * *'
-  description: Update the nightly TSV dumps
-  queue: default
-  class: GenerateNightlyTsvs
-
-UploadTsvsToAws:
-  cron: '0 0 2 * *'
-  description: Upload monthly data dumps to AWS opendata bucket
-  class: UploadTsvsToAws
-  queue: default
-
-UploadNetworkToNdex:
-  cron: '0 0 * * *'
-  description: Upload the latest version of the CIViC data to NDex
-  queue: default
-  class: UploadNetworkToNdex
 
 UpdateSequenceOntology:
   cron: '0 0 * * 0'
@@ -73,12 +52,6 @@ UpdateHumanPhenotypeOntology:
   description: Pull the latest version of the Human Phenotype Ontology and import it
   queue: default
   class: UpdateHumanPhenotypeOntology
-
-UpdateEntrezSymbols:
-  cron: '0 0 1 * *'
-  description: Pull the latest version of the Entrez gene list and import it
-  queue: default
-  class: UpdateEntrezSymbols
 
 UpdateDiseaseOntology:
   cron: '0 0 * * 0'
@@ -104,30 +77,6 @@ FixPubmedEntriesMissingAuthors:
   queue: default
   class: FixPubmedEntriesMissingAuthors
 
-CreateNightlyCivicVcfs:
-  cron: '30 0 * * *'
-  description: Create nightly CIViC VCF files
-  queue: default
-  class: CreateNightlyCivicVcfs
-
-CreateMonthlyCivicVcfs:
-  cron: '30 0 1 * *'
-  description: Create monthy CIViC VCF files
-  queue: default
-  class: CreateMonthlyCivicVcfs
-
-CreateMonthlyCivicpyCachePkl:
-  cron: '0 0 1 * *'
-  description: Create monthy CIViCpy cache
-  queue: default
-  class: CreateMonthlyCivicpyCachePkl
-
-CreateNightlyCivicpyCachePkl:
-  cron: '0 0 * * *'
-  description: Create nightly CIViCpy cache
-  queue: default
-  class: CreateNightlyCivicpyCachePkl
-
 FindRetractedSources:
   cron: '0 0 * * *'
   description: Check whether sources have been retracted
@@ -139,9 +88,3 @@ GenerateNightlyUniprotFile:
   description: Update the nightly Uniprot id to gene mapping file
   queue: default
   class: GenerateNightlyUniprotFile
-
-UpdatePreprints:
-  cron: '0 0 * * *'
-  description: Check whether preprint sources have a peer-reviewed publication and make a revision to update EIDs to use peer-reviewed source
-  queue: default
-  class: UpdatePreprints
