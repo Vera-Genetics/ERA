@@ -53,13 +53,20 @@ class EvidenceItemValidator < ActiveModel::Validator
 
     validate_effect_size(record)
 
-    # A Molecular claim is a claim about a specific model's reading. Without the model the
-    # claim cannot be checked, compared or replicated, and "biological age went down" is the
-    # sentence this atlas exists to stop accepting at face value. Clock::UNSPECIFIED is the
-    # honest placeholder for a paper whose methods nobody has read yet.
-    if record.evidence_type == "Molecular" && record.clock_id.nil?
-      record.errors.add :clock_id, "A clock is required for Molecular evidence. Use the 'Unspecified' clock if the paper's model has not been checked yet."
-    elsif record.evidence_type != "Molecular" && record.clock_id.present?
+    # A clock is required on nothing, and allowed only on Molecular evidence.
+    #
+    # It used to be required on every Molecular item, with an "Unspecified" placeholder for
+    # papers nobody had read yet. Then the papers were read, and the rule turned out to be
+    # wrong: Browder 2022 reports reversal of age-associated differentially methylated regions
+    # across four tissues and estimates no age at all, with no clock named anywhere in its full
+    # text. "The methylation profile moved toward young" is a legitimate molecular claim and it
+    # is not an age claim.
+    #
+    # A mandatory field with an escape hatch collects the escape hatch. All eight Molecular
+    # items said "Unspecified", so the one thing ERA claimed as its distinguishing rigour
+    # recorded nothing. An optional field that is genuinely empty says more than a required one
+    # that is uniformly filled with a shrug: the gap is now visible instead of disguised.
+    if record.evidence_type != "Molecular" && record.clock_id.present?
       record.errors.add :clock_id, "A clock can only be set on Molecular evidence. Record the molecular result as its own Evidence Item."
     end
 
