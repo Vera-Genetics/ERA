@@ -91,6 +91,21 @@ class Resolvers::TopLevelEvidenceItems < GraphQL::Schema::Resolver
   option(:age_group, type: Types::AgeGroupType, description: "Filtering on the state of the system: young, aged, progeroid, injured.") do |scope, value|
     scope.where(age_group: value)
   end
+  option(:clock_id, type: GraphQL::Types::Int, description: "Exact match filtering on the ID of the ageing clock the result was read with.") do |scope, value|
+    scope.where(clock_id: value)
+  end
+
+  option(:clock_name, type: GraphQL::Types::String, description: "Substring filtering on the name of the ageing clock the result was read with.") do |scope, value|
+    scope.joins(:clock).where("clocks.name ILIKE ?", "%#{value}%")
+  end
+
+  # The one worth having. `hasClock: false` with `evidenceType: MOLECULAR` asks which molecular
+  # claims rest on no age estimate at all - a question the atlas could not answer about itself
+  # until the clock became optional, and the first one a sceptical reader should ask.
+  option(:has_clock, type: GraphQL::Types::Boolean, description: "True for evidence read with a named clock, false for evidence that cites none.") do |scope, value|
+    value ? scope.where.not(clock_id: nil) : scope.where(clock_id: nil)
+  end
+
   option(:causal_test, type: Types::CausalTestType, description: "Filtering on how hard causality was tested.") do |scope, value|
     scope.where(causal_test: value)
   end

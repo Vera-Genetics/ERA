@@ -81,6 +81,12 @@
           Causal Test
         </th>
         <th
+          nzWidth="180px"
+          nz-tooltip
+          nzTooltipTitle="The model that turned a measurement into an age. Empty means the paper estimated no age, which is a finding and not a gap.">
+          Clock
+        </th>
+        <th
           nzWidth="60px"
           nzRight
           [nzColumnKey]="sortColumns.Description"
@@ -210,6 +216,13 @@
               nzLabel="Independent Replication"></nz-option>
             <nz-option nzValue="NONE" nzLabel="None"></nz-option>
           </nz-select>
+        </th>
+        <th>
+          <cvc-clearable-input-filter
+            [(inputModel)]="clockNameInput"
+            (inputModelChange)="
+              filterChange$.next()
+            "></cvc-clearable-input-filter>
         </th>
         <th
           nzAlign="center"
@@ -503,6 +516,30 @@
             <nz-tag *ngIf="eid.causalTest">{{
               eid.causalTest | enumToTitle
             }}</nz-tag>
+          </td>
+          <td>
+            <a
+              *ngIf="eid.clock; else noClock"
+              [routerLink]="eid.clock.link"
+              nz-tooltip
+              [nzTooltipTitle]="
+                !isScrolling
+                  ? (eid.clock.modality | enumToTitle) +
+                    (eid.clock.platform ? ' on ' + eid.clock.platform : '')
+                  : ''
+              ">
+              {{ eid.clock.name
+              }}<span *ngIf="eid.clock.version"> {{ eid.clock.version }}</span>
+            </a>
+            <ng-template #noClock>
+              <span
+                *ngIf="eid.evidenceType === 'MOLECULAR'"
+                class="no-clock"
+                nz-tooltip
+                nzTooltipTitle="This molecular claim rests on no age estimate. The paper reported a change in profile, not an age.">
+                no age estimated
+              </span>
+            </ng-template>
           </td>
           <td
             nzAlign="center"

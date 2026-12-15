@@ -27,6 +27,16 @@ fragment EvidenceSummaryFields on EvidenceItem {
   tissue
   ageGroup
   causalTest
+  clock {
+    id
+    name
+    version
+    platform
+    modality
+    description
+    url
+    link
+  }
   therapies {
     id
     name

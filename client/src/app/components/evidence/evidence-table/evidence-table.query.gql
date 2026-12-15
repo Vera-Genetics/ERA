@@ -30,6 +30,8 @@ query EvidenceBrowse(
   $tissue: String
   $ageGroup: AgeGroup
   $causalTest: CausalTest
+  $clockName: String
+  $hasClock: Boolean
 ) {
   evidenceItems(
     first: $first
@@ -62,6 +64,8 @@ query EvidenceBrowse(
     tissue: $tissue
     ageGroup: $ageGroup
     causalTest: $causalTest
+    clockName: $clockName
+    hasClock: $hasClock
     sortBy: $sortBy
   ) {
     totalCount
@@ -118,4 +122,12 @@ fragment EvidenceGridFields on EvidenceItem {
   tissue
   ageGroup
   causalTest
+  clock {
+    id
+    name
+    version
+    platform
+    modality
+    link
+  }
 }
