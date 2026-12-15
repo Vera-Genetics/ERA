@@ -76,6 +76,12 @@ class Resolvers::TopLevelEvidenceItems < GraphQL::Schema::Resolver
   option(:significance, type: Types::EvidenceSignificanceType, description: "Filtering on the evidence significance.") do |scope, value|
     scope.where(significance: value)
   end
+  option(:outcome, type: Types::EvidenceOutcomeType, description: "Filtering on whether the result was a benefit or a harm. Evidence that argues against its significance is neither, and is left out.") do |scope, value|
+    significances = value == "POSITIVE" ? Constants::POSITIVE_SIGNIFICANCES : Constants::NEGATIVE_SIGNIFICANCES
+    scope
+      .where(significance: significances)
+      .where("evidence_items.evidence_direction IS DISTINCT FROM ?", EvidenceItem.evidence_directions["Does Not Support"])
+  end
   # ERA's own axes. Without these the four context fields are visible and unusable: the browse
   # table could show tissue and age group but not filter on them, and any client wanting
   # "everything measured in aged kidney" had to pull the whole table and filter it itself.

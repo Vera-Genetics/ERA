@@ -21943,6 +21943,30 @@
       },
       {
         "kind": "ENUM",
+        "name": "EvidenceOutcome",
+        "description": "Whether a result says the intervention helped or did harm. No Change is neither.",
+        "isOneOf": null,
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "NEGATIVE",
+            "description": "A harm: shorter life, impaired function, an older profile, tumours, toxicity or death.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "POSITIVE",
+            "description": "A benefit, or a safety study that found no harm.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
         "name": "EvidenceRelation",
         "description": null,
         "isOneOf": null,
@@ -49450,6 +49474,18 @@
                 "type": {
                   "kind": "INPUT_OBJECT",
                   "name": "OrganizationFilter",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              },
+              {
+                "name": "outcome",
+                "description": "Filtering on whether the result was a benefit or a harm. Evidence that\nargues against its significance is neither, and is left out.",
+                "type": {
+                  "kind": "ENUM",
+                  "name": "EvidenceOutcome",
                   "ofType": null
                 },
                 "defaultValue": null,

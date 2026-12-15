@@ -72,6 +72,12 @@ module Constants
     "No Adverse Effect",
   ]
 
+  # Which ERA significances count as a benefit and which as a harm. The evidence table colours
+  # them green and red with the same two lists (evidence-table.component.ts); keep them in step.
+  # "No Change" is in neither: a result that showed no benefit has not shown a harm.
+  POSITIVE_SIGNIFICANCES = [ "Extended Lifespan", "Improved Function", "Younger Profile", "No Adverse Effect" ]
+  NEGATIVE_SIGNIFICANCES = [ "Shortened Lifespan", "Impaired Function", "Older Profile", "Tumorigenic", "Toxic", "Lethal" ]
+
   THERAPY_INTERACTION_TYPES = [ "Combination", "Sequential", "Substitutes" ]
 
   # --- ERA ---------------------------------------------------------------------------------
