@@ -43,19 +43,19 @@ namespace :era do
   # is curated like everything else here. Add to it rather than inventing strings, and keep the
   # platform, because the same model read on 450K and on EPICv2 does not agree with itself.
   CLOCKS = [
-    { name: "Unspecified", description: "The paper uses a clock whose model has not been checked against its methods yet. A visible gap, not a value." },
-    { name: "Horvath multi-tissue", version: "2013", platform: "27K/450K", species: "Homo sapiens", url: "https://doi.org/10.1186/gb-2013-14-10-r115" },
-    { name: "Hannum", version: "2013", platform: "450K", species: "Homo sapiens", url: "https://doi.org/10.1016/j.molcel.2012.10.016" },
-    { name: "Skin and blood", version: "2018", platform: "450K", species: "Homo sapiens", url: "https://doi.org/10.18632/aging.101508" },
-    { name: "PhenoAge", version: "2018", platform: "450K", species: "Homo sapiens", url: "https://doi.org/10.18632/aging.101414" },
-    { name: "GrimAge", version: "2019", platform: "450K", species: "Homo sapiens", url: "https://doi.org/10.18632/aging.101684" },
-    { name: "GrimAge2", version: "2022", platform: "EPIC", species: "Homo sapiens", url: "https://doi.org/10.18632/aging.204434" },
-    { name: "DunedinPACE", version: "2022", platform: "450K", species: "Homo sapiens", description: "Pace of ageing rather than age.", url: "https://doi.org/10.7554/eLife.73420" },
-    { name: "Petkovich", version: "2017", platform: "RRBS", species: "Mus musculus", url: "https://doi.org/10.1016/j.cmet.2017.03.016" },
-    { name: "Stubbs multi-tissue", version: "2017", platform: "RRBS", species: "Mus musculus", url: "https://doi.org/10.1186/s13059-017-1203-5" },
-    { name: "Thompson", version: "2018", platform: "RRBS", species: "Mus musculus", url: "https://doi.org/10.18632/aging.101590" },
-    { name: "Meer multi-tissue", version: "2018", platform: "RRBS", species: "Mus musculus", url: "https://doi.org/10.18632/aging.101590" },
-    { name: "rDNA clock", version: "2019", platform: "RRBS", species: "Mus musculus", description: "Ribosomal DNA methylation; Wang and Lemos.", url: "https://doi.org/10.1111/acel.12948" },
+    { name: "Unspecified", description: "Deprecated. The clock is optional now: leave it empty when a paper estimates no age. `era:attach_clocks` deletes this row once nothing points at it." },
+    { name: "Horvath multi-tissue", version: "2013", platform: "27K/450K", species: "Homo sapiens", modality: "DNA Methylation", url: "https://doi.org/10.1186/gb-2013-14-10-r115" },
+    { name: "Hannum", version: "2013", platform: "450K", species: "Homo sapiens", modality: "DNA Methylation", url: "https://doi.org/10.1016/j.molcel.2012.10.016" },
+    { name: "Skin and blood", version: "2018", platform: "450K", species: "Homo sapiens", modality: "DNA Methylation", url: "https://doi.org/10.18632/aging.101508" },
+    { name: "PhenoAge", version: "2018", platform: "450K", species: "Homo sapiens", modality: "DNA Methylation", url: "https://doi.org/10.18632/aging.101414" },
+    { name: "GrimAge", version: "2019", platform: "450K", species: "Homo sapiens", modality: "DNA Methylation", url: "https://doi.org/10.18632/aging.101684" },
+    { name: "GrimAge2", version: "2022", platform: "EPIC", species: "Homo sapiens", modality: "DNA Methylation", url: "https://doi.org/10.18632/aging.204434" },
+    { name: "DunedinPACE", version: "2022", platform: "450K", species: "Homo sapiens", description: "Pace of ageing rather than age.", modality: "DNA Methylation", url: "https://doi.org/10.7554/eLife.73420" },
+    { name: "Petkovich", version: "2017", platform: "RRBS", species: "Mus musculus", modality: "DNA Methylation", url: "https://doi.org/10.1016/j.cmet.2017.03.016" },
+    { name: "Stubbs multi-tissue", version: "2017", platform: "RRBS", species: "Mus musculus", modality: "DNA Methylation", url: "https://doi.org/10.1186/s13059-017-1203-5" },
+    { name: "Thompson", version: "2018", platform: "RRBS", species: "Mus musculus", modality: "DNA Methylation", url: "https://doi.org/10.18632/aging.101590" },
+    { name: "Meer multi-tissue", version: "2018", platform: "RRBS", species: "Mus musculus", modality: "DNA Methylation", url: "https://doi.org/10.18632/aging.101590" },
+    { name: "rDNA clock", version: "2019", platform: "RRBS", species: "Mus musculus", description: "Ribosomal DNA methylation; Wang and Lemos.", modality: "DNA Methylation", url: "https://doi.org/10.1111/acel.12948" },
   ].freeze
 
   desc "Seed the ageing clocks an Evidence Item can cite"
@@ -63,7 +63,12 @@ namespace :era do
     created = 0
     CLOCKS.each do |attrs|
       clock = Clock.find_or_initialize_by(name: attrs[:name], version: attrs[:version], platform: attrs[:platform])
-      next if clock.persisted?
+      if clock.persisted?
+        # Modality arrived after these rows did. Backfill it rather than leaving twelve
+        # methylation clocks indistinguishable from a transcriptomic one.
+        clock.update!(modality: attrs[:modality]) if clock.modality.nil? && attrs[:modality]
+        next
+      end
       clock.assign_attributes(attrs)
       clock.save!
       created += 1
