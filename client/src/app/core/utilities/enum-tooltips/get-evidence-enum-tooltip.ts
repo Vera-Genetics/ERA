@@ -345,9 +345,10 @@ export function getEvidenceEnumTooltip(
   let tooltip: string | undefined
 
   if (contextType && contextEntity) {
-    tooltip = contextualTooltips[name][contextType][value][contextEntity]
+    // ERA's own types and significances have no text here: show no tooltip rather than throw.
+    tooltip = contextualTooltips[name]?.[contextType]?.[value]?.[contextEntity]
   } else {
-    tooltip = tooltips[name][value]
+    tooltip = tooltips[name]?.[value]
   }
 
   return tooltip ? tooltip : ''

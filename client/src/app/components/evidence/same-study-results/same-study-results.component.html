@@ -1,0 +1,53 @@
+<ng-container *ngIf="results$ | ngrxPush as results">
+  <nz-card
+    *ngIf="results.length > 0"
+    nzSize="small"
+    nzTitle="Other results from the same study"
+    [nzBodyStyle]="{ padding: '0' }">
+    <nz-table
+      #table
+      nzSize="small"
+      [nzData]="results"
+      [nzFrontPagination]="false"
+      [nzShowPagination]="false">
+      <thead>
+        <tr>
+          <th>EID</th>
+          <th>Result</th>
+          <th>Type</th>
+          <th>Tissue</th>
+          <th>Age Group</th>
+          <th>Clock</th>
+          <th>Molecular Profile</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of table.data">
+          <td><cvc-evidence-tag [evidence]="e"></cvc-evidence-tag></td>
+          <td>
+            <nz-tag
+              [nzColor]="outcomeColor(e.significance, e.evidenceDirection)"
+              >{{ e.significance | evidenceEnumDisplay }}</nz-tag
+            >
+          </td>
+          <td>{{ e.evidenceType | enumToTitle }}</td>
+          <td>{{ e.tissue || '—' }}</td>
+          <td>{{ e.ageGroup ? (e.ageGroup | enumToTitle) : '—' }}</td>
+          <td>
+            <a
+              *ngIf="e.clock; else noClock"
+              [routerLink]="e.clock.link"
+              >{{ e.clock.name }}</a
+            >
+            <ng-template #noClock>—</ng-template>
+          </td>
+          <td>
+            <a [routerLink]="e.molecularProfile.link">{{
+              e.molecularProfile.name
+            }}</a>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+</ng-container>

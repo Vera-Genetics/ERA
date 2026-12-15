@@ -10051,6 +10051,15 @@ export type EvidenceBrowseQuery = { __typename: 'Query', evidenceItems: { __type
 
 export type EvidenceGridFieldsFragment = { __typename: 'EvidenceItem', id: number, name: string, link: string, status: EvidenceStatus, flagged: boolean, therapyInteractionType?: TherapyInteraction | undefined, description: string, evidenceType: EvidenceType, evidenceDirection: EvidenceDirection, evidenceLevel: EvidenceLevel, evidenceRating?: number | undefined, significance: EvidenceSignificance, variantOrigin: VariantOrigin, tissue?: string | undefined, ageGroup?: AgeGroup | undefined, causalTest?: CausalTest | undefined, disease?: { __typename: 'Disease', id: number, name: string, link: string, deprecated: boolean } | undefined, therapies: Array<{ __typename: 'Therapy', id: number, name: string, link: string, deprecated: boolean }>, molecularProfile: { __typename: 'MolecularProfile', id: number, name: string, link: string, deprecated: boolean, parsedName: Array<{ __typename: 'Feature', id: number, name: string, link: string, deprecated: boolean, flagged: boolean } | { __typename: 'MolecularProfileTextSegment', text: string } | { __typename: 'Variant', id: number, name: string, link: string, deprecated: boolean, flagged: boolean }> } };
 
+export type SameStudyResultsQueryVariables = Exact<{
+  sourceId: Scalars['Int']['input'];
+}>;
+
+
+export type SameStudyResultsQuery = { __typename: 'Query', evidenceItems: { __typename: 'EvidenceItemConnection', nodes: Array<{ __typename: 'EvidenceItem', id: number, name: string, link: string, status: EvidenceStatus, flagged: boolean, evidenceType: EvidenceType, evidenceDirection: EvidenceDirection, significance: EvidenceSignificance, tissue?: string | undefined, ageGroup?: AgeGroup | undefined, clock?: { __typename: 'Clock', id: number, name: string, link: string } | undefined, molecularProfile: { __typename: 'MolecularProfile', id: number, name: string, link: string } }> } };
+
+export type SameStudyResultFragment = { __typename: 'EvidenceItem', id: number, name: string, link: string, status: EvidenceStatus, flagged: boolean, evidenceType: EvidenceType, evidenceDirection: EvidenceDirection, significance: EvidenceSignificance, tissue?: string | undefined, ageGroup?: AgeGroup | undefined, clock?: { __typename: 'Clock', id: number, name: string, link: string } | undefined, molecularProfile: { __typename: 'MolecularProfile', id: number, name: string, link: string } };
+
 export type FeaturePopoverQueryVariables = Exact<{
   featureId: Scalars['Int']['input'];
 }>;
@@ -13428,6 +13437,30 @@ export const EvidenceGridFieldsFragmentDoc = gql`
   causalTest
 }
     ${MolecularProfileParsedNameFragmentDoc}`;
+export const SameStudyResultFragmentDoc = gql`
+    fragment SameStudyResult on EvidenceItem {
+  id
+  name
+  link
+  status
+  flagged
+  evidenceType
+  evidenceDirection
+  significance
+  tissue
+  ageGroup
+  clock {
+    id
+    name
+    link
+  }
+  molecularProfile {
+    id
+    name
+    link
+  }
+}
+    `;
 export const FeaturePopoverFragmentDoc = gql`
     fragment featurePopover on Feature {
   id
@@ -17241,6 +17274,26 @@ export const EvidenceBrowseDocument = gql`
   })
   export class EvidenceBrowseGQL extends Apollo.Query<EvidenceBrowseQuery, EvidenceBrowseQueryVariables> {
     document = EvidenceBrowseDocument;
+    
+    constructor(apollo: Apollo.Apollo) {
+      super(apollo);
+    }
+  }
+export const SameStudyResultsDocument = gql`
+    query SameStudyResults($sourceId: Int!) {
+  evidenceItems(sourceId: $sourceId, first: 100) {
+    nodes {
+      ...SameStudyResult
+    }
+  }
+}
+    ${SameStudyResultFragmentDoc}`;
+
+  @Injectable({
+    providedIn: 'root'
+  })
+  export class SameStudyResultsGQL extends Apollo.Query<SameStudyResultsQuery, SameStudyResultsQueryVariables> {
+    document = SameStudyResultsDocument;
     
     constructor(apollo: Apollo.Apollo) {
       super(apollo);
