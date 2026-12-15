@@ -1,0 +1,139 @@
+# Washizu et al. 2026, bioRxiv preprint. Reversible Sendai-OSKM in three human primary cell
+# types from adult donors, followed through reprogramming and back out again.
+#
+# This is the single most ERA-shaped result in the atlas, because it separates by experiment
+# the two things this atlas separates by column. Fibroblasts came back with a reduced DNA
+# methylation age AND a worse functional state. Endothelial cells came back younger by the clock
+# and better by function. Same factors, same system, same donors' age bracket - opposite
+# answers about whether a molecular win is a win.
+#
+# It is also a rebuke to a common shortcut: none of it tracked iPSC derivation efficiency, which
+# is the proxy a great deal of this field reports instead of measuring recovery.
+#
+# PREPRINT. Not peer reviewed, every item is level D, and that is a floor and not a judgement of
+# the work. Recorded now rather than waited for so that the published version can be linked to
+# it with a Supersedes relation when it appears - which is what that relation exists for.
+source:
+  type: PubMed
+  id: "43060149"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "temperature-sensitive Sendai virus, reversible, sorted intermediate state"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: "Younger Profile"
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Homo sapiens
+    tissue: skin
+    age_group: Aged
+    causal_test: "None"
+    clock: Horvath multi-tissue
+    origin: Agent Assisted
+    statement: >-
+      Primary human dermal fibroblasts from four donors aged 48 to 63, carried into an
+      intermediate reprogramming state by reversible Sendai-OSKM and then allowed to recover,
+      retained a reduced DNA methylation age measured with the Horvath multi-tissue clock. Read
+      together with the functional item from the same cells, this is the paper's central point:
+      a lower clock reading is not by itself a better cell.
+
+  - variant: "temperature-sensitive Sendai virus, reversible, sorted intermediate state"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: "Impaired Function"
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 5
+    species: Homo sapiens
+    tissue: skin
+    age_group: Aged
+    causal_test: "None"
+    origin: Agent Assisted
+    statement: >-
+      The same fibroblasts that came back with a reduced methylation age did not come back
+      functionally. They retained a stromal remodelling programme and showed incomplete
+      proliferative recovery after factor withdrawal. The harm and the benefit are in the same
+      cells, from the same experiment, which is why they are two rows here and not one.
+
+  - variant: "temperature-sensitive Sendai virus, reversible, sorted intermediate state"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: "Younger Profile"
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Homo sapiens
+    tissue: aorta
+    age_group: Aged
+    causal_test: "None"
+    clock: Horvath multi-tissue
+    origin: Agent Assisted
+    statement: >-
+      Human aortic endothelial cells from four adult donors kept a reduced methylation age by
+      the Horvath multi-tissue clock after recovering their lineage identity. Adult arterial
+      endothelium was used rather than the umbilical vein cells that most of the human
+      endothelial literature rests on, because the donors' age is the variable under study.
+
+  - variant: "temperature-sensitive Sendai virus, reversible, sorted intermediate state"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: "Improved Function"
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 5
+    species: Homo sapiens
+    tissue: aorta
+    age_group: Aged
+    causal_test: "None"
+    origin: Agent Assisted
+    statement: >-
+      Aortic endothelial cells recovered their identity rapidly and showed markedly improved
+      vascular function. These cells also progressed least far into reprogramming - rarely
+      beyond the second marker-defined state even after ten days - and had an iPSC derivation
+      efficiency around 0.02 percent, against 1 percent for fibroblasts and 3 percent for T
+      cells. The cells that went least far recovered best, and recovery did not track
+      derivation efficiency in any lineage.
+
+  - variant: "temperature-sensitive Sendai virus, reversible, sorted intermediate state"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: "Younger Profile"
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 3
+    species: Homo sapiens
+    tissue: blood
+    age_group: Aged
+    causal_test: "None"
+    clock: BLUP
+    origin: Agent Assisted
+    statement: >-
+      Cytotoxic T cells from four donors aged 54 to 58 were read with the BLUP clock as the
+      primary estimate. The Horvath and IntrinClock estimates on the same samples showed
+      greater variability and are reported separately by the authors. Three clocks, one set of
+      cells, and they do not agree equally well - which is the reason this atlas records which
+      clock produced a number rather than the number alone.
+
+  - variant: "temperature-sensitive Sendai virus, reversible, sorted intermediate state"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: "Improved Function"
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Homo sapiens
+    tissue: blood
+    age_group: Aged
+    causal_test: "None"
+    origin: Agent Assisted
+    statement: >-
+      Cytotoxic T cells showed enhanced effector function after recovery, but only from shallow
+      reprogramming: cells taken from deeper states did not recover. T cells progressed fastest
+      of the three lineages, with the second marker-defined state exceeding the first by day 5
+      and the third predominant by day 9, so the window between useful and unrecoverable is
+      narrowest in the lineage that moves quickest.
