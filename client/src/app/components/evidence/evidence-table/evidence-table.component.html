@@ -312,49 +312,30 @@
             nzSize="small"
             [nzDropdownMatchSelectWidth]="false"
             (ngModelChange)="filterChange$.next()"
-            [(ngModel)]="SignificanceInput">
-            <nz-option-group nzLabel="Longevity">
+            [(ngModel)]="resultInput">
+            <nz-option-group nzLabel="Outcome">
               <nz-option
-                nzValue="EXTENDED_LIFESPAN"
-                nzLabel="Extended Lifespan"></nz-option>
-              <nz-option
-                nzValue="SHORTENED_LIFESPAN"
-                nzLabel="Shortened Lifespan"></nz-option>
+                *ngFor="let o of outcomes"
+                nzCustomContent
+                [nzValue]="o"
+                [nzLabel]="o | titlecase">
+                <nz-tag [nzColor]="o === 'POSITIVE' ? 'green' : 'red'">{{
+                  o | titlecase
+                }}</nz-tag>
+              </nz-option>
             </nz-option-group>
-            <nz-option-group nzLabel="Physiology">
+            <nz-option-group
+              *ngFor="let group of resultGroups"
+              [nzLabel]="group.label">
               <nz-option
-                nzValue="IMPROVED_FUNCTION"
-                nzLabel="Improved Function"></nz-option>
-              <nz-option
-                nzValue="IMPAIRED_FUNCTION"
-                nzLabel="Impaired Function"></nz-option>
-            </nz-option-group>
-            <nz-option-group nzLabel="Molecular">
-              <nz-option
-                nzValue="YOUNGER_PROFILE"
-                nzLabel="Younger Profile"></nz-option>
-              <nz-option
-                nzValue="OLDER_PROFILE"
-                nzLabel="Older Profile"></nz-option>
-            </nz-option-group>
-            <nz-option-group nzLabel="Safety">
-              <nz-option
-                nzValue="TUMORIGENIC"
-                nzLabel="Tumorigenic"></nz-option>
-              <nz-option
-                nzValue="TOXIC"
-                nzLabel="Toxic"></nz-option>
-              <nz-option
-                nzValue="LETHAL"
-                nzLabel="Lethal"></nz-option>
-              <nz-option
-                nzValue="NO_ADVERSE_EFFECT"
-                nzLabel="No Adverse Effect"></nz-option>
-            </nz-option-group>
-            <nz-option-group nzLabel="Any of the first three">
-              <nz-option
-                nzValue="NO_CHANGE"
-                nzLabel="No Change"></nz-option>
+                *ngFor="let s of group.values"
+                nzCustomContent
+                [nzValue]="s"
+                [nzLabel]="s | evidenceEnumDisplay">
+                <nz-tag [nzColor]="outcomeColor(s, undefined)">{{
+                  s | evidenceEnumDisplay
+                }}</nz-tag>
+              </nz-option>
             </nz-option-group>
           </nz-select>
         </th>

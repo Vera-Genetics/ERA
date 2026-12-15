@@ -27,6 +27,7 @@ import {
   EvidenceGridFieldsFragment,
   EvidenceItemConnection,
   EvidenceLevel,
+  EvidenceOutcome,
   EvidenceSignificance,
   EvidenceSortColumns,
   EvidenceStatusFilter,
@@ -132,6 +133,7 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
 
   // filters
   SignificanceInput: Maybe<EvidenceSignificance>
+  outcomeInput: Maybe<EvidenceOutcome>
   tissueInput: Maybe<string>
   ageGroupInput: Maybe<AgeGroup>
   causalTestInput: Maybe<CausalTest>
@@ -176,6 +178,7 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
     this.queryRef = this.gql.watch({
       assertionId: this.assertionId,
       significance: this.SignificanceInput ? this.SignificanceInput : undefined,
+      outcome: this.outcomeInput,
       tissue: this.tissueInput,
       ageGroup: this.ageGroupInput ? this.ageGroupInput : undefined,
       causalTest: this.causalTestInput ? this.causalTestInput : undefined,
@@ -334,6 +337,7 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
         significance: this.SignificanceInput
           ? this.SignificanceInput
           : undefined,
+        outcome: this.outcomeInput,
         variantOrigin: this.variantOriginInput
           ? this.variantOriginInput
           : undefined,
@@ -353,9 +357,60 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
     this.cdr.detectChanges()
   }
 
+  readonly outcomes = [EvidenceOutcome.Positive, EvidenceOutcome.Negative]
+  readonly resultGroups = [
+    {
+      label: 'Longevity',
+      values: [
+        EvidenceSignificance.ExtendedLifespan,
+        EvidenceSignificance.ShortenedLifespan,
+      ],
+    },
+    {
+      label: 'Physiology',
+      values: [
+        EvidenceSignificance.ImprovedFunction,
+        EvidenceSignificance.ImpairedFunction,
+      ],
+    },
+    {
+      label: 'Molecular',
+      values: [
+        EvidenceSignificance.YoungerProfile,
+        EvidenceSignificance.OlderProfile,
+      ],
+    },
+    {
+      label: 'Safety',
+      values: [
+        EvidenceSignificance.Tumorigenic,
+        EvidenceSignificance.Toxic,
+        EvidenceSignificance.Lethal,
+        EvidenceSignificance.NoAdverseEffect,
+      ],
+    },
+    {
+      label: 'Any of the first three',
+      values: [EvidenceSignificance.NoChange],
+    },
+  ]
+
+  // The Result filter offers an outcome or one exact significance, never both at once.
+  get resultInput(): Maybe<EvidenceOutcome | EvidenceSignificance> {
+    return this.outcomeInput ?? this.SignificanceInput
+  }
+  set resultInput(value: Maybe<EvidenceOutcome | EvidenceSignificance>) {
+    const outcome = this.outcomes.find((o) => o === value)
+    this.outcomeInput = outcome
+    this.SignificanceInput = outcome
+      ? undefined
+      : (value as Maybe<EvidenceSignificance>)
+  }
+
   // The four ERA significances that mean the intervention helped, and the six that mean it did
   // harm. 'No Change' and 'No Adverse Effect' are deliberately on opposite sides of that line:
-  // a result that failed to show a benefit has not shown a harm.
+  // a result that failed to show a benefit has not shown a harm. The server filters by outcome
+  // with the same two lists (Constants::POSITIVE_SIGNIFICANCES / NEGATIVE_SIGNIFICANCES).
   private static BENEFIT = new Set<string>([
     'EXTENDED_LIFESPAN',
     'IMPROVED_FUNCTION',

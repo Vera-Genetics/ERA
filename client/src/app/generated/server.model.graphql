@@ -4214,6 +4214,21 @@ input EvidenceLevelTypeSearchInput {
   value: EvidenceLevel!
 }
 
+"""
+Whether a result says the intervention helped or did harm. No Change is neither.
+"""
+enum EvidenceOutcome {
+  """
+  A harm: shorter life, impaired function, an older profile, tumours, toxicity or death.
+  """
+  NEGATIVE
+
+  """
+  A benefit, or a safety study that found no harm.
+  """
+  POSITIVE
+}
+
 enum EvidenceRelation {
   """
   Tested the same thing and found the opposite. Not the same as a null result, which is a significance of its own.
@@ -10538,6 +10553,12 @@ type Query {
     Filter EIDs on the organization the evidence item was submitted under.
     """
     organization: OrganizationFilter
+
+    """
+    Filtering on whether the result was a benefit or a harm. Evidence that
+    argues against its significance is neither, and is left out.
+    """
+    outcome: EvidenceOutcome
 
     """
     Exact match filtering of the evidence items based on the internal CIViC phenotype id

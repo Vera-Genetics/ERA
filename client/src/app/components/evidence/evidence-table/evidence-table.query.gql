@@ -11,6 +11,7 @@ query EvidenceBrowse(
   $evidenceLevel: EvidenceLevel
   $evidenceDirection: EvidenceDirection
   $significance: EvidenceSignificance
+  $outcome: EvidenceOutcome
   $evidenceType: EvidenceType
   $evidenceRating: Int
   $variantOrigin: VariantOrigin
@@ -45,6 +46,7 @@ query EvidenceBrowse(
     evidenceLevel: $evidenceLevel
     evidenceDirection: $evidenceDirection
     significance: $significance
+    outcome: $outcome
     evidenceType: $evidenceType
     evidenceRating: $evidenceRating
     variantOrigin: $variantOrigin

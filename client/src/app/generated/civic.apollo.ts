@@ -2734,6 +2734,14 @@ export type EvidenceLevelTypeSearchInput = {
   value: EvidenceLevel;
 };
 
+/** Whether a result says the intervention helped or did harm. No Change is neither. */
+export enum EvidenceOutcome {
+  /** A harm: shorter life, impaired function, an older profile, tumours, toxicity or death. */
+  Negative = 'NEGATIVE',
+  /** A benefit, or a safety study that found no harm. */
+  Positive = 'POSITIVE'
+}
+
 export enum EvidenceRelation {
   /** Tested the same thing and found the opposite. Not the same as a null result, which is a significance of its own. */
   Contradicts = 'CONTRADICTS',
@@ -6298,6 +6306,7 @@ export type QueryEvidenceItemsArgs = {
   molecularProfileId?: InputMaybe<Scalars['Int']['input']>;
   molecularProfileName?: InputMaybe<Scalars['String']['input']>;
   organization?: InputMaybe<OrganizationFilter>;
+  outcome?: InputMaybe<EvidenceOutcome>;
   phenotypeId?: InputMaybe<Scalars['Int']['input']>;
   significance?: InputMaybe<EvidenceSignificance>;
   sortBy?: InputMaybe<EvidenceSort>;
@@ -10013,6 +10022,7 @@ export type EvidenceBrowseQueryVariables = Exact<{
   evidenceLevel?: InputMaybe<EvidenceLevel>;
   evidenceDirection?: InputMaybe<EvidenceDirection>;
   significance?: InputMaybe<EvidenceSignificance>;
+  outcome?: InputMaybe<EvidenceOutcome>;
   evidenceType?: InputMaybe<EvidenceType>;
   evidenceRating?: InputMaybe<Scalars['Int']['input']>;
   variantOrigin?: InputMaybe<VariantOrigin>;
@@ -17172,7 +17182,7 @@ export const EvidencePopoverDocument = gql`
     }
   }
 export const EvidenceBrowseDocument = gql`
-    query EvidenceBrowse($first: Int, $last: Int, $before: String, $after: String, $diseaseName: String, $therapyName: String, $id: Int, $ids: [Int!], $description: String, $evidenceLevel: EvidenceLevel, $evidenceDirection: EvidenceDirection, $significance: EvidenceSignificance, $evidenceType: EvidenceType, $evidenceRating: Int, $variantOrigin: VariantOrigin, $variantId: Int, $molecularProfileId: Int, $assertionId: Int, $organization: OrganizationFilter, $userId: Int, $sortBy: EvidenceSort, $phenotypeId: Int, $diseaseId: Int, $therapyId: Int, $sourceId: Int, $clinicalTrialId: Int, $clockId: Int, $molecularProfileName: String, $status: EvidenceStatusFilter, $tissue: String, $ageGroup: AgeGroup, $causalTest: CausalTest) {
+    query EvidenceBrowse($first: Int, $last: Int, $before: String, $after: String, $diseaseName: String, $therapyName: String, $id: Int, $ids: [Int!], $description: String, $evidenceLevel: EvidenceLevel, $evidenceDirection: EvidenceDirection, $significance: EvidenceSignificance, $outcome: EvidenceOutcome, $evidenceType: EvidenceType, $evidenceRating: Int, $variantOrigin: VariantOrigin, $variantId: Int, $molecularProfileId: Int, $assertionId: Int, $organization: OrganizationFilter, $userId: Int, $sortBy: EvidenceSort, $phenotypeId: Int, $diseaseId: Int, $therapyId: Int, $sourceId: Int, $clinicalTrialId: Int, $clockId: Int, $molecularProfileName: String, $status: EvidenceStatusFilter, $tissue: String, $ageGroup: AgeGroup, $causalTest: CausalTest) {
   evidenceItems(
     first: $first
     last: $last
@@ -17186,6 +17196,7 @@ export const EvidenceBrowseDocument = gql`
     evidenceLevel: $evidenceLevel
     evidenceDirection: $evidenceDirection
     significance: $significance
+    outcome: $outcome
     evidenceType: $evidenceType
     evidenceRating: $evidenceRating
     variantOrigin: $variantOrigin
