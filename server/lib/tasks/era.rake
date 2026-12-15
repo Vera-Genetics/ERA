@@ -51,6 +51,8 @@ namespace :era do
     { name: "GrimAge", version: "2019", platform: "450K", species: "Homo sapiens", modality: "DNA Methylation", url: "https://doi.org/10.18632/aging.101684" },
     { name: "GrimAge2", version: "2022", platform: "EPIC", species: "Homo sapiens", modality: "DNA Methylation", url: "https://doi.org/10.18632/aging.204434" },
     { name: "DunedinPACE", version: "2022", platform: "450K", species: "Homo sapiens", description: "Pace of ageing rather than age.", modality: "DNA Methylation", url: "https://doi.org/10.7554/eLife.73420" },
+    { name: "BLUP", version: "2019", platform: "450K/EPIC", species: "Homo sapiens", modality: "DNA Methylation", description: "Best linear unbiased prediction clock; Zhang et al., more precise across tissues than penalised-regression clocks.", url: "https://doi.org/10.1186/s13073-019-0667-1" },
+    { name: "IntrinClock", version: "2024", platform: "450K/EPIC", species: "Homo sapiens", modality: "DNA Methylation", description: "Built to be resistant to changes in immune cell composition; Tomusiak et al.", url: "https://doi.org/10.1038/s42003-024-06609-4" },
     { name: "Petkovich", version: "2017", platform: "RRBS", species: "Mus musculus", modality: "DNA Methylation", url: "https://doi.org/10.1016/j.cmet.2017.03.016" },
     { name: "Stubbs multi-tissue", version: "2017", platform: "RRBS", species: "Mus musculus", modality: "DNA Methylation", url: "https://doi.org/10.1186/s13059-017-1203-5" },
     { name: "Thompson", version: "2018", platform: "RRBS", species: "Mus musculus", modality: "DNA Methylation", url: "https://doi.org/10.18632/aging.101590" },
