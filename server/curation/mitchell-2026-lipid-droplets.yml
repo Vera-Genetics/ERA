@@ -48,10 +48,7 @@ evidence:
     causal_test: "None"
     clock: Multi-tissue transcriptomic clock
     statement: >-
-      The same null in kidney: no effect on transcriptomic age at the tolerated dose. The clock
-      is recorded as Unspecified because transcriptomic age estimators are not the methylation
-      clocks the rest of this atlas refers to, and which estimator was used has not been checked
-      against the paper's methods.
+      The same null in kidney: no effect on transcriptomic age at the tolerated dose.
 
   - variant: "osmotic pump, high dose, middle-aged"
     evidence_type: Safety
