@@ -1,0 +1,94 @@
+# The age estimators behind ERA's Molecular evidence, read from the papers' Methods sections.
+#
+# Every entry here was checked against the full text. Where a paper names no estimator, that is
+# recorded in `unclocked` below rather than papered over with a placeholder.
+
+clocks:
+  - name: RGC DNAm ageing signature
+    version: Lu 2020
+    platform: RRBS
+    species: Mus musculus
+    modality: DNA Methylation
+    url: https://doi.org/10.1038/s41586-020-2975-4
+    description: >-
+      Built by the authors for this paper rather than reused: 1,226 CpGs selected from 703,583,
+      trained on 38 retinal ganglion cell samples and validated on 23, with PC1 of a principal
+      component analysis as the score. Not a conventional age predictor - an elastic net model
+      was fitted only to show that components beyond PC1 did not improve prediction. Developed
+      by M. E. Levine. Because it is specific to this paper's own cells, a result read with it
+      cannot be compared against a result read with any published clock.
+
+  - name: Ribosomal DNA methylation clock
+    version: Wang and Lemos 2019
+    platform: RRBS, reads mapped to ribosomal repeat BK000964
+    species: Mus musculus
+    modality: DNA Methylation
+    url: https://doi.org/10.1101/gr.241745.118
+    description: >-
+      Used in Lu 2020 for the optic nerve injury experiment, where it covered 67 of its 72 CpG
+      sites. Listed here because it is the clock behind that paper's injury result, which is a
+      different experiment from the aged-mouse result ERA curates.
+
+  - name: Lifespan Uber Correlation clock
+    version: LUC, Haghani 2022
+    platform: not stated in the paper
+    species: Mus musculus, Homo sapiens
+    modality: DNA Methylation
+    url: https://doi.org/10.1089/cell.2023.0072
+    description: >-
+      Correlates age-related CpGs with maximum lifespan. Run as a service by the Clock
+      Foundation (Torrance, CA) rather than by the paper's authors, with tissue-specific
+      versions trained per tissue. The assay platform is named nowhere in the paper, which is a
+      real gap: a methylation age whose array is unstated cannot be reproduced.
+
+  - name: Multi-tissue transcriptomic clock
+    version: Tyshkovskiy 2024
+    platform: bulk RNA-seq
+    species: Mus musculus
+    modality: Transcriptomic
+    url: https://doi.org/10.1111/acel.70390
+    description: >-
+      Bayesian ridge multi-tissue transcriptomic clocks of chronological age and of expected
+      mortality, applied to RLE-normalised, log-transformed, scaled expression centred on the
+      median control profile. Not a methylation clock: a transcriptomic age and a methylation
+      age are different measurements and do not belong on the same axis.
+
+# Which clock measured which Evidence Item. Resolved by PubMed ID, tissue and evidence type,
+# never by EID: EIDs are assigned in load order and a rebuilt database would renumber them.
+assignments:
+  - clock: { name: RGC DNAm ageing signature, version: Lu 2020 }
+    evidence: { pmid: "33268865", tissue: retina, type: Molecular }
+    note: >-
+      The aged-mouse OSK result (Fig. 4e) is read with the authors' own signature. The ribosomal
+      clock in the same paper belongs to the injury experiment (Fig. 2d), which ERA does not
+      curate as a Molecular item.
+
+  - clock: { name: Lifespan Uber Correlation clock, version: "LUC, Haghani 2022" }
+    evidence: { pmid: "38381405", tissue: skin, type: Molecular }
+    note: >-
+      All methylation in this paper was run by the Clock Foundation and the only algorithm named
+      is LUC. The keratinocyte panel (Fig. 2b) is not given a clock name of its own, so this
+      attribution is by elimination rather than by statement - weaker than the others here, and
+      recorded as such.
+
+  - clock: { name: Multi-tissue transcriptomic clock, version: Tyshkovskiy 2024 }
+    evidence: { pmid: "41589348", tissue: liver, type: Molecular }
+  - clock: { name: Multi-tissue transcriptomic clock, version: Tyshkovskiy 2024 }
+    evidence: { pmid: "41589348", tissue: kidney, type: Molecular }
+
+# Papers that measured a molecular change without estimating an age. The clock is cleared, not
+# set to a placeholder, because there is nothing to name.
+unclocked:
+  - evidence: { pmid: "35235716", tissue: pancreas, type: Molecular }
+  - evidence: { pmid: "35235716", tissue: liver, type: Molecular }
+  - evidence: { pmid: "35235716", tissue: spleen, type: Molecular }
+  - evidence: { pmid: "35235716", tissue: blood, type: Molecular }
+    reason: >-
+      Browder 2022 applies no clock of any kind. Searching the full text for "epigenetic age",
+      "DNAm age", "methylation age", "predicted age" and "age predictor" returns nothing; the
+      two occurrences of "clock" are in the keyword list and in cited titles. What the paper
+      reports is reversal of age-associated differentially methylated regions by RRBS, confirmed
+      by pyrosequencing of individual CpGs. Stubbs 2017 is cited for the RRBS library protocol,
+      not for its clock. "The methylation profile moved toward young" is a legitimate claim and
+      it is not an age claim, which is why these four items carry no clock rather than a
+      placeholder.
