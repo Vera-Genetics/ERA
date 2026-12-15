@@ -8,6 +8,8 @@ module Types::Entities
     field :platform, String, null: true,
       description: "The assay the model was trained or read on. The same model on 450K and on EPICv2 does not give the same answer."
     field :species, String, null: true
+    field :modality, Types::ClockModalityType, null: true,
+      description: "Methylation, transcriptomic, proteomic or composite. Ages from different modalities are not comparable."
     field :description, String, null: true
     field :url, String, null: true
     field :display_name, String, null: false,
