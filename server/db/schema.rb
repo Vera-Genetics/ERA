@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_27_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "vector"
@@ -473,6 +473,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_27_120000) do
     t.index ["status"], name: "index_clinvar_submission_responses_on_status"
   end
 
+  create_table "clocks", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.integer "modality"
+    t.string "name", null: false
+    t.string "platform"
+    t.string "species"
+    t.datetime "updated_at", null: false
+    t.string "url"
+    t.string "version"
+    t.index ["modality"], name: "index_clocks_on_modality"
+    t.index ["name", "version", "platform"], name: "index_clocks_on_name_and_version_and_platform", unique: true
+    t.index ["species"], name: "index_clocks_on_species"
+  end
+
   create_table "comments", id: :serial, force: :cascade do |t|
     t.text "comment"
     t.integer "commentable_id"
@@ -618,12 +633,33 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_27_120000) do
     t.index ["user_role"], name: "index_events_on_user_role"
   end
 
+  create_table "evidence_item_relations", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "note"
+    t.integer "relation", null: false
+    t.bigint "source_evidence_item_id", null: false
+    t.bigint "target_evidence_item_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["relation"], name: "index_evidence_item_relations_on_relation"
+    t.index ["source_evidence_item_id", "target_evidence_item_id", "relation"], name: "index_evidence_item_relations_uniqueness", unique: true
+    t.index ["source_evidence_item_id"], name: "index_evidence_item_relations_on_source_evidence_item_id"
+    t.index ["target_evidence_item_id"], name: "index_evidence_item_relations_on_target_evidence_item_id"
+  end
+
   create_table "evidence_items", id: :serial, force: :cascade do |t|
+    t.integer "age_group"
+    t.integer "causal_test"
+    t.bigint "clock_id"
     t.datetime "created_at", precision: nil
+    t.integer "curation_origin", default: 0, null: false
     t.boolean "deleted", default: false
     t.datetime "deleted_at", precision: nil
     t.text "description", null: false
     t.integer "disease_id"
+    t.decimal "effect_ci_high", precision: 12, scale: 4
+    t.decimal "effect_ci_low", precision: 12, scale: 4
+    t.decimal "effect_size", precision: 12, scale: 4
+    t.integer "effect_unit"
     t.integer "evidence_direction"
     t.integer "evidence_level"
     t.integer "evidence_type"
@@ -632,21 +668,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_27_120000) do
     t.integer "rating"
     t.integer "significance"
     t.integer "source_id"
+    t.string "species"
     t.string "status"
     t.integer "therapy_interaction_type"
+    t.string "tissue"
     t.datetime "updated_at", precision: nil
     t.string "variant_hgvs"
     t.integer "variant_origin"
+    t.index ["age_group"], name: "index_evidence_items_on_age_group"
+    t.index ["causal_test"], name: "index_evidence_items_on_causal_test"
+    t.index ["clock_id"], name: "index_evidence_items_on_clock_id"
+    t.index ["curation_origin"], name: "index_evidence_items_on_curation_origin"
     t.index ["deleted"], name: "index_evidence_items_on_deleted"
     t.index ["disease_id"], name: "index_evidence_items_on_disease_id"
+    t.index ["effect_unit"], name: "index_evidence_items_on_effect_unit"
     t.index ["evidence_direction"], name: "index_evidence_items_on_evidence_direction"
     t.index ["evidence_level"], name: "index_evidence_items_on_evidence_level"
     t.index ["evidence_type"], name: "index_evidence_items_on_evidence_type"
     t.index ["molecular_profile_id"], name: "index_evidence_items_on_molecular_profile_id"
     t.index ["significance"], name: "index_evidence_items_on_significance"
     t.index ["source_id"], name: "index_evidence_items_on_source_id"
+    t.index ["species"], name: "index_evidence_items_on_species"
     t.index ["status"], name: "index_evidence_items_on_status"
     t.index ["therapy_interaction_type"], name: "index_evidence_items_on_therapy_interaction_type"
+    t.index ["tissue"], name: "index_evidence_items_on_tissue"
     t.index ["variant_origin"], name: "index_evidence_items_on_variant_origin"
   end
 
@@ -1115,9 +1160,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_27_120000) do
     t.text "description"
     t.string "name", null: false
     t.text "ncit_id"
+    t.boolean "tracked", default: false, null: false
     t.datetime "updated_at", precision: nil
     t.index ["name"], name: "index_therapies_on_name"
     t.index ["ncit_id"], name: "index_therapies_on_ncit_id", unique: true
+    t.index ["tracked"], name: "index_therapies_on_tracked"
   end
 
   create_table "therapies_therapy_aliases", id: :serial, force: :cascade do |t|
@@ -1332,6 +1379,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_27_120000) do
   add_foreign_key "events", "activities"
   add_foreign_key "events", "organizations"
   add_foreign_key "events", "users", column: "originating_user_id"
+  add_foreign_key "evidence_item_relations", "evidence_items", column: "source_evidence_item_id"
+  add_foreign_key "evidence_item_relations", "evidence_items", column: "target_evidence_item_id"
+  add_foreign_key "evidence_items", "clocks"
   add_foreign_key "evidence_items", "diseases"
   add_foreign_key "evidence_items", "sources"
   add_foreign_key "evidence_items_phenotypes", "evidence_items"
@@ -1685,28 +1735,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_27_120000) do
   SQL
   add_index "disease_browse_table_rows", ["id"], name: "index_disease_browse_table_rows_on_id", unique: true
 
-  create_view "therapy_browse_table_rows", materialized: true, sql_definition: <<-SQL
-      SELECT therapies.id,
-      therapies.name,
-      therapies.deprecated,
-      therapies.ncit_id,
-      count(DISTINCT assertions.id) AS assertion_count,
-      count(DISTINCT evidence_items.id) AS evidence_count,
-      array_agg(DISTINCT therapy_aliases.name ORDER BY therapy_aliases.name) AS alias_names
-     FROM ((((((therapies
-       JOIN evidence_items_therapies ON ((evidence_items_therapies.therapy_id = therapies.id)))
-       JOIN evidence_items ON ((evidence_items_therapies.evidence_item_id = evidence_items.id)))
-       LEFT JOIN assertions_evidence_items ON ((assertions_evidence_items.evidence_item_id = evidence_items.id)))
-       LEFT JOIN assertions ON ((assertions_evidence_items.assertion_id = assertions.id)))
-       LEFT JOIN therapies_therapy_aliases ON ((therapies_therapy_aliases.therapy_id = therapies.id)))
-       LEFT JOIN therapy_aliases ON ((therapy_aliases.id = therapies_therapy_aliases.therapy_alias_id)))
-    WHERE ((((evidence_items.status)::text <> 'rejected'::text) OR (assertions.status <> 'rejected'::text)) AND (therapies.deprecated = false))
-    GROUP BY therapies.id, therapies.name, therapies.deprecated, therapies.ncit_id
-   HAVING ((count(evidence_items.id) > 0) OR (count(assertions.id) > 0))
-    ORDER BY (count(DISTINCT evidence_items.id)) DESC, therapies.id;
-  SQL
-  add_index "therapy_browse_table_rows", ["id"], name: "index_therapy_browse_table_rows_on_id", unique: true
-
   create_view "source_browse_table_rows", materialized: true, sql_definition: <<-SQL
       SELECT sources.id,
       sources.source_type,
@@ -1730,5 +1758,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_27_120000) do
     GROUP BY sources.id, sources.source_type, sources.publication_year, sources.journal, sources.title;
   SQL
   add_index "source_browse_table_rows", ["id"], name: "index_source_browse_table_rows_on_id", unique: true
+
+  create_view "therapy_browse_table_rows", materialized: true, sql_definition: <<-SQL
+      SELECT therapies.id,
+      therapies.name,
+      therapies.deprecated,
+      therapies.ncit_id,
+      count(DISTINCT assertions.id) AS assertion_count,
+      count(DISTINCT evidence_items.id) AS evidence_count,
+      array_agg(DISTINCT therapy_aliases.name ORDER BY therapy_aliases.name) AS alias_names
+     FROM ((((((therapies
+       LEFT JOIN evidence_items_therapies ON ((evidence_items_therapies.therapy_id = therapies.id)))
+       LEFT JOIN evidence_items ON ((evidence_items_therapies.evidence_item_id = evidence_items.id)))
+       LEFT JOIN assertions_evidence_items ON ((assertions_evidence_items.evidence_item_id = evidence_items.id)))
+       LEFT JOIN assertions ON ((assertions_evidence_items.assertion_id = assertions.id)))
+       LEFT JOIN therapies_therapy_aliases ON ((therapies_therapy_aliases.therapy_id = therapies.id)))
+       LEFT JOIN therapy_aliases ON ((therapy_aliases.id = therapies_therapy_aliases.therapy_alias_id)))
+    WHERE (((evidence_items.id IS NULL) OR ((evidence_items.status)::text <> 'rejected'::text) OR (assertions.status <> 'rejected'::text)) AND (therapies.deprecated = false))
+    GROUP BY therapies.id, therapies.name, therapies.deprecated, therapies.ncit_id, therapies.tracked
+   HAVING ((count(evidence_items.id) > 0) OR (count(assertions.id) > 0) OR therapies.tracked)
+    ORDER BY (count(DISTINCT evidence_items.id)) DESC, therapies.id;
+  SQL
+  add_index "therapy_browse_table_rows", ["id"], name: "index_therapy_browse_table_rows_on_id", unique: true
 
 end
