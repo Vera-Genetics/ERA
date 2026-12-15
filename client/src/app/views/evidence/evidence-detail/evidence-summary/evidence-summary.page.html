@@ -89,38 +89,25 @@
               </nz-tag>
             </nz-descriptions-item>
 
-            <!-- ERA context: the clock a molecular result was read with -->
+            <!-- ERA context: clock. Shown only when the evidence names one. -->
             <nz-descriptions-item
               nzTitle="Clock"
-              *ngIf="evidence.evidenceType === 'MOLECULAR'">
-              <ng-container *ngIf="evidence.clock; else noClock">
-                <!-- plain text until /clocks pages exist to link to -->
-                <span
-                  >{{ evidence.clock.name }}
-                  <span *ngIf="evidence.clock.version">{{
-                    evidence.clock.version
-                  }}</span></span
-                >
-                <nz-tag
-                  *ngIf="evidence.clock.modality"
-                  nz-tooltip
-                  nzTooltipTitle="Ages from different modalities are not comparable with one another."
-                  style="margin-left: 8px">
-                  {{ evidence.clock.modality | enumToTitle }}
-                </nz-tag>
-                <span
-                  *ngIf="evidence.clock.platform"
-                  style="opacity: 0.65">
-                  on {{ evidence.clock.platform }}</span
-                >
-              </ng-container>
-              <ng-template #noClock>
-                <span
-                  nz-tooltip
-                  nzTooltipTitle="Not a gap in curation. The paper reported a change in molecular profile without estimating an age, and this atlas records that rather than inventing a clock for it."
-                  style="font-style: italic; opacity: 0.65">
-                  no age estimated
-                </span>
+              *ngIf="evidence.clock">
+              <span
+                nz-tooltip
+                [nzTooltipTitle]="clockDetails">
+                {{ evidence.clock.name }}
+              </span>
+              <ng-template #clockDetails>
+                <div *ngIf="evidence.clock.version">
+                  Version: {{ evidence.clock.version }}
+                </div>
+                <div *ngIf="evidence.clock.modality">
+                  Modality: {{ evidence.clock.modality | enumToTitle }}
+                </div>
+                <div *ngIf="evidence.clock.platform">
+                  Platform: {{ evidence.clock.platform }}
+                </div>
               </ng-template>
             </nz-descriptions-item>
 
