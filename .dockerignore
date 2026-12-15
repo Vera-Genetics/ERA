@@ -1,0 +1,21 @@
+# The build context is the repo root (see server/Dockerfile.production), so server/.dockerignore
+# does not apply to it. Keep secrets and anything the image builds for itself out.
+.git
+.claude
+**/.env*
+**/*.key
+**/.DS_Store
+
+**/node_modules
+client/.angular
+client/dist
+
+# The client is built inside the image. maintenance.html is the only file here that is in git.
+server/public/*
+!server/public/maintenance.html
+
+server/.bundle
+server/log/*
+server/tmp/*
+server/storage/*
+!**/.keep
