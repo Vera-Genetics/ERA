@@ -7,6 +7,15 @@ class Activity < ApplicationRecord
   has_many :activity_linked_entities
   has_many :events
 
+  # An Evidence Item can be deleted outright (era:dedupe does it) while the record of its
+  # submission stays. The API declares an activity's subject non-null, so one such row would
+  # fail the whole feed. Feeds leave those activities out; the history itself is kept.
+  scope :with_existing_subject, -> {
+    where(<<~SQL.squish)
+      activities.subject_type <> 'EvidenceItem'
+      OR EXISTS (SELECT 1 FROM evidence_items WHERE evidence_items.id = activities.subject_id)
+    SQL
+  }
 
   def generate_verbiage
     raise NotImplementedError.new("Subclass must implement generate_verbiage for type")

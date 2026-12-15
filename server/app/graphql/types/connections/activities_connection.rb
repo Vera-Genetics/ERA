@@ -62,25 +62,25 @@ module Types::Connections
           if !object.arguments[:user_id]
             raise GraphQL::ExecutionError, "Must provide a user id when activity feed is in User mode."
           end
-          return Activity.where(user_id: object.arguments[:user_id])
+          return Activity.with_existing_subject.where(user_id: object.arguments[:user_id])
         elsif feed_mode == :organization
           if !object.arguments[:organization] || object.arguments[:organization][:ids].blank?
             raise GraphQL::ExecutionError, "Must provide an organization id when activity feed is in Organization mode."
           end
-          return Activity.where(organization_id: object.arguments[:organization][:ids])
+          return Activity.with_existing_subject.where(organization_id: object.arguments[:organization][:ids])
         elsif feed_mode == :unscoped
-          Activity.all
+          return Activity.with_existing_subject
         # subject mode
         else
           if !object.arguments[:subject]
             raise GraphQL::ExecutionError, "Must provide a subject when activity feed is in Subject mode."
           end
-          return Activity.where(subject: object.arguments[:subject])
+          return Activity.with_existing_subject.where(subject: object.arguments[:subject])
         end
       end
 
       # no mode,no parent, unscoped
-      return Activity.all
+      return Activity.with_existing_subject
     end
   end
 end
