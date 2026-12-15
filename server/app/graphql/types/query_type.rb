@@ -25,6 +25,7 @@ module Types
     field :browseMolecularProfiles, resolver: Resolvers::BrowseMolecularProfiles
     field :browseOrganizations, resolver: Resolvers::BrowseOrganizations
     field :browseUsers, resolver: Resolvers::BrowseUsers
+    field :clocks, resolver: Resolvers::BrowseClocks
     field :events, resolver: Resolvers::TopLevelEvents
     field :comments, resolver: Resolvers::TopLevelComments
     field :source_suggestions, resolver: Resolvers::BrowseSourceSuggestions
@@ -58,6 +59,11 @@ module Types
 
     field :therapy, Types::Entities::TherapyType, null: true do
       description "Find a therapy by CIViC ID"
+      argument :id, Int, required: true
+    end
+
+    field :clock, Types::Entities::ClockType, null: true do
+      description "Find an ageing clock by ID"
       argument :id, Int, required: true
     end
 
@@ -238,6 +244,10 @@ module Types
 
     def therapy(id:)
       Therapy.find_by(id: id)
+    end
+
+    def clock(id:)
+      Clock.find_by(id: id)
     end
 
     def gene(id: :unspecified, entrez_symbol: :unspecified)
