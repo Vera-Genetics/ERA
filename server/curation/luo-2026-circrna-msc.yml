@@ -1,0 +1,81 @@
+# Luo et al. 2026, Stem Cell Research & Therapy. OSK delivered as circular RNA in a lipid
+# nanoparticle to human mesenchymal stromal cells worn out by serial passaging.
+#
+# Curated mostly for its safety arm, which is the kind this atlas is short of. Almost every
+# "no tumours were seen" in the literature is an absence of observation. This one built a
+# droplet digital PCR assay against the pluripotency marker ESRG, validated it with iPSC
+# spike-ins down to twenty cells in two million, and then used it to ask whether circ-OSK alone
+# turns MSCs into iPSCs. A negative result from an assay with a known detection limit is worth
+# more than a negative result from looking.
+#
+# A model gap this paper exposes: these are late-passage cells, not cells from an old donor.
+# ERA's age_group describes the state of an organism, and replicative senescence in a dish is
+# not one of its values. Recorded as N/A rather than squeezed into Aged, because a reader
+# searching for evidence in aged tissue should not be handed a passaging experiment.
+source:
+  type: PubMed
+  id: "42907856"
+
+feature:
+  type: Factor
+  name: OSK
+
+evidence:
+  - variant: "circular RNA OSK in SM-102 lipid nanoparticle, late-passage MSC"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Homo sapiens
+    tissue: umbilical cord
+    age_group: "N/A"
+    causal_test: "None"
+    origin: Agent Assisted
+    statement: >-
+      Circular RNA co-expressing OCT4, SOX2 and KLF4, delivered in an SM-102 lipid nanoparticle
+      to umbilical-cord mesenchymal stromal cells at passages 10 to 25, reduced
+      senescence-associated beta-galactosidase activity, DNA damage markers and inflammatory
+      cytokine secretion, and restored proliferative, migratory and tri-lineage differentiation
+      capacity to a level comparable to early-passage cells. Canonical MSC surface markers were
+      preserved. This is replicative senescence in culture, not an aged donor.
+
+  - variant: "circular RNA OSK in SM-102 lipid nanoparticle, late-passage MSC"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: "No Adverse Effect"
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 5
+    species: Homo sapiens
+    tissue: umbilical cord
+    age_group: "N/A"
+    causal_test: "None"
+    origin: Agent Assisted
+    statement: >-
+      Using a droplet digital PCR assay against the pluripotency marker ESRG, validated by
+      spiking iPSCs into MSCs across a range down to 20 cells in two million, circ-OSK delivery
+      alone was insufficient to convert mesenchymal stromal cells into induced pluripotent stem
+      cells. Karyotype was examined over at least 100 metaphases and genome stability was
+      preserved. This is a negative result from an assay with a stated detection limit, which
+      is a different and stronger claim than not having seen anything.
+
+  - variant: "circular RNA OSK in SM-102 lipid nanoparticle, late-passage MSC"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: "Younger Profile"
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 3
+    species: Homo sapiens
+    tissue: umbilical cord
+    age_group: "N/A"
+    causal_test: "None"
+    origin: Agent Assisted
+    statement: >-
+      RNA sequencing of the treated cells showed restoration of a youthful expression programme
+      and a stress-resilient, regenerative transcriptional signature, with repression of
+      PI3K-Akt signalling. No clock is recorded because the paper estimates no age: this is a
+      transcriptional signature compared against early-passage cells, not an age measurement,
+      and the two are routinely conflated in exactly this kind of result.
