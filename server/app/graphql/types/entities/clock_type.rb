@@ -14,6 +14,8 @@ module Types::Entities
     field :url, String, null: true
     field :display_name, String, null: false,
       description: "Model, version and platform together, as CURATION.md asks curators to cite a clock."
+    field :link, String, null: false,
+      description: "Path to this clock's page."
     field :evidence_item_count, Int, null: false
 
     def evidence_item_count
