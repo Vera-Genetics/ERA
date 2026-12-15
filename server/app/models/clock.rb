@@ -5,10 +5,18 @@ class Clock < ActiveRecord::Base
 
   enum :modality, Constants::CLOCK_MODALITIES
 
-  searchkick highlight: [ :name, :version ], callbacks: :async, word_start: [ :name ], text_middle: [ :name ], case_sensitive: false
+  searchkick highlight: [ :name, :version ], callbacks: :async, word_start: [ :name, :modality, :kind ], text_middle: [ :name ], case_sensitive: false
 
   def search_data
-    { name: name, version: version, platform: platform, species: species }
+    {
+      name: name,
+      version: version,
+      platform: platform,
+      species: species,
+      modality: modality,
+      # What it is, for the search box: most names ("GrimAge", "Hannum") never say "clock".
+      kind: "clock",
+    }
   end
 
   # "Horvath multi-tissue 2013 (450K)" - the form CURATION.md asks curators to write.
