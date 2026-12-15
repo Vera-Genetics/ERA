@@ -50,7 +50,7 @@ evidence:
     # The paper is usually cited for the rDNA clock, but nobody on this side has read its
     # methods. Unspecified is the honest answer until someone does, and it is queryable:
     # "which Molecular evidence has no verified clock" is a curation to-do list.
-    clock: Unspecified
+    clock: RGC DNAm ageing signature
     variant_origin: "N/A"
     evidence_level: D
     rating: 4
