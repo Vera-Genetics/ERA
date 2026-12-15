@@ -43,7 +43,6 @@ namespace :era do
   # is curated like everything else here. Add to it rather than inventing strings, and keep the
   # platform, because the same model read on 450K and on EPICv2 does not agree with itself.
   CLOCKS = [
-    { name: "Unspecified", description: "Deprecated. The clock is optional now: leave it empty when a paper estimates no age. `era:attach_clocks` deletes this row once nothing points at it." },
     { name: "Horvath multi-tissue", version: "2013", platform: "27K/450K", species: "Homo sapiens", modality: "DNA Methylation", url: "https://doi.org/10.1186/gb-2013-14-10-r115" },
     { name: "Hannum", version: "2013", platform: "450K", species: "Homo sapiens", modality: "DNA Methylation", url: "https://doi.org/10.1016/j.molcel.2012.10.016" },
     { name: "Skin and blood", version: "2018", platform: "450K", species: "Homo sapiens", modality: "DNA Methylation", url: "https://doi.org/10.18632/aging.101508" },
@@ -75,6 +74,16 @@ namespace :era do
       clock.save!
       created += 1
     end
+    # "Unspecified" was seeded while the clock was mandatory. The field is optional now, so a
+    # selectable row meaning "we did not look" is a trap: picking it looks like an answer.
+    placeholder = Clock.find_by(name: "Unspecified")
+    if placeholder && placeholder.evidence_items.empty?
+      placeholder.destroy!
+      puts "Retired the Unspecified placeholder: nothing points at it."
+    elsif placeholder
+      puts "Unspecified placeholder kept: #{placeholder.evidence_items.count} item(s) still point at it."
+    end
+
     puts "Clocks: #{created} added, #{Clock.count} total."
   end
 
