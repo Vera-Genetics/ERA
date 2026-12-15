@@ -25,8 +25,10 @@ class Therapy < ApplicationRecord
     }
   end
 
+  # The table holds the whole NCIt dictionary, so most therapies stay out of the search box.
+  # Same rule as therapy_browse_table_rows: in if it has evidence, or if ERA tracks it without.
   def should_index?
-    evidence_items.any?
+    tracked? || evidence_items.any?
   end
 
   def self.url_for(ncit_id:)

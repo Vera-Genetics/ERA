@@ -43,6 +43,9 @@ export class IconNameForSubscribableEntity implements PipeTransform {
       case 'DISEASE':
       case 'Disease':
         return 'civic-disease'
+      case 'CLOCK':
+      case 'Clock':
+        return 'clock-circle'
       case 'SOURCE':
       case 'Source':
         return 'civic-source'

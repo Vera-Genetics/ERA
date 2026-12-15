@@ -5,7 +5,7 @@ class Clock < ActiveRecord::Base
 
   enum :modality, Constants::CLOCK_MODALITIES
 
-  searchkick callbacks: :async, text_middle: [ :name ], case_sensitive: false
+  searchkick highlight: [ :name, :version ], callbacks: :async, word_start: [ :name ], text_middle: [ :name ], case_sensitive: false
 
   def search_data
     { name: name, version: version, platform: platform, species: species }

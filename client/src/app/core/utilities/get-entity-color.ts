@@ -3,6 +3,7 @@
 export const EntityColors = new Map<string, string>([
   ['Assertion', '#7243b5'],
   ['ClinicalTrial', '#ac3996'],
+  ['Clock', '#0d9488'],
   ['CoordinateSystem', '#f68f37'],
   ['Disease', '#e62f76'],
   ['Event', '#1db8a9'],

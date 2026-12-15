@@ -9,10 +9,12 @@ import {
   MenuUnfoldOutline,
   FormOutline,
   DashboardOutline,
+  ClockCircleTwoTone,
 } from '@ant-design/icons-angular/icons'
 
 // NZ icons used in base app components
 const icons = [
+  ClockCircleTwoTone,
   MenuFoldOutline,
   MenuUnfoldOutline,
   DashboardOutline,

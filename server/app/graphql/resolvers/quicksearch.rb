@@ -19,6 +19,7 @@ class Resolvers::Quicksearch < GraphQL::Schema::Resolver
                        MolecularProfile,
                        Therapy,
                        Disease,
+                       Clock,
                       ]
     else
                       types
@@ -35,12 +36,17 @@ class Resolvers::Quicksearch < GraphQL::Schema::Resolver
                   models: query_targets,
                   highlight: tag,
                   limit: 10,
+                  # A typo is forgiven from the third letter on. Without this, matching the start
+                  # of names makes every short word a match for every other short word.
+                  misspellings: { prefix_length: 2 },
                   fields: [
                     { "id^10" => :word },
                     { "ncit_id" => :word },
                     { "doid" => :word },
                     { "name^10" => :word },
+                    { "name" => :word_start },
                     { "aliases" => :word_start },
+                    { "version" => :word },
                     { "feature" => :word },
                     { "feature_type" => :word },
                   ]).with_highlights(multiple: true)
@@ -59,17 +65,16 @@ class Resolvers::Quicksearch < GraphQL::Schema::Resolver
 
   private
   def format_name(name, highlights)
-    if highlights[:name]
-      highlights[:name].first
-    else
-      name
-    end
+    # "name.word_start" when only the beginning of a word was typed.
+    match = highlights[:name] || highlights[:"name.word_start"]
+    match ? match.first : name
   end
 
   def format_highlights(highlights)
     rows = highlights.map do |field_name, matches|
-      next if field_name == :name
-    name = field_name.to_s.split(".").first&.titleize
+      field = field_name.to_s.split(".").first
+      next if field == "name"
+      name = field.titleize
       match_string = matches.join(", ")
       "#{name}: #{match_string}"
     end
