@@ -52,6 +52,14 @@ const routes: Routes = [
         },
       },
       {
+        path: 'clocks',
+        loadChildren: () =>
+          import('@app/views/clocks/clocks.module').then((m) => m.ClocksModule),
+        data: {
+          breadcrumb: 'Clocks',
+        },
+      },
+      {
         path: 'diseases',
         loadChildren: () =>
           import('@app/views/diseases/diseases.module').then(

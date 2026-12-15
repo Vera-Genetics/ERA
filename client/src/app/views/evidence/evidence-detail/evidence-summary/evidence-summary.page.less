@@ -4,3 +4,17 @@
 :host {
   display: block;
 }
+
+// ERA profile names are sentences rather than gene symbols: let them wrap inside their cell
+// instead of running out of the box.
+:host ::ng-deep nz-descriptions {
+  cvc-molecular-profile-tag,
+  cvc-mp-tag-name {
+    cvc-tag-group {
+      text-wrap: wrap;
+    }
+    .ant-tag {
+      white-space: normal;
+    }
+  }
+}

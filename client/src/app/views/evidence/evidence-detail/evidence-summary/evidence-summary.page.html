@@ -93,11 +93,12 @@
             <nz-descriptions-item
               nzTitle="Clock"
               *ngIf="evidence.clock">
-              <span
+              <a
+                [routerLink]="evidence.clock.link"
                 nz-tooltip
                 [nzTooltipTitle]="clockDetails">
                 {{ evidence.clock.name }}
-              </span>
+              </a>
               <ng-template #clockDetails>
                 <div *ngIf="evidence.clock.version">
                   Version: {{ evidence.clock.version }}

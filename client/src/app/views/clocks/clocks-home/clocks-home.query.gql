@@ -1,0 +1,18 @@
+query ClocksBrowse($first: Int) {
+  clocks(first: $first) {
+    totalCount
+    nodes {
+      ...ClockRowFields
+    }
+  }
+}
+
+fragment ClockRowFields on Clock {
+  id
+  name
+  version
+  platform
+  species
+  modality
+  evidenceItemCount
+}

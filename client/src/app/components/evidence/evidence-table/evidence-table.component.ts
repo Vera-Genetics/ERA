@@ -83,6 +83,7 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
   @Input() cvcHeight: Maybe<string>
   @Input() assertionId: Maybe<number>
   @Input() clinicalTrialId: Maybe<number>
+  @Input() clockId: Maybe<number>
   @Input() cvcTitle: Maybe<string>
   @Input() cvcTitleTemplate: Maybe<TemplateRef<void>>
   @Input() diseaseId: Maybe<number>
@@ -179,6 +180,7 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
       ageGroup: this.ageGroupInput ? this.ageGroupInput : undefined,
       causalTest: this.causalTestInput ? this.causalTestInput : undefined,
       clinicalTrialId: this.clinicalTrialId,
+      clockId: this.clockId,
       description: this.descriptionInput,
       diseaseId: this.diseaseId,
       diseaseName: this.diseaseNameInput,
