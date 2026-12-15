@@ -1,0 +1,12 @@
+query ClockDetail($clockId: Int!) {
+  clock(id: $clockId) {
+    id
+    name
+    version
+    platform
+    species
+    modality
+    description
+    url
+  }
+}

@@ -139,6 +139,18 @@
         nz-menu-item
         nz-tooltip
         nzTooltipPlacement="right"
+        [nzTooltipTitle]="isCollapsed ? 'Clocks' : ''"
+        nzMatchRouter>
+        <i
+          nz-icon
+          nzType="clock-circle"></i>
+        <a routerLink="/clocks"><span>Clocks</span></a>
+      </li>
+
+      <li
+        nz-menu-item
+        nz-tooltip
+        nzTooltipPlacement="right"
         [nzTooltipTitle]="isCollapsed ? 'Diseases' : ''"
         nzMatchRouter>
         <i

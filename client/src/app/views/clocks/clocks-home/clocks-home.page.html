@@ -1,0 +1,145 @@
+<cvc-section-navigation></cvc-section-navigation>
+<nz-page-header class="site-page-header">
+  <nz-page-header-content>
+    <nz-row class="header-content">
+      <nz-col
+        nzFlex="64px"
+        class="header-icon">
+        <i
+          nz-icon
+          nzTheme="outline"
+          nzType="clock-circle"></i>
+      </nz-col>
+      <nz-col
+        nzFlex="0 1 600px"
+        class="header-description">
+        <h2>Clocks</h2>
+        <p nz-typography>
+          The models that turn a molecular measurement into an age. Ages read
+          with different modalities, or with different clocks, are not directly
+          comparable.
+        </p>
+      </nz-col>
+    </nz-row>
+
+    <div class="content">
+      <nz-card
+        [nzTitle]="titleTemplate"
+        nzSize="small">
+        <nz-table
+          #clockTable
+          nzSize="small"
+          [nzData]="(row$ | ngrxPush) || []"
+          [nzLoading]="!(row$ | ngrxPush)"
+          [nzScroll]="{ x: '900px' }"
+          [nzFrontPagination]="false"
+          [nzShowPagination]="false">
+          <thead>
+            <tr>
+              <th
+                nzWidth="280px"
+                [nzSortFn]="sortByName">
+                Clock
+              </th>
+              <th
+                nzWidth="170px"
+                [nzSortFn]="sortByModality">
+                Modality
+              </th>
+              <th nzWidth="180px">Platform</th>
+              <th
+                nzWidth="200px"
+                [nzSortFn]="sortBySpecies">
+                Species
+              </th>
+              <th
+                nzWidth="120px"
+                nzAlign="right"
+                [nzSortFn]="sortByCount"
+                [nzSortDirections]="['descend', 'ascend', null]">
+                Evidence
+              </th>
+            </tr>
+            <tr class="filter-row">
+              <th>
+                  <cvc-clearable-input-filter
+                    [(inputModel)]="filters.name"
+                    (inputModelChange)="onFilter()"></cvc-clearable-input-filter>
+                </th>
+              <th>
+                <nz-select
+                  nzAllowClear
+                  nzPlaceHolder="All"
+                  nzSize="small"
+                  [(ngModel)]="filters.modality"
+                  (ngModelChange)="onFilter()">
+                  <nz-option
+                    *ngFor="let m of modalities"
+                    [nzValue]="m"
+                    [nzLabel]="m | enumToTitle"></nz-option>
+                </nz-select>
+              </th>
+              <th>
+                  <cvc-clearable-input-filter
+                    [(inputModel)]="filters.platform"
+                    (inputModelChange)="onFilter()"></cvc-clearable-input-filter>
+                </th>
+              <th>
+                  <cvc-clearable-input-filter
+                    [(inputModel)]="filters.species"
+                    (inputModelChange)="onFilter()"></cvc-clearable-input-filter>
+                </th>
+              <th>
+                <nz-select
+                  nzAllowClear
+                  nzPlaceHolder="All"
+                  nzSize="small"
+                  [(ngModel)]="filters.used"
+                  (ngModelChange)="onFilter()">
+                  <nz-option
+                    [nzValue]="true"
+                    nzLabel="Used"></nz-option>
+                  <nz-option
+                    [nzValue]="false"
+                    nzLabel="Unused"></nz-option>
+                </nz-select>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let clock of clockTable.data">
+              <td>
+                <a [routerLink]="['/clocks', clock.id]">{{ clock.name }}</a>
+                <span
+                  *ngIf="clock.version"
+                  nz-typography
+                  nzType="secondary">
+                  {{ clock.version }}
+                </span>
+              </td>
+              <td>
+                <nz-tag *ngIf="clock.modality">{{
+                  clock.modality | enumToTitle
+                }}</nz-tag>
+              </td>
+              <td>{{ clock.platform }}</td>
+              <td>
+                <em>{{ clock.species }}</em>
+              </td>
+              <td nzAlign="right">{{ clock.evidenceItemCount }}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </nz-card>
+    </div>
+  </nz-page-header-content>
+</nz-page-header>
+
+<ng-template #titleTemplate>
+  Browse All Clocks
+  <span
+    *ngIf="row$ | ngrxPush as rows"
+    class="table-info"
+    >{{ rows.length }} of {{ totalCount$ | ngrxPush }} displayed</span
+  >
+</ng-template>

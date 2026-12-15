@@ -1,0 +1,63 @@
+<ng-container *ngIf="result$ | ngrxPush as result">
+  <nz-empty
+    *ngIf="!result.clock"
+    nzNotFoundContent="There is no clock with this ID."></nz-empty>
+
+  <ng-container *ngIf="result.clock as clock">
+    <cvc-section-navigation [displayName]="clock.name"></cvc-section-navigation>
+    <nz-page-header class="site-page-header">
+      <nz-page-header-title>
+        <i
+          nz-icon
+          nzTheme="outline"
+          nzType="clock-circle"></i>
+        {{ clock.name }}
+      </nz-page-header-title>
+      <nz-page-header-extra>
+        <cvc-link-tag
+          *ngIf="clock.url"
+          [href]="clock.url"
+          tooltip="Publication that describes this clock">
+          Publication
+        </cvc-link-tag>
+      </nz-page-header-extra>
+      <nz-page-header-content>
+        <nz-row [nzGutter]="[8, 16]">
+          <nz-col [nzSpan]="24">
+            <nz-descriptions
+              nzLayout="horizontal"
+              nzSize="small"
+              nzBordered="true"
+              [nzColumn]="{ xxl: 4, xl: 4, lg: 2, md: 2, sm: 1, xs: 1 }">
+              <nz-descriptions-item nzTitle="Version">{{
+                clock.version || '—'
+              }}</nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Modality">{{
+                clock.modality ? (clock.modality | enumToTitle) : '—'
+              }}</nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Platform">{{
+                clock.platform || '—'
+              }}</nz-descriptions-item>
+              <nz-descriptions-item nzTitle="Species"
+                ><em>{{ clock.species || '—' }}</em></nz-descriptions-item
+              >
+              <nz-descriptions-item
+                *ngIf="clock.description"
+                nzTitle="Description"
+                [nzSpan]="4"
+                >{{ clock.description }}</nz-descriptions-item
+              >
+            </nz-descriptions>
+          </nz-col>
+          <nz-col [nzSpan]="24">
+            <!-- keyed on the id so moving between clocks rebuilds the table's query -->
+            <cvc-evidence-table
+              *ngFor="let id of [clock.id]"
+              [clockId]="id"
+              cvcTitle="Evidence read with this clock"></cvc-evidence-table>
+          </nz-col>
+        </nz-row>
+      </nz-page-header-content>
+    </nz-page-header>
+  </ng-container>
+</ng-container>

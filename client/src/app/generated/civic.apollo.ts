@@ -10027,6 +10027,7 @@ export type EvidenceBrowseQueryVariables = Exact<{
   therapyId?: InputMaybe<Scalars['Int']['input']>;
   sourceId?: InputMaybe<Scalars['Int']['input']>;
   clinicalTrialId?: InputMaybe<Scalars['Int']['input']>;
+  clockId?: InputMaybe<Scalars['Int']['input']>;
   molecularProfileName?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<EvidenceStatusFilter>;
   tissue?: InputMaybe<Scalars['String']['input']>;
@@ -11718,6 +11719,22 @@ export type ClinicalTrialSummaryQueryVariables = Exact<{
 
 
 export type ClinicalTrialSummaryQuery = { __typename: 'Query', clinicalTrial?: { __typename: 'ClinicalTrial', id: number, name: string, nctId: string, description: string, url?: string | undefined, link: string } | undefined };
+
+export type ClockDetailQueryVariables = Exact<{
+  clockId: Scalars['Int']['input'];
+}>;
+
+
+export type ClockDetailQuery = { __typename: 'Query', clock?: { __typename: 'Clock', id: number, name: string, version?: string | undefined, platform?: string | undefined, species?: string | undefined, modality?: ClockModality | undefined, description?: string | undefined, url?: string | undefined } | undefined };
+
+export type ClocksBrowseQueryVariables = Exact<{
+  first?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type ClocksBrowseQuery = { __typename: 'Query', clocks: { __typename: 'ClockConnection', totalCount: number, nodes: Array<{ __typename: 'Clock', id: number, name: string, version?: string | undefined, platform?: string | undefined, species?: string | undefined, modality?: ClockModality | undefined, evidenceItemCount: number }> } };
+
+export type ClockRowFieldsFragment = { __typename: 'Clock', id: number, name: string, version?: string | undefined, platform?: string | undefined, species?: string | undefined, modality?: ClockModality | undefined, evidenceItemCount: number };
 
 export type DiseaseDetailQueryVariables = Exact<{
   diseaseId: Scalars['Int']['input'];
@@ -15415,6 +15432,17 @@ export const AssertionSummaryFieldsFragmentDoc = gql`
     ${ParsedCommentFragmentFragmentDoc}
 ${MolecularProfileParsedNameFragmentDoc}
 ${AssertionSubmissionActivityFragmentDoc}`;
+export const ClockRowFieldsFragmentDoc = gql`
+    fragment ClockRowFields on Clock {
+  id
+  name
+  version
+  platform
+  species
+  modality
+  evidenceItemCount
+}
+    `;
 export const MyDiseaseInfoFieldsFragmentDoc = gql`
     fragment MyDiseaseInfoFields on MyDiseaseInfo {
   diseaseOntologyExactSynonyms
@@ -17144,7 +17172,7 @@ export const EvidencePopoverDocument = gql`
     }
   }
 export const EvidenceBrowseDocument = gql`
-    query EvidenceBrowse($first: Int, $last: Int, $before: String, $after: String, $diseaseName: String, $therapyName: String, $id: Int, $ids: [Int!], $description: String, $evidenceLevel: EvidenceLevel, $evidenceDirection: EvidenceDirection, $significance: EvidenceSignificance, $evidenceType: EvidenceType, $evidenceRating: Int, $variantOrigin: VariantOrigin, $variantId: Int, $molecularProfileId: Int, $assertionId: Int, $organization: OrganizationFilter, $userId: Int, $sortBy: EvidenceSort, $phenotypeId: Int, $diseaseId: Int, $therapyId: Int, $sourceId: Int, $clinicalTrialId: Int, $molecularProfileName: String, $status: EvidenceStatusFilter, $tissue: String, $ageGroup: AgeGroup, $causalTest: CausalTest) {
+    query EvidenceBrowse($first: Int, $last: Int, $before: String, $after: String, $diseaseName: String, $therapyName: String, $id: Int, $ids: [Int!], $description: String, $evidenceLevel: EvidenceLevel, $evidenceDirection: EvidenceDirection, $significance: EvidenceSignificance, $evidenceType: EvidenceType, $evidenceRating: Int, $variantOrigin: VariantOrigin, $variantId: Int, $molecularProfileId: Int, $assertionId: Int, $organization: OrganizationFilter, $userId: Int, $sortBy: EvidenceSort, $phenotypeId: Int, $diseaseId: Int, $therapyId: Int, $sourceId: Int, $clinicalTrialId: Int, $clockId: Int, $molecularProfileName: String, $status: EvidenceStatusFilter, $tissue: String, $ageGroup: AgeGroup, $causalTest: CausalTest) {
   evidenceItems(
     first: $first
     last: $last
@@ -17171,6 +17199,7 @@ export const EvidenceBrowseDocument = gql`
     therapyId: $therapyId
     sourceId: $sourceId
     clinicalTrialId: $clinicalTrialId
+    clockId: $clockId
     molecularProfileName: $molecularProfileName
     status: $status
     tissue: $tissue
@@ -21330,6 +21359,52 @@ export const ClinicalTrialSummaryDocument = gql`
   })
   export class ClinicalTrialSummaryGQL extends Apollo.Query<ClinicalTrialSummaryQuery, ClinicalTrialSummaryQueryVariables> {
     document = ClinicalTrialSummaryDocument;
+    
+    constructor(apollo: Apollo.Apollo) {
+      super(apollo);
+    }
+  }
+export const ClockDetailDocument = gql`
+    query ClockDetail($clockId: Int!) {
+  clock(id: $clockId) {
+    id
+    name
+    version
+    platform
+    species
+    modality
+    description
+    url
+  }
+}
+    `;
+
+  @Injectable({
+    providedIn: 'root'
+  })
+  export class ClockDetailGQL extends Apollo.Query<ClockDetailQuery, ClockDetailQueryVariables> {
+    document = ClockDetailDocument;
+    
+    constructor(apollo: Apollo.Apollo) {
+      super(apollo);
+    }
+  }
+export const ClocksBrowseDocument = gql`
+    query ClocksBrowse($first: Int) {
+  clocks(first: $first) {
+    totalCount
+    nodes {
+      ...ClockRowFields
+    }
+  }
+}
+    ${ClockRowFieldsFragmentDoc}`;
+
+  @Injectable({
+    providedIn: 'root'
+  })
+  export class ClocksBrowseGQL extends Apollo.Query<ClocksBrowseQuery, ClocksBrowseQueryVariables> {
+    document = ClocksBrowseDocument;
     
     constructor(apollo: Apollo.Apollo) {
       super(apollo);

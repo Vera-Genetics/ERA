@@ -25,6 +25,7 @@ query EvidenceBrowse(
   $therapyId: Int
   $sourceId: Int
   $clinicalTrialId: Int
+  $clockId: Int
   $molecularProfileName: String
   $status: EvidenceStatusFilter
   $tissue: String
@@ -57,6 +58,7 @@ query EvidenceBrowse(
     therapyId: $therapyId
     sourceId: $sourceId
     clinicalTrialId: $clinicalTrialId
+    clockId: $clockId
     molecularProfileName: $molecularProfileName
     status: $status
     tissue: $tissue
