@@ -169,6 +169,16 @@ Steps:
 See [`DEPLOY.md`](DEPLOY.md) for the self-hosted production setup (Docker +
 Cloudflare Tunnel), currently running at [eradb.org](https://eradb.org).
 
+**Build the client before you deploy.** The Angular production build writes to `server/public`,
+which is not in version control, so a fresh clone has no interface at all until you run it:
+
+```
+cd client && npm install && npm run build
+```
+
+The Docker image does not do this for you. If the site loads a blank page or stale assets after
+a deploy, this is the first thing to check.
+
 ### Development
 
 The backend Rails application uses `rubocop` for linting and formatting, `brakeman` for vulnerability scanning.

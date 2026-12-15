@@ -4,3 +4,16 @@ docs/build
 .env
 .env.*
 !.env.*.example
+
+# The compiled Angular client.
+#
+# `client/angular.json` sends the production build to `../server/public`, so everything here is
+# generated - except maintenance.html, which is hand-written and served by ToggleMaintenanceMode.
+#
+# This used to be committed, and the committed copy was CIViC's build from March 2023. Any
+# `git pull` on a deploy box silently replaced the operator's freshly built client with that
+# 2023 build, and the next `docker cp` published it: eradb.org served CIViC's interface, title
+# and Google Analytics tag, with no error anywhere to say so. Build artefacts in version control
+# do not merge, they overwrite.
+server/public/*
+!server/public/maintenance.html
