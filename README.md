@@ -128,7 +128,9 @@ docker compose exec server bin/rails era:curate AS=<your username> DRY=1
 docker compose exec server bin/rails era:curate AS=<your username>
 ```
 
-Then make search work: `docker compose exec server bin/rails searchkick:reindex:all`.
+Both the browse tables and the search index are rebuilt by the task, so there is nothing to run
+afterwards. If search ever goes stale on its own:
+`docker compose exec server bin/rails searchkick:reindex:all`.
 
 After changing the GraphQL schema or a client `.gql` file, regenerate the typed
 client: `docker compose exec client yarn generate-apollo`.

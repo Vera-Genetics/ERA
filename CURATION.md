@@ -238,6 +238,18 @@ They are entities, not claims: a therapy asserts nothing by itself, needs no sou
 reviewer. Keeping the tasks apart stops a product name from arriving through the same door as a
 result.
 
+## Three stores, one task
+
+Curation writes to Postgres, the browse pages read materialized views, and the search box reads
+Elasticsearch. `era:curate` and `era:clinical` update all three. Nothing needs running
+afterwards.
+
+This is worth saying because the failure is quiet in the worst way. ERA ran for a day with
+forty-two evidence items and an empty search index: the data was there, the tables showed it, the
+API answered for it, and the search box returned nothing for `osk` — the factor set behind
+twenty-nine of those items. Both halves of this, the view refresh and the reindex, were bugs
+before they were features.
+
 ## What replicates what
 
 `causal_test: Independent Replication` says a study replicated something. Until now there was
