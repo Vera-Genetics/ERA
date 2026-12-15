@@ -28,7 +28,7 @@ evidence:
     tissue: liver
     age_group: Aged
     causal_test: "None"
-    clock: Unspecified
+    clock: Multi-tissue transcriptomic clock
     statement: >-
       At a dose that could be safely administered to middle-aged mice by implantable osmotic
       pump, partial chemical reprogramming had no effect on the transcriptomic age of liver
@@ -46,7 +46,7 @@ evidence:
     tissue: kidney
     age_group: Aged
     causal_test: "None"
-    clock: Unspecified
+    clock: Multi-tissue transcriptomic clock
     statement: >-
       The same null in kidney: no effect on transcriptomic age at the tolerated dose. The clock
       is recorded as Unspecified because transcriptomic age estimators are not the methylation
