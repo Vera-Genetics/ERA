@@ -261,7 +261,7 @@ Every one of the eight Molecular items said `Unspecified`. A required field with
 collects the escape hatch, and an optional field that is genuinely empty says more than a
 required one filled uniformly with a shrug.
 
-Clocks live in `server/curation/clocks/` and are loaded with `bin/rails era:clocks`, which also
+Clocks live in `server/curation/clocks/` and are loaded with `bin/rails era:attach_clocks`, which also
 attaches them to the Evidence Items that were measured with them — by PubMed ID, tissue and
 evidence type, never by EID.
 
