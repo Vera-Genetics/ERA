@@ -518,9 +518,9 @@
             }}</nz-tag>
           </td>
           <td>
-            <a
+            <!-- plain text until /clocks pages exist to link to -->
+            <span
               *ngIf="eid.clock; else noClock"
-              [routerLink]="eid.clock.link"
               nz-tooltip
               [nzTooltipTitle]="
                 !isScrolling
@@ -530,7 +530,7 @@
               ">
               {{ eid.clock.name
               }}<span *ngIf="eid.clock.version"> {{ eid.clock.version }}</span>
-            </a>
+            </span>
             <ng-template #noClock>
               <span
                 *ngIf="eid.evidenceType === 'MOLECULAR'"
