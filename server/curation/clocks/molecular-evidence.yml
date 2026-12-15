@@ -18,17 +18,6 @@ clocks:
       by M. E. Levine. Because it is specific to this paper's own cells, a result read with it
       cannot be compared against a result read with any published clock.
 
-  - name: Ribosomal DNA methylation clock
-    version: Wang and Lemos 2019
-    platform: RRBS, reads mapped to ribosomal repeat BK000964
-    species: Mus musculus
-    modality: DNA Methylation
-    url: https://doi.org/10.1101/gr.241745.118
-    description: >-
-      Used in Lu 2020 for the optic nerve injury experiment, where it covered 67 of its 72 CpG
-      sites. Listed here because it is the clock behind that paper's injury result, which is a
-      different experiment from the aged-mouse result ERA curates.
-
   - name: Lifespan Uber Correlation clock
     version: LUC, Haghani 2022
     platform: not stated in the paper
@@ -59,9 +48,9 @@ assignments:
   - clock: { name: RGC DNAm ageing signature, version: Lu 2020 }
     evidence: { pmid: "33268865", tissue: retina, type: Molecular }
     note: >-
-      The aged-mouse OSK result (Fig. 4e) is read with the authors' own signature. The ribosomal
-      clock in the same paper belongs to the injury experiment (Fig. 2d), which ERA does not
-      curate as a Molecular item.
+      The aged-mouse OSK result (Fig. 4e) is read with the authors' own signature. The same
+      paper's injury result (Fig. 2d) uses the rDNA clock, already seeded by `era:clocks`, but
+      that is a different experiment and ERA does not curate it as a Molecular item.
 
   - clock: { name: Lifespan Uber Correlation clock, version: "LUC, Haghani 2022" }
     evidence: { pmid: "38381405", tissue: skin, type: Molecular }
