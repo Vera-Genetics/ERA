@@ -47,6 +47,8 @@ class Resolvers::Quicksearch < GraphQL::Schema::Resolver
                     { "name" => :word_start },
                     { "aliases" => :word_start },
                     { "version" => :word },
+                    { "modality" => :word_start },
+                    { "kind" => :word_start },
                     { "feature" => :word },
                     { "feature_type" => :word },
                   ]).with_highlights(multiple: true)
@@ -73,7 +75,8 @@ class Resolvers::Quicksearch < GraphQL::Schema::Resolver
   def format_highlights(highlights)
     rows = highlights.map do |field_name, matches|
       field = field_name.to_s.split(".").first
-      next if field == "name"
+      # The name is shown already, and the icon says what kind of thing it is.
+      next if [ "name", "kind" ].include?(field)
       name = field.titleize
       match_string = matches.join(", ")
       "#{name}: #{match_string}"

@@ -1,4 +1,5 @@
-<ng-container *ngIf="evidence$ | ngrxPush as evidence">
+<!-- keyed on the id, so that moving from one Evidence Item to another rebuilds every block -->
+<ng-container *ngFor="let evidence of (evidence$ | ngrxPush); trackBy: trackById">
   <nz-row [nzGutter]="[8, 16]">
     <!-- LEFT COLUMN: evidence description, evidence attributes-->
     <nz-col [nzSpan]="12">
@@ -350,6 +351,13 @@
           </nz-descriptions>
         </nz-col>
       </nz-row>
+    </nz-col>
+
+    <!-- OTHER RESULTS OF THE SAME PAPER -->
+    <nz-col [nzSpan]="24">
+      <cvc-same-study-results
+        [evidenceId]="evidence.id"
+        [sourceId]="evidence.source.id"></cvc-same-study-results>
     </nz-col>
 
     <!-- ASSERTIONS TABLE -->

@@ -30,6 +30,7 @@ import { CvcEmptyValueModule } from '@app/forms/components/empty-value/empty-val
 import { NzPopoverModule } from 'ng-zorro-antd/popover'
 import { CvcCommentBodyModule } from '@app/components/comments/comment-body/comment-body.module'
 import { CvcEntityDescription } from '@app/components/shared/entity-description/entity-description.component';
+import { CvcSameStudyResultsComponent } from '@app/components/evidence/same-study-results/same-study-results.component'
 
 @NgModule({
   declarations: [EvidenceSummaryPage],
@@ -65,6 +66,7 @@ import { CvcEntityDescription } from '@app/components/shared/entity-description/
     CvcMolecularProfileTagNameModule,
     CvcCommentBodyModule,
     CvcEntityDescription,
+    CvcSameStudyResultsComponent,
   ],
 })
 export class EvidenceSummaryModule {}

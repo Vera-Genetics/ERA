@@ -1,0 +1,30 @@
+query SameStudyResults($sourceId: Int!) {
+  evidenceItems(sourceId: $sourceId, first: 100) {
+    nodes {
+      ...SameStudyResult
+    }
+  }
+}
+
+fragment SameStudyResult on EvidenceItem {
+  id
+  name
+  link
+  status
+  flagged
+  evidenceType
+  evidenceDirection
+  significance
+  tissue
+  ageGroup
+  clock {
+    id
+    name
+    link
+  }
+  molecularProfile {
+    id
+    name
+    link
+  }
+}
