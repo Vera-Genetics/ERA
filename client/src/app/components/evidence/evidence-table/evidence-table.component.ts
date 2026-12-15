@@ -69,7 +69,6 @@ export interface EvidenceTableUserFilters {
   tissueInput?: Maybe<string>
   ageGroupInput?: Maybe<AgeGroup>
   causalTestInput?: Maybe<CausalTest>
-  clockNameInput?: Maybe<string>
 }
 
 @UntilDestroy()
@@ -135,7 +134,6 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
   tissueInput: Maybe<string>
   ageGroupInput: Maybe<AgeGroup>
   causalTestInput: Maybe<CausalTest>
-  clockNameInput: Maybe<string>
   descriptionInput: Maybe<string>
   diseaseNameInput: Maybe<string>
   therapyNameInput: Maybe<string>
@@ -180,7 +178,6 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
       tissue: this.tissueInput,
       ageGroup: this.ageGroupInput ? this.ageGroupInput : undefined,
       causalTest: this.causalTestInput ? this.causalTestInput : undefined,
-      clockName: this.clockNameInput,
       clinicalTrialId: this.clinicalTrialId,
       description: this.descriptionInput,
       diseaseId: this.diseaseId,
@@ -347,7 +344,6 @@ export class CvcEvidenceTableComponent implements OnInit, OnDestroy, OnChanges {
         tissue: this.tissueInput,
         ageGroup: this.ageGroupInput ? this.ageGroupInput : undefined,
         causalTest: this.causalTestInput ? this.causalTestInput : undefined,
-        clockName: this.clockNameInput,
         ids: this.ids ? this.ids : undefined,
       })
       .then(() => this.scrollIndex$.next(0))
