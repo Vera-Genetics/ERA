@@ -112,7 +112,15 @@ cd client && yarn build && cd ..          # not optional - see below
 docker cp server/. era-production-server-1:/rails/
 docker compose ... exec server bin/rails db:migrate
 docker compose ... up -d --build
+docker image prune -f                     # only after the site is confirmed up
 ```
+
+The prune is not housekeeping for its own sake. Every build leaves several GB of untagged
+intermediate images, and nothing else removes them. In December 2026 they reached about 40 images,
+the Colima disk passed 95%, and Elasticsearch made its indices read-only: the next reindex failed
+with a 429 while the rake task still printed "done". The block lifts by itself once usage drops
+below 90%. `prune -f` without `-a` removes only untagged images that no container uses; do not add
+`-a` or `--volumes`, because other services share this machine.
 
 `docker cp` copies into a *running* container, so rake tasks pick the code up immediately but the
 running Rails process does not. Anything that changes what the API serves needs the rebuild.
