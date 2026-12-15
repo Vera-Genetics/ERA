@@ -1,0 +1,102 @@
+# Jo et al. 2026, Cell Reports Medicine. OSKM delivered to the liver two ways - a transgenic
+# doxycycline cassette and, separately, mRNA in a hepatocyte-targeted lipid nanoparticle - in
+# acetaminophen-induced acute liver injury.
+#
+# The atlas already has zhang-2026 for LNP-delivered OSK mRNA in fibrosis. This is the second
+# LNP paper and it matters for a different reason: it is the first here to follow an LNP
+# regimen out past the experiment. Four weekly doses and sixty days of observation, looking
+# specifically for the thing everyone fears.
+#
+# Worth noting what this paper is NOT. Every animal here is young - 8 to 12 weeks for the LNP
+# arm - and injured. Nothing in it speaks to ageing, and the authors say so in their own
+# limitations. Regeneration after poisoning and rejuvenation of an old organ are different
+# claims, and this atlas keeps mixing them up only if nobody writes it down.
+source:
+  type: PubMed
+  id: "42822446"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "doxycycline 0.15 mg/mL, 3 days, acetaminophen injury"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: liver
+    age_group: Injury
+    causal_test: "None"
+    origin: Agent Assisted
+    statement: >-
+      In mice given a lethal dose of acetaminophen (500 mg/kg), three days of transgenic OSKM
+      induction markedly reduced hepatic necrosis at 96 hours and reduced hepatocellular death
+      measured by TUNEL. In the sublethal model (300 mg/kg) early injury over the first six
+      hours was comparable between treated and untreated animals, and expression of Cyp2e1 and
+      Cyp3a11 was unchanged, so the benefit is not explained by altered acetaminophen
+      metabolism; at 48 hours treated animals showed more Ki-67 positive cells with similar
+      serum ALT and AST.
+
+  - variant: "doxycycline 0.15 mg/mL, 3 days, acetaminophen injury"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: "No Adverse Effect"
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 3
+    species: Mus musculus
+    tissue: liver
+    age_group: Injury
+    causal_test: "None"
+    origin: Agent Assisted
+    statement: >-
+      At 0.15 mg/mL doxycycline in homozygous reprogrammable mice for three days, OSKM induction
+      caused no weight loss, no elevation of ALT or AST and minimal cleaved caspase-3, while
+      still producing Oct4 expression throughout the liver. This is a dose-specific safety
+      claim and nothing more: the same paper cites prior work in which heterozygous animals
+      given 1 mg/mL doxycycline die within three days. The margin between a tolerated dose and a
+      lethal one is small enough that reporting either without the other is misleading.
+
+  - variant: "OSKM mRNA in GalNAc-targeted lipid nanoparticle, 0.3-0.6 mg/kg IV"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 3
+    species: Mus musculus
+    tissue: liver
+    age_group: Injury
+    causal_test: "None"
+    origin: Agent Assisted
+    statement: >-
+      A galactose-decorated ionizable lipid nanoparticle carrying nucleoside-modified OSKM mRNA,
+      given intravenously 18 hours after a 400 mg/kg acetaminophen challenge in wild-type mice,
+      induced hepatocyte dedifferentiation and Sox9-positive progenitor-like cells and was
+      associated with enhanced regeneration. The authors' own wording is "associated with",
+      and it is kept here: the mRNA arm was not run against the same endpoints as the
+      transgenic arm.
+
+  - variant: "OSKM mRNA in GalNAc-targeted lipid nanoparticle, 0.3-0.6 mg/kg IV"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: "No Adverse Effect"
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 4
+    species: Mus musculus
+    tissue: liver
+    age_group: Young
+    causal_test: "None"
+    origin: Agent Assisted
+    statement: >-
+      Weekly OSKM mRNA-LNP dosing for four weeks produced minimal change in serum inflammatory
+      cytokines, and a 60-day follow-up found no overt tumour formation and no activation of
+      hepatic tumour- or progenitor-associated gene expression. Hepatic OSKM mRNA declined
+      rapidly after each dose. Sixty days is the longest safety window on an LNP route in this
+      atlas and it is still short: the animals were 8 to 12 weeks old, and the authors state
+      that applicability to aged animals remains to be determined.
