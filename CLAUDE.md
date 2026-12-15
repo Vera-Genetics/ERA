@@ -112,15 +112,26 @@ cd client && yarn build && cd ..          # not optional - see below
 docker cp server/. era-production-server-1:/rails/
 docker compose ... exec server bin/rails db:migrate
 docker compose ... up -d --build
-docker image prune -f                     # only after the site is confirmed up
+scripts/docker-cleanup.sh                 # only after the site is confirmed up
 ```
 
-The prune is not housekeeping for its own sake. Every build leaves several GB of untagged
-intermediate images, and nothing else removes them. In December 2026 they reached about 40 images,
-the Colima disk passed 95%, and Elasticsearch made its indices read-only: the next reindex failed
-with a 429 while the rake task still printed "done". The block lifts by itself once usage drops
-below 90%. `prune -f` without `-a` removes only untagged images that no container uses; do not add
-`-a` or `--volumes`, because other services share this machine.
+The cleanup is not housekeeping for its own sake. Every build leaves untagged images, and nothing
+else removes them. In December 2026 they reached about 40 images, the Colima disk passed 95%, and
+Elasticsearch made its indices read-only: the next reindex failed with a 429 while the rake task
+still printed "done". The block lifts by itself once usage drops below 90%. The script caps the
+build cache at 15 GB and removes untagged images only when the disk is over 75%; do not add `-a`
+or `--volumes`, because other services share this machine.
+
+Do not prune after every deploy "to be safe". The cache is what makes a deploy quick. Measured on
+the Mac mini with buildx: 161 s from nothing, 64 s for a client change, 13 s for a server change.
+Pruning each time, without buildx, took over 10 minutes.
+
+The build needs the buildx plugin (`docker buildx version`). If it is missing, compose falls back
+to the old builder without failing, only slowly: `brew install docker-buildx`, then link
+`/opt/homebrew/opt/docker-buildx/bin/docker-buildx` into `~/.docker/cli-plugins/`.
+
+The image builds the client itself and the root `.dockerignore` leaves `server/public` out, so a
+local `yarn build` reaches the site only through `docker cp`, until the next rebuild.
 
 `docker cp` copies into a *running* container, so rake tasks pick the code up immediately but the
 running Rails process does not. Anything that changes what the API serves needs the rebuild.
