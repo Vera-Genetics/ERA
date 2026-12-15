@@ -13,10 +13,12 @@ class Resolvers::BrowseClocks < GraphQL::Schema::Resolver
 
   description "List and filter the ageing clocks evidence can be read with."
 
+  # A subquery rather than a join and GROUP BY: on a grouped relation `count` returns a hash,
+  # which breaks totalCount and pageCount on the connection.
   scope {
-    Clock.left_joins(:evidence_items)
-      .group("clocks.id")
-      .order(Arel.sql("COUNT(evidence_items.id) DESC, clocks.name ASC"))
+    Clock.order(Arel.sql(
+      "(SELECT COUNT(*) FROM evidence_items WHERE evidence_items.clock_id = clocks.id) DESC, clocks.name ASC"
+    ))
   }
 
   option(:name, type: GraphQL::Types::String, description: "Substring filtering on the clock's name.") do |scope, value|
@@ -32,6 +34,7 @@ class Resolvers::BrowseClocks < GraphQL::Schema::Resolver
   end
 
   option(:used, type: GraphQL::Types::Boolean, description: "True for clocks something has actually been read with; false for the rest of the dictionary.") do |scope, value|
-    value ? scope.having("COUNT(evidence_items.id) > 0") : scope.having("COUNT(evidence_items.id) = 0")
+    cited = EvidenceItem.where.not(clock_id: nil).select(:clock_id)
+    value ? scope.where(id: cited) : scope.where.not(id: cited)
   end
 end

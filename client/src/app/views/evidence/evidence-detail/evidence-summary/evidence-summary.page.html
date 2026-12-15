@@ -94,10 +94,12 @@
               nzTitle="Clock"
               *ngIf="evidence.evidenceType === 'MOLECULAR'">
               <ng-container *ngIf="evidence.clock; else noClock">
-                <a [routerLink]="evidence.clock.link">{{ evidence.clock.name }}
+                <!-- plain text until /clocks pages exist to link to -->
+                <span
+                  >{{ evidence.clock.name }}
                   <span *ngIf="evidence.clock.version">{{
                     evidence.clock.version
-                  }}</span></a
+                  }}</span></span
                 >
                 <nz-tag
                   *ngIf="evidence.clock.modality"
