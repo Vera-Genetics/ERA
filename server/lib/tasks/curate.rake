@@ -46,31 +46,43 @@ namespace :era do
 
     puts "Curating as #{user.username}#{dry ? ' (dry run, nothing will be written)' : ''}"
     loaded = skipped = 0
+    failures = []
 
     files.each do |path|
       name = File.basename(path)
       doc = YAML.safe_load_file(path)
       puts "\n#{name}"
 
+      # No entry in a file can load without its source and feature, so a failure here skips the
+      # file. Each entry is rescued on its own below: one bad entry must not cost the paper the
+      # entries after it, which is what happened while this rescue wrapped the whole file.
       begin
         source = Curation.find_or_create_source(doc.fetch("source"), dry: dry)
         feature = Curation.find_or_create_feature(doc.fetch("feature"), user: user, dry: dry)
+        entries = doc.fetch("evidence")
+      rescue StandardError => e
+        failures << "#{name}: #{e.message}"
+        puts "  failed, see the end"
+        next
+      end
 
-        doc.fetch("evidence").each do |entry|
-          variant = Curation.find_or_create_variant(entry.fetch("variant"), feature: feature, user: user, dry: dry)
-          result = Curation.submit(entry, source: source, variant: variant, user: user, dry: dry, origin: origin)
-          case result
-          in [ :loaded, eid ] then loaded += 1; puts "  EID#{eid}  #{entry['tissue']} / #{entry['age_group']}"
-          in [ :skipped, why ] then skipped += 1; puts "  skipped: #{why}"
-          in [ :dry, label ] then puts "  would submit: #{label}"
-          end
+      entries.each.with_index(1) do |entry, number|
+        variant = Curation.find_or_create_variant(entry.fetch("variant"), feature: feature, user: user, dry: dry)
+        result = Curation.submit(entry, source: source, variant: variant, user: user, dry: dry, origin: origin)
+        case result
+        in [ :loaded, eid ] then loaded += 1; puts "  EID#{eid}  #{entry['tissue']} / #{entry['age_group']}"
+        in [ :skipped, why ] then skipped += 1; puts "  skipped: #{why}"
+        in [ :dry, label ] then puts "  would submit: #{label}"
         end
       rescue StandardError => e
-        puts "  FAILED: #{e.message}"
+        failures << "#{name}, entry #{number}: #{e.message}"
+        puts "  entry #{number} failed, see the end"
       end
     end
 
-    puts "\n#{loaded} loaded, #{skipped} already present."
+    summary = "#{loaded} loaded, #{skipped} already present"
+    summary += ", #{failures.size} failed" if failures.any?
+    puts "\n#{summary}."
     unless dry || loaded.zero?
       puts "Refreshing the browse tables..."
       RefreshMaterializedViews.perform_now(views: "all")
@@ -81,6 +93,15 @@ namespace :era do
       puts "Reindexing search..."
       ReindexSearch.perform_now
       puts "  done."
+    end
+
+    # Reported last, after what did load is refreshed and indexed, so those items show up even
+    # when the run fails. The non-zero exit is what a script or a fresh install can notice: a
+    # run that printed FAILED mid-output and exited 0 once left a fresh install at 48 of 54.
+    if failures.any?
+      puts "\n#{failures.size} failed:"
+      failures.each { |failure| puts "  #{failure}" }
+      abort "\nSome entries did not load. Fix them and run era:curate again; anything already loaded is skipped."
     end
   end
 
