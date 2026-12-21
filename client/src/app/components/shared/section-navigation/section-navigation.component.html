@@ -7,7 +7,8 @@
   }">
   <!-- breadcrumbs -->
   <nz-col
-    nzSpan="10"
+    [nzXs]="24"
+    [nzMd]="10"
     id="breadcrumbs">
     <nz-breadcrumb
       [nzAutoGenerate]="true"
@@ -17,7 +18,8 @@
   <!-- entity action buttons -->
   <nz-col
     *ngIf="actionsTpl"
-    [nzSpan]="relationsTpl ? 5 : 14"
+    [nzXs]="24"
+    [nzMd]="relationsTpl ? 5 : 14"
     id="action-btns">
     <ng-template [ngTemplateOutlet]="actionsTpl"></ng-template>
   </nz-col>
@@ -25,7 +27,8 @@
   <!-- relations summary -->
   <nz-col
     *ngIf="relationsTpl"
-    [nzSpan]="actionsTpl ? 9 : 14"
+    [nzXs]="24"
+    [nzMd]="actionsTpl ? 9 : 14"
     id="relations-summary">
     <ng-template [ngTemplateOutlet]="relationsTpl"></ng-template>
   </nz-col>

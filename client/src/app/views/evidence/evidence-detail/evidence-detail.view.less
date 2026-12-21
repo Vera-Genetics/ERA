@@ -1,1 +1,12 @@
 @import "themes/overrides/entity-page-header.overrides.less";
+
+// On a phone the tab bar, the contributor avatars and the tables are wider than the screen.
+// Each scrolls on its own instead of pushing the whole page sideways.
+:host ::ng-deep {
+  .ant-tabs-nav {
+    flex-wrap: wrap;
+  }
+  .ant-table-wrapper {
+    overflow-x: auto;
+  }
+}
