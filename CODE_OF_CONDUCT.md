@@ -21,7 +21,7 @@ and kindly.
 
 ## Reporting
 
-Report a problem privately to the maintainers at **CONTACT_EMAIL**. Reports are read by the
+Report a problem privately to the maintainers at [conduct@eradb.org](mailto:conduct@eradb.org). Reports are read by the
 maintainers only and kept confidential. If the report concerns a maintainer, say so, and it will
 be handled by the others.
 
