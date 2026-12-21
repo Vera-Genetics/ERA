@@ -99,15 +99,16 @@ docker compose up --build
 The server creates its database and loads the schema on first boot, but the database is
 **empty**: no diseases, no therapies, no evidence, no accounts. Three steps make it useful.
 
-**1. Import the ontologies.** This imports the Human Disease Ontology and the NCI Thesaurus,
-seeds the clocks and rebuilds the browse tables:
+**1. Seed the clocks.** Molecular evidence that cites a clock cannot load without them:
 
 ```
-docker compose exec server bin/rails era:bootstrap
+docker compose exec server bin/rails era:clocks
 ```
 
-It is slow. On Windows 11 with Docker Desktop (22 CPUs, 16 GB) it took 36.5 minutes, 32 of them
-on the NCI Thesaurus.
+That is all the curated evidence needs. `era:bootstrap` also imports the Human Disease Ontology
+and the NCI Thesaurus, which only feed the therapy pick list in the web form. It is slow: 36.5
+minutes on Windows 11 with Docker Desktop (22 CPUs, 16 GB), 32 of them on the thesaurus. Skip it
+unless you need that list; #50 is about making it faster.
 
 **2. Create an account.** Evidence is always submitted under an account, and `era:curate` needs
 its username. The quickest way is from the console:

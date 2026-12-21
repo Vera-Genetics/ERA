@@ -75,7 +75,7 @@ You need Docker, nothing else:
 
 ```
 docker compose up --build
-docker compose exec server bin/rails era:bootstrap        # ontologies, about half an hour
+docker compose exec server bin/rails era:clocks
 docker compose exec server bin/rails runner 'User.create!(name: "Jane Doe", email: "jane@example.org")'
 docker compose exec server bin/rails era:curate AS=JaneDoe
 ```
@@ -83,8 +83,8 @@ docker compose exec server bin/rails era:curate AS=JaneDoe
 - Site: <http://localhost:4200>
 - GraphQL API explorer: <http://localhost:3000/api/graphiql>
 
-The database starts completely empty. The three commands import the ontologies, create the
-account the evidence is submitted under, and load `server/curation/`.
+The database starts completely empty. The three commands seed the clocks, create the account the
+evidence is submitted under, and load `server/curation/`.
 [CONTRIBUTING.md](CONTRIBUTING.md#setting-up-locally) explains each step, how to sign in to the
 local site, and how to run without Docker.
 
