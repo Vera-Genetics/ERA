@@ -68,4 +68,43 @@
       </button>
     </form>
   </nz-list-item>
+  <!-- Posts straight to the callback: the strategy's own request phase renders a server-side
+       form that carries no CSRF token, which Rails then rejects. -->
+  <nz-list-item *ngIf="showDeveloperSignIn">
+    <form
+      class="developer-sign-in"
+      action="/api/auth/developer/callback"
+      method="post">
+      <input
+        type="hidden"
+        name="authenticity_token"
+        value="{{ xsrfToken }}" />
+      <input
+        nz-input
+        name="name"
+        placeholder="Name"
+        aria-label="Name"
+        required />
+      <input
+        nz-input
+        name="email"
+        type="email"
+        placeholder="Email"
+        aria-label="Email"
+        required />
+      <button
+        type="submit"
+        nz-button
+        nzBlock
+        nzType="dashed"
+        nzSize="large"
+        nzShape="round">
+        <i
+          nz-icon
+          nzType="code"></i>
+        Sign In as Developer
+      </button>
+      <small>Local development only: any name and email, no account needed.</small>
+    </form>
+  </nz-list-item>
 </nz-list>
