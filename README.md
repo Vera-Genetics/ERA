@@ -114,14 +114,37 @@ only need Docker — no local Ruby or Node.
 docker compose up --build
 ```
 
-The backend creates and loads its database automatically on first boot. Then:
+The backend creates its database and loads the schema automatically on first boot. Then:
 
 * Frontend: <http://localhost:4200>
 * GraphiQL: <http://localhost:3000/api/graphiql>
-* Sidekiq:  <http://localhost:3000/jobs>
+* Sidekiq:  <http://localhost:3000/jobs> (admins only; see below)
 
-The database starts with CIViC's ontologies and no evidence. To load ERA's curated
-evidence from `server/curation/`:
+The database starts empty: no diseases, no therapies and no evidence. Three steps get it
+ready for ERA's curated evidence.
+
+**1. Import the ontologies.** `era:bootstrap` imports the Human Disease Ontology and the NCI
+Thesaurus, seeds the clocks and rebuilds the browse tables:
+
+```
+docker compose exec server bin/rails era:bootstrap
+```
+
+It is slow. On Windows 11 Pro (WSL 3.0.5, Ubuntu 26.04.1, Docker Desktop 4.103.0 with 22 CPUs
+and 16 GB) it took 36.5 minutes, 32 of them on the NCI Thesaurus.
+
+**2. Sign in once, so your account exists.** Accounts are only created by signing in through the
+web client. Locally, choose **Sign In as Developer** on the sign-in page and enter any name and
+email: no third-party account or keys are needed, and this option is off in production. Your
+username is the name you entered without spaces: `Jane Doe` becomes `JaneDoe`.
+
+The GitHub, Google and ORCID buttons need OAuth keys, which `docker-compose.yml` does not set.
+To use one of them locally, register an OAuth app with that provider (for GitHub, with the
+callback URL `http://localhost:4200/api/auth/github/callback`) and pass its key and secret to
+the `server` container as `CIVIC_GITHUB_KEY` and `CIVIC_GITHUB_SECRET` (likewise
+`CIVIC_GOOGLE_*` or `CIVIC_ORCID_*`).
+
+**3. Load ERA's curated evidence** from `server/curation/`:
 
 ```
 docker compose exec server bin/rails era:curate AS=<your username> DRY=1
@@ -131,6 +154,10 @@ docker compose exec server bin/rails era:curate AS=<your username>
 Both the browse tables and the search index are rebuilt by the task, so there is nothing to run
 afterwards. If search ever goes stale on its own:
 `docker compose exec server bin/rails searchkick:reindex:all`.
+
+Sidekiq at `/jobs` opens only for admins; anyone else gets a "Routing Error" page. To make your
+account an admin:
+`docker compose exec server bin/rails era:promote EMAIL=<your email> ROLE=admin`.
 
 After changing the GraphQL schema or a client `.gql` file, regenerate the typed
 client: `docker compose exec client yarn generate-apollo`.
