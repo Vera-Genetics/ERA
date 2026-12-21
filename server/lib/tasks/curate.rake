@@ -91,7 +91,11 @@ namespace :era do
     summary += ", #{corrected} differ from their file" if corrected.positive?
     summary += ", #{failures.size} failed" if failures.any?
     puts "\n#{summary}."
-    unless dry || loaded.zero?
+    # Corrections count as much as new items here. A run that only corrected something wrote
+    # effect sizes and provenance straight to the database, and leaving the browse tables and
+    # the index stale after that is the failure the comment below describes, reached by the one
+    # path that does not create a row.
+    unless dry || (loaded.zero? && corrected.zero?)
       puts "Refreshing the browse tables..."
       RefreshMaterializedViews.perform_now(views: "all")
       puts "  done."
