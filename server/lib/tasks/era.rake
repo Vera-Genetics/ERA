@@ -14,6 +14,8 @@
 # provider + uid, never on email (Authorization.find_or_create_from_omniauth). A row invented here
 # would simply be bypassed, and signing in would create a second one. So: sign in first, promote
 # second.
+require "yaml"
+
 namespace :era do
   ROLES = %w[curator editor admin].freeze
 
@@ -59,10 +61,29 @@ namespace :era do
     { name: "rDNA clock", version: "2019", platform: "RRBS", species: "Mus musculus", description: "Ribosomal DNA methylation; Wang and Lemos.", modality: "DNA Methylation", url: "https://doi.org/10.1111/acel.12948" },
   ].freeze
 
+  # The clocks that curation files cite are defined beside them, in curation/clocks/*.yml,
+  # with the description read from the paper's Methods. era:attach_clocks used to load them;
+  # when its assignment half was removed nothing did, so era:curate failed on every entry
+  # that named one.
+  module ClockDefinitions
+    module_function
+
+    def all
+      Dir[Rails.root.join("curation", "clocks", "*.yml")].sort.flat_map do |path|
+        YAML.safe_load_file(path).fetch("clocks", [])
+      end
+    end
+  end
+
   desc "Seed the ageing clocks an Evidence Item can cite"
   task clocks: :environment do
     created = 0
-    CLOCKS.each do |attrs|
+    yaml_clocks = ClockDefinitions.all.map do |entry|
+      attrs = entry.symbolize_keys
+      attrs[:description] = attrs[:description]&.strip
+      attrs
+    end
+    (CLOCKS + yaml_clocks).each do |attrs|
       clock = Clock.find_or_initialize_by(name: attrs[:name], version: attrs[:version], platform: attrs[:platform])
       if clock.persisted?
         # Modality arrived after these rows did. Backfill it rather than leaving twelve
