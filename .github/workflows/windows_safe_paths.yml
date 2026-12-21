@@ -1,0 +1,38 @@
+# A path NTFS cannot create does not fail loudly on Windows. Git aborts partway through writing
+# the working tree, leaves the index with every file marked deleted, and the contributor is
+# looking at an empty directory with no message explaining why. One directory named with a
+# trailing space did that to this repository for as long as it has existed.
+---
+name: Windows-safe paths
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  paths:
+    name: Check paths can exist on Windows
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Reject paths Windows cannot create
+        run: |
+          # A trailing space or dot on any path segment, the characters reserved by Win32, and
+          # the device names that are still reserved whatever extension follows them.
+          bad=$(git ls-files | grep -nE '([ .]/)|[<>:"|?*]|[ .]$|(^|/)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)' || true)
+          if [ -n "$bad" ]; then
+            echo "These paths cannot be checked out on Windows:"
+            echo "$bad"
+            echo
+            echo "Rename them. A Windows clone of this repository silently ends up empty otherwise."
+            exit 1
+          fi
+          echo "All $(git ls-files | wc -l) paths are safe on Windows."

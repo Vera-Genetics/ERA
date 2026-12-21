@@ -52,7 +52,7 @@ import {
   CvcFusionVariantSelectForm,
   FusionVariantSelectModalData,
 } from './fusion-variant-select/fusion-variant-select.form'
-import { CvcRegionVariantSelectForm, RegionVariantSelectModalData } from './region-variant-select /region-variant-select.form'
+import { CvcRegionVariantSelectForm, RegionVariantSelectModalData } from './region-variant-select/region-variant-select.form'
 
 export interface VariantIdWithCreationStatus {
   new: boolean
