@@ -19,14 +19,20 @@
 # -accept-their-own-work rule is the point of ERA, not an obstacle to route around.
 #
 # Re-running is safe. Sources, features and variants are found before they are created, and an
-# Evidence Item whose duplicate already exists is skipped with a note rather than failing.
+# Evidence Item that already exists is not created twice.
+#
+# The YAML owns the content, so a re-run also carries corrections to items already loaded. The
+# fields an editor reviews on the site (statement, rating, clock) are proposed as a revision,
+# never written directly, and an editor accepts them as for any other edit. The fields the site
+# offers no way to edit (effect size, provenance) are written directly: the pull request that
+# changed the file was their review.
 require "yaml"
 
 namespace :era do
   desc "Load Evidence Items from the YAML files in server/curation/"
   task curate: :environment do
     username = ENV["AS"].presence
-    abort "Usage: bin/rails era:curate AS=<username>  (see bin/rails era:users)" if username.nil?
+    abort "Usage: bin/rails era:curate AS=<username>  (bin/rails era:users lists them)" if username.nil?
 
     user = User.find_by(username: username)
     abort "No user named #{username}. Run bin/rails era:users to see who exists." if user.nil?
@@ -45,7 +51,7 @@ namespace :era do
     abort "No curation files matched in #{dir}." if files.empty?
 
     puts "Curating as #{user.username}#{dry ? ' (dry run, nothing will be written)' : ''}"
-    loaded = skipped = 0
+    loaded = skipped = corrected = 0
     failures = []
 
     files.each do |path|
@@ -72,6 +78,7 @@ namespace :era do
         case result
         in [ :loaded, eid ] then loaded += 1; puts "  EID#{eid}  #{entry['tissue']} / #{entry['age_group']}"
         in [ :skipped, why ] then skipped += 1; puts "  skipped: #{why}"
+        in [ :corrected, notes ] then corrected += 1; notes.each { |line| puts "  #{line}" }
         in [ :dry, label ] then puts "  would submit: #{label}"
         end
       rescue StandardError => e
@@ -81,6 +88,7 @@ namespace :era do
     end
 
     summary = "#{loaded} loaded, #{skipped} already present"
+    summary += ", #{corrected} differ from their file" if corrected.positive?
     summary += ", #{failures.size} failed" if failures.any?
     puts "\n#{summary}."
     unless dry || loaded.zero?
@@ -232,6 +240,59 @@ namespace :era do
       value
     end
 
+    # The fields a curator may correct after an item is loaded: the ones the duplicate check
+    # leaves out. Those an editor can revise on the site go through a revision; the rest have no
+    # editing path on the site at all, so the file is their only source and is applied as is.
+    REVISED_FIELDS = %i[description rating clock_id].freeze
+    WRITTEN_FIELDS = %i[effect_size effect_unit effect_ci_low effect_ci_high].freeze
+
+    # Brings an item already in the database in line with its YAML entry. Returns one line per
+    # change, empty when the two agree.
+    def reconcile(existing, attrs, entry:, origin:, user:, label:)
+      notes = []
+      eid = "EID#{existing.id}"
+
+      # Built from the existing row so that every field the YAML does not speak for, therapies
+      # and phenotypes included, compares equal and produces no revision.
+      updated = EvidenceItem.new(existing.attributes.except("id", "created_at", "updated_at"))
+      updated.phenotype_ids = existing.phenotype_ids
+      updated.therapy_ids = existing.therapy_ids
+      updated.assign_attributes(attrs.slice(*REVISED_FIELDS))
+      revised = REVISED_FIELDS.reject { |field| existing.public_send(field) == updated.public_send(field) }
+
+      if revised.any?
+        cmd = Activities::SuggestRevisionSet.new(
+          revised_objects: Activities::RevisedObjectPair.new(existing_obj: existing, updated_obj: updated),
+          subject: existing,
+          originating_user: user,
+          organization_id: nil,
+          note: "The curation file for #{label} differs from this item. Proposed by era:curate."
+        )
+        cmd.perform
+        names = revised.map { |field| field.to_s.delete_suffix("_id") }.join(", ")
+        if cmd.succeeded?
+          notes << "#{eid}: proposed a revision of #{names}, for an editor to accept"
+        elsif cmd.errors.join.include?("already exist")
+          notes << "#{eid}: a revision of #{names} is already waiting for an editor"
+        else
+          raise StandardError.new("#{eid}: could not propose a revision: #{cmd.errors.join(', ')}")
+        end
+      end
+
+      # Provenance only when the run states it. An entry with no origin resolves to Unspecified,
+      # and writing that over an origin a previous run did state would erase a fact.
+      written = WRITTEN_FIELDS.dup
+      written << :curation_origin if origin || entry["origin"]
+      existing.assign_attributes(attrs.slice(*written))
+      if existing.changed?
+        changed = existing.changed.join(", ")
+        existing.save!
+        notes << "#{eid}: updated #{changed}"
+      end
+
+      notes
+    end
+
     def submit(entry, source:, variant:, user:, dry:, origin: nil)
       label = "#{entry['tissue']} / #{entry['age_group']}"
       return [ :dry, label ] if dry
@@ -266,7 +327,10 @@ namespace :era do
       duplicate = EvidenceItem.where(attrs.except(:description, :rating, :curation_origin,
         :clock_id, :effect_size, :effect_unit, :effect_ci_low, :effect_ci_high))
         .where(status: [ "submitted", "accepted" ]).first
-      return [ :skipped, "EID#{duplicate.id} already covers #{label}" ] if duplicate
+      if duplicate
+        notes = reconcile(duplicate, attrs, entry: entry, origin: origin, user: user, label: label)
+        return notes.empty? ? [ :skipped, "EID#{duplicate.id} already covers #{label}" ] : [ :corrected, notes ]
+      end
 
       evidence = EvidenceItem.new(attrs)
       cmd = Activities::SubmitEvidenceItem.new(

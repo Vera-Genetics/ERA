@@ -127,7 +127,8 @@ namespace :era do
 
     users.each do |user|
       providers = user.authorizations.map(&:provider).uniq.join(", ")
-      puts format("%4d  %-10s %-32s %s", user.id, user.role, user.email.presence || "(no email)", providers.presence || "(no linked provider)")
+      # The username first: it is what era:curate AS= asks for, and nothing else prints it.
+      puts format("%4d  %-20s %-10s %-32s %s", user.id, user.username, user.role, user.email.presence || "(no email)", providers.presence || "(no linked provider)")
     end
   end
 
