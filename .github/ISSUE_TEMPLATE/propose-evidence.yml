@@ -1,0 +1,78 @@
+name: Propose a paper
+description: Suggest a paper for ERA to curate. No code, no account on the site needed.
+title: "Curate: <First author> <year>, <short topic>"
+labels: ["curation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. One issue per paper, please.
+
+        Before you open it, check that the paper is not already handled:
+        - [`CURATION_QUEUE.md`](https://github.com/Vera-Genetics/ERA/blob/main/CURATION_QUEUE.md) lists the papers we already plan to curate.
+        - [`server/curation/`](https://github.com/Vera-Genetics/ERA/tree/main/server/curation) has one file per paper that is already in the atlas.
+
+        What is in scope, and why, is in [`CURATION.md`](https://github.com/Vera-Genetics/ERA/blob/main/CURATION.md#scope): interventions
+        that act on the epigenome (OSK/OSKM, chemical reprogramming, epigenetic editors). Senolytics,
+        caloric restriction and geroprotectors are covered by other databases.
+
+  - type: input
+    id: pmid
+    attributes:
+      label: PubMed ID
+      description: Check it on PubMed. The author, year and title should match the paper you mean.
+      placeholder: "33268865"
+    validations:
+      required: true
+
+  - type: input
+    id: citation
+    attributes:
+      label: First author, year, journal
+      placeholder: "Lu 2020, Nature"
+    validations:
+      required: true
+
+  - type: input
+    id: fulltext
+    attributes:
+      label: Free full text, if there is one
+      description: A PMCID or a link. A paper with no open copy can still be proposed, but someone has to be able to read its Methods before it can be curated.
+      placeholder: "PMC1234567, or https://..."
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: What did the paper find?
+      description: Your best guess. A curator confirms it from the full text.
+      options:
+        - "Longevity: lifespan or survival"
+        - "Physiology: organ or tissue function"
+        - "Molecular: a clock, methylation or other biomarker only"
+        - "Safety: harm, such as tumours or death"
+        - "No change: the intervention had no effect"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Species and tissue
+      placeholder: "Mus musculus, retina"
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs in ERA
+      description: The result in a sentence or two, and anything a curator should check. If the paper contradicts how a review describes it, say so.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: read
+    attributes:
+      label: What you have read
+      options:
+        - label: I have read the full text, not only the abstract.
+        - label: I would like to write the curation file myself.
