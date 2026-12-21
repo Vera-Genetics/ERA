@@ -47,9 +47,9 @@ evidence:
     evidence_type: Molecular
     evidence_direction: Supports
     significance: Younger Profile
-    # The paper is usually cited for the rDNA clock, but nobody on this side has read its
-    # methods. Unspecified is the honest answer until someone does, and it is queryable:
-    # "which Molecular evidence has no verified clock" is a curation to-do list.
+    # Not the rDNA clock the paper is often cited for. Its Methods build a signature for these
+    # cells alone (1,226 CpGs, trained on 38 RGC samples, scored as PC1); see
+    # curation/clocks/molecular-evidence.yml. It cannot be compared with any published clock.
     clock: RGC DNAm ageing signature
     variant_origin: "N/A"
     evidence_level: D
