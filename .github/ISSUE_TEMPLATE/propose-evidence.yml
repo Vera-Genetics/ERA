@@ -1,7 +1,7 @@
 name: Propose a paper
 description: Suggest a paper for ERA to curate. No code, no account on the site needed.
 title: "Curate: <First author> <year>, <short topic>"
-labels: ["curation"]
+labels: ["curation", "paper-proposal"]
 body:
   - type: markdown
     attributes:

@@ -1,0 +1,60 @@
+name: Become an editor
+description: Review the evidence on eradb.org. No code, no Git, nothing to install.
+title: "Editor: <your name>"
+labels: ["editor-application"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Editors decide whether each submitted Evidence Item says what its paper says, and accept
+        or reject it on [eradb.org](https://eradb.org). Nobody can accept their own submission,
+        so every item needs a second person: that is you.
+
+        What to check is described in [issue #36](https://github.com/Vera-Genetics/ERA/issues/36)
+        and [CURATION.md](https://github.com/Vera-Genetics/ERA/blob/main/CURATION.md). The items
+        waiting for review are listed in the
+        [evidence index](https://github.com/Vera-Genetics/ERA/blob/main/server/curation/README.md).
+
+        **First, sign in once at [eradb.org](https://eradb.org)** with GitHub, Google or ORCID.
+        That creates the account we give editor rights to.
+
+  - type: input
+    id: username
+    attributes:
+      label: Your username on eradb.org
+      description: The name shown on your profile after you sign in.
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Name and affiliation
+      description: Editors are credited by name. Say if you would rather not be.
+      placeholder: "Jane Doe, postdoc, University of ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: background
+    attributes:
+      label: Your background
+      description: A line or two on your work in ageing, epigenetics or reprogramming.
+    validations:
+      required: true
+
+  - type: input
+    id: orcid
+    attributes:
+      label: ORCID or a link to your publications
+      placeholder: "https://orcid.org/0000-0000-0000-0000"
+
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you start
+      options:
+        - label: I will judge each item against the paper's full text, not its abstract.
+          required: true
+        - label: I will give a reason whenever I reject an item.
+          required: true

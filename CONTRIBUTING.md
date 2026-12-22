@@ -79,7 +79,13 @@ Editors accept or reject submitted items on eradb.org; a reason is required to r
 the statement against the paper, not against the YAML. Please do not hold two accounts to get
 around the self-acceptance rule: it is the only thing that separates ERA from a wiki.
 
-To become an editor, open an issue saying what you have curated or reviewed.
+The items waiting for review, and every review already made, are listed in the
+[evidence index](server/curation/README.md), which is rebuilt from the site every day.
+
+To become an editor: sign in once at eradb.org (GitHub, Google or ORCID), then open a
+[Become an editor](https://github.com/Vera-Genetics/ERA/issues/new?template=become-editor.yml)
+issue with your username, or comment on [#36](https://github.com/Vera-Genetics/ERA/issues/36).
+An admin gives the account the editor role with `era:promote ACCOUNT=<username> ROLE=editor`.
 
 ## Contributing code
 

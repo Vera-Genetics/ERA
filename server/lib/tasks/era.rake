@@ -8,7 +8,7 @@
 #
 #   bin/rails era:bootstrap          # the ontologies, then the browse tables
 #   bin/rails era:users              # who exists, and with which role
-#   bin/rails era:promote EMAIL=you@example.org ROLE=admin
+#   bin/rails era:promote EMAIL=you@example.org ROLE=admin   (or ACCOUNT=<username>)
 #
 # Roles cannot be seeded ahead of time: sign-in is OAuth-only and accounts are matched on
 # provider + uid, never on email (Authorization.find_or_create_from_omniauth). A row invented here
@@ -132,17 +132,25 @@ namespace :era do
     end
   end
 
-  desc "Set an existing account's role: EMAIL=you@example.org ROLE=curator|editor|admin"
+  desc "Set an existing account's role: EMAIL=you@example.org or ACCOUNT=<username>, ROLE=curator|editor|admin"
   task promote: :environment do
-    email = ENV["EMAIL"].presence or abort "EMAIL is required, e.g. EMAIL=you@example.org ROLE=editor"
+    # ACCOUNT is the username an editor application gives (it is public on the site); EMAIL is
+    # not something to ask for in a public issue. Not USERNAME: shells often set that already.
+    email = ENV["EMAIL"].presence
+    username = ENV["ACCOUNT"].presence
+    abort "EMAIL or ACCOUNT is required, e.g. ACCOUNT=jdoe ROLE=editor" unless email || username
     role = ENV["ROLE"].presence or abort "ROLE is required: one of #{ROLES.join(', ')}"
     abort "Unknown role #{role.inspect}: expected one of #{ROLES.join(', ')}" unless ROLES.include?(role)
 
-    user = User.find_by(email: email)
-    abort "No account with email #{email}. Sign in through the web client first, then re-run this. `bin/rails era:users` lists what exists." if user.nil?
+    who = email || username
+    matches = email ? User.where(email: email) : User.where(username: username)
+    # Usernames are not unique in the database; never guess between two accounts.
+    abort "#{matches.count} accounts have the username #{username}. Use EMAIL= instead." if matches.count > 1
+    user = matches.first
+    abort "No account #{who}. Sign in through the web client first, then re-run this. `bin/rails era:users` lists what exists." if user.nil?
 
     was = user.role
     user.update!(role: role)
-    puts "#{email}: #{was} -> #{user.role}"
+    puts "#{who}: #{was} -> #{user.role}"
   end
 end
