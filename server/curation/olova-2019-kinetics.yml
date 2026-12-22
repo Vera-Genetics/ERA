@@ -1,0 +1,41 @@
+# Olova et al. 2019, Aging Cell. A reanalysis of other groups' published time courses, not a new
+# experiment, and the distinction matters: the paper's claim is about the shape of two curves.
+source:
+  type: PubMed
+  id: "30450724"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "in vitro time course, dox-inducible, 3-20 days"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: Younger Profile
+    # Bare name. The clocks table carries version and platform in their own columns, and
+    # era:curate resolves this key by name alone.
+    clock: Horvath multi-tissue
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 3
+    species: Homo sapiens
+    # The cells are dermal fibroblasts; the UBERON label for the tissue they came from is skin,
+    # which is what the rest of this directory uses for fibroblast work.
+    tissue: skin
+    # The donors' own age, with no intervention arm to set against a control, so there is no
+    # age group being acted on.
+    age_group: "N/A"
+    causal_test: None
+    origin: Agent Assisted
+    statement: >-
+      Reanalysis of published time courses of human fibroblast reprogramming. Epigenetic age by
+      the Horvath multi-tissue clock falls steadily from day 3 onward, reaching roughly zero by
+      the end of the course; the skin-and-blood and PhenoAge clocks follow the same direction,
+      while the Hannum and Weidner 3-CpG clocks produce no informative trajectory, which the
+      authors attribute to those clocks having been validated on blood. The paper's own point is
+      the comparison rather than the decline: loss of somatic identity and loss of epigenetic age
+      follow different kinetics, so the authors argue a window exists in which age falls before
+      fibroblast identity is given up. This is a reanalysis of other groups' data with no
+      intervention arm of its own, and the window is inferred from the two curves rather than
+      demonstrated by stopping reprogramming inside it.

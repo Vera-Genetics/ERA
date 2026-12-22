@@ -1,0 +1,59 @@
+# Cheng et al. 2022, Aging Cell. Cyclic OSKM in 4F mice, read out in the intervertebral disc -
+# a tissue nothing else in this directory covers.
+source:
+  type: PubMed
+  id: "35266272"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "dox-inducible cyclic 2d on/5d off"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: C
+    rating: 3
+    species: Mus musculus
+    tissue: intervertebral disc
+    age_group: Aged
+    causal_test: None
+    origin: Agent Assisted
+    statement: >-
+      Cyclic OSKM induction in 4F mice (doxycycline two days on, five days off) from 8 weeks of
+      age slows the progression of intervertebral disc degeneration and reduces
+      senescence-associated phenotypes in nucleus pulposus cells. The catabolic markers mmp13 and
+      adamts5 and the anabolic marker col2 move back toward the levels seen in younger discs, and
+      the p53-pathway stress genes p16INK4a, p21CIP1, atf3 and gadd45b are downregulated.
+      Twelve-month-old mice given two weeks of cyclic doxycycline were compared against untreated
+      twelve-month and two-week-old animals, so the young group sets the scale rather than acting
+      as a treated control.
+
+  # Recorded apart from the result above because a restored histone mark is not a working disc,
+  # and both are from the same animals.
+  - variant: "dox-inducible cyclic 2d on/5d off"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: Younger Profile
+    # No clock key at all, deliberately. The paper applied no age estimator, and an empty clock
+    # is the accurate record of that. An "Unspecified" placeholder would read as a gap in the
+    # curation rather than a fact about the paper, which is why the validator stopped requiring
+    # one. "The methylation profile moved toward young" is a molecular claim, not an age claim.
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 3
+    species: Mus musculus
+    tissue: nucleus pulposus
+    age_group: Aged
+    causal_test: None
+    origin: Agent Assisted
+    statement: >-
+      In aged nucleus pulposus cells, short-term OSKM induction restores the heterochromatin
+      marks H3K9me3 and H4K20me3 toward the levels measured in young cells, and global
+      5-methylcytosine rises after cyclic doxycycline in aged 4F mice. The authors attribute the
+      effect to an energy switch through upregulation of hexokinase 2 and a consequent
+      redistribution of the cytoskeleton. No epigenetic clock was applied, so the rejuvenation
+      claim here rests on individual marks and not on an age estimate. Level D under the rule
+      that molecular endpoints alone cap there.

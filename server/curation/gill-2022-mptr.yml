@@ -1,0 +1,88 @@
+# Gill et al. 2022, eLife. Maturation phase transient reprogramming: OSKM withdrawn partway, so
+# the cells come back to being fibroblasts instead of becoming stem cells.
+#
+# Every item here is level D, not C. Human dermal fibroblasts in culture are in vitro work, and
+# the level table sends all in vitro work to D regardless of how well it was done. The draft this
+# file came from had the first two at C, which is the level reserved for in vivo mammal work with
+# a function or lifespan endpoint.
+source:
+  type: PubMed
+  id: "35390271"
+
+feature:
+  type: Factor
+  name: OSKM
+
+evidence:
+  - variant: "lentiviral dox-inducible, withdrawn at the maturation phase (MPTR, 10-17 days)"
+    evidence_type: Molecular
+    evidence_direction: Supports
+    significance: Younger Profile
+    # Not capped at 2 stars by the single-clock rule: the multi-tissue clock, the skin-and-blood
+    # clock and the authors' own transcriptomic predictor agree on the direction.
+    clock: Horvath multi-tissue
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 4
+    species: Homo sapiens
+    tissue: skin
+    age_group: Aged
+    causal_test: None
+    origin: Agent Assisted
+    effect:
+      value: 30
+      unit: Years
+    statement: >-
+      Dermal fibroblasts from three donors (chronologically 38, 53 and 53 years old;
+      epigenetically 45, 49 and 55 by the Horvath multi-tissue clock) were transduced with a
+      lentiviral doxycycline-inducible OSKM cassette, reprogrammed for 10 to 17 days, sorted, and
+      then cultured without doxycycline for four to five weeks. The transcriptome was rejuvenated
+      by approximately 30 years against a fibroblast transcriptome age predictor the authors
+      trained for this purpose, and the methylome by a comparable amount; the skin-and-blood
+      clock agreed with the multi-tissue clock. H3K9me3 levels also moved toward the younger
+      state. The cells temporarily lost and then reacquired fibroblast identity, which the
+      authors ascribe to epigenetic memory at enhancers. The 30-year figure is the transcriptome
+      estimate, and the predictor that produced it was built and validated in the same paper.
+
+  - variant: "lentiviral dox-inducible, withdrawn at the maturation phase (MPTR, 10-17 days)"
+    evidence_type: Physiology
+    evidence_direction: Supports
+    significance: Improved Function
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 3
+    species: Homo sapiens
+    tissue: skin
+    age_group: Aged
+    causal_test: None
+    origin: Agent Assisted
+    statement: >-
+      Migration speed, reduced in untreated fibroblasts from the middle-aged donors relative to
+      fibroblasts from donors aged 20 to 22, was substantially restored by maturation phase
+      transient reprogramming, to a level comparable with fibroblasts from donors of mean age 33.
+      Cell roundness did not differ before and after the procedure, which the authors take as
+      evidence that the cells returned to their original morphology rather than remaining
+      part-reprogrammed. A functional readout, but one measured in a dish, which is what holds
+      it at level D.
+
+  # The reason this paper is worth having: transient reprogramming's whole premise is that it
+  # stops short of pluripotency, and a negative safety result is the test of that premise.
+  - variant: "lentiviral dox-inducible, withdrawn at the maturation phase (MPTR, 10-17 days)"
+    evidence_type: Safety
+    evidence_direction: Supports
+    significance: No Adverse Effect
+    variant_origin: "N/A"
+    evidence_level: D
+    rating: 2
+    species: Homo sapiens
+    tissue: skin
+    age_group: Aged
+    causal_test: None
+    origin: Agent Assisted
+    statement: >-
+      No pluripotency signature was found in the transcriptomes or methylomes of transiently
+      reprogrammed cells. The authors state plainly that they cannot rule out a minor
+      subpopulation retaining pluripotent-like characteristics, and therefore the capacity to
+      form a teratoma, and no transplantation was performed to test it. Recorded as no adverse
+      effect observed in culture, at the low rating that an absence of evidence in a dish
+      deserves.
