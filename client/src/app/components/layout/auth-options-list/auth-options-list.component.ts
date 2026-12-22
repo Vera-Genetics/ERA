@@ -3,6 +3,7 @@ import { Component, Input, OnInit } from '@angular/core'
 import { CookieService } from 'ngx-cookie-service'
 
 import { encodeUriString } from '@app/core/utilities/encode-uri-string'
+import { environment } from 'environments/environment'
 
 @Component({
   selector: 'cvc-auth-options-list',
@@ -15,6 +16,11 @@ export class CvcAuthOptionsListComponent implements OnInit {
 
   location: string
   xsrfToken: string
+
+  // OmniAuth's developer strategy signs in with any name and email, no provider and no keys. The
+  // server enables it outside production and routes its POST callback only in development; the
+  // production build hides the form as well, so neither side alone is what keeps it off eradb.org.
+  readonly showDeveloperSignIn = !environment.production
 
   constructor(private cookies: CookieService) {
     this.location = encodeUriString(window.location.href)
