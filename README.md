@@ -1,5 +1,9 @@
 # ERA: Epigenetic Reprogramming Atlas for Longevity
 
+<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
+[![Contributors](https://img.shields.io/badge/contributors-3-orange.svg)](#contributors)
+<!-- ALL-CONTRIBUTORS-BADGE:END -->
+
 ERA is an open, community-curated atlas of the evidence on **partial epigenetic reprogramming**
 and ageing: which intervention was applied to which tissue, what it did, and whether causality
 was actually tested. It runs at [eradb.org](https://eradb.org).
@@ -69,6 +73,33 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 
 [CURATION.md](CURATION.md) is the curation guide: what each field means and why the rules are
 what they are. [CURATION_QUEUE.md](CURATION_QUEUE.md) lists papers waiting to be curated.
+
+## Contributors
+
+The people building ERA. Curating a paper or reviewing evidence counts as much as writing code.
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Dante690"><img src="https://avatars.githubusercontent.com/u/102960711?v=4&size=80" width="80px" height="80px" alt="Dante_69"/><br /><sub><b>Dante_69</b></sub></a><br /><a href="https://github.com/Vera-Genetics/ERA/commits?author=Dante690" title="Code">💻</a> <a href="#data-Dante690" title="Data">🔣</a> <a href="https://github.com/Vera-Genetics/ERA/pulls?q=is%3Apr+reviewed-by%3ADante690" title="Reviewed Pull Requests">👀</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/mydd7"><img src="https://avatars.githubusercontent.com/u/226531072?v=4&size=80" width="80px" height="80px" alt="Mydd"/><br /><sub><b>Mydd</b></sub></a><br /><a href="https://github.com/Vera-Genetics/ERA/commits?author=mydd7" title="Code">💻</a> <a href="https://github.com/Vera-Genetics/ERA/commits?author=mydd7" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/eugenerdiana"><img src="https://avatars.githubusercontent.com/u/164372416?v=4&size=80" width="80px" height="80px" alt="Euge"/><br /><sub><b>Euge</b></sub></a><br /><a href="https://github.com/Vera-Genetics/ERA/commits?author=eugenerdiana" title="Code">💻</a> <a href="https://github.com/Vera-Genetics/ERA/commits?author=eugenerdiana" title="Documentation">📖</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+This list covers work on ERA itself. GitHub's own contributor count also includes the
+[CIViC developers](https://github.com/griffithlab/civic-v2/graphs/contributors), whose code ERA
+is built on. To add someone, edit `.all-contributorsrc` and run
+`npx @all-contributors/cli generate`.
 
 ## What an Evidence Item is
 
