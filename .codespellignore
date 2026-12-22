@@ -2,3 +2,10 @@ iif
 mane
 checkin
 mistic
+# Author surnames. Alle et al. 2022 is cited in three curation files and a migration.
+alle
+# Journal abbreviations, as they appear in citations: Mol Ther, Nat Commun.
+ther
+commun
+# A real word, and the correct one: myocardial infarction. Codespell reads it as "infraction".
+infarction

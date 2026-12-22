@@ -38,6 +38,14 @@ class SubmitEvidenceItemTest < ActiveSupport::TestCase
       rating: 3,
       therapyIds: [],
       therapyInteractionType: { unset: true },
+      # ERA's four context fields. EvidenceItemFields marks them required, so leaving them out
+      # fails the mutation at the schema before it reaches anything these tests assert on - the
+      # reason every test in this file was reporting the same variable-coercion error instead of
+      # the authentication, source and molecular profile errors they are each written to check.
+      species: "Mus musculus",
+      tissue: "liver",
+      ageGroup: "AGED",
+      causalTest: "NONE",
     }.merge(overrides)
   end
 

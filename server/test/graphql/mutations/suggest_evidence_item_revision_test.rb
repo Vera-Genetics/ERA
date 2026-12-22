@@ -53,6 +53,14 @@ class SuggestEvidenceItemRevisionTest < ActiveSupport::TestCase
       rating: 3,
       therapyIds: [],
       therapyInteractionType: { unset: true },
+      # ERA's four context fields, required by EvidenceItemFields. Without them the mutation
+      # fails at variable coercion, so every test here asserted on its own error message and got
+      # the same schema complaint instead. The fixture leaves all four null, so sending them
+      # proposes four more revisions; the assertions count none of them.
+      species: "Mus musculus",
+      tissue: "liver",
+      ageGroup: "AGED",
+      causalTest: "NONE",
     }
   end
 

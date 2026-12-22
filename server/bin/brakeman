@@ -2,6 +2,14 @@
 require "rubygems"
 require "bundler/setup"
 
-ARGV.unshift("--ensure-latest")
+# Rails' generated binstub prepends --ensure-latest here. That flag exits 5 when a newer
+# Brakeman has been published, so CI turned red the day 8.1.1 shipped, on branches that had not
+# touched a line of Ruby, with no security finding anywhere in the output. A gate that fails on
+# somebody else's release calendar is not a security control, it is noise that trains people to
+# merge past a red Brakeman.
+#
+# The scan itself is unchanged and still fails the build on a real warning. Keeping the gem
+# current is a dependency job: there is no Dependabot configuration in this repository yet, and
+# that is the thing worth adding.
 
 load Gem.bin_path("brakeman", "brakeman")
