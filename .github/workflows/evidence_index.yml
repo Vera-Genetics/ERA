@@ -1,0 +1,51 @@
+name: Evidence index
+
+# Rebuilds server/curation/README.md, server/curation/evidence.csv and the summary in README.md
+# from eradb.org's public API, and commits them when anything changed. Review status lives only
+# in the database; this is how each acceptance and rejection reaches the repository, and the
+# history of evidence.csv is the record of them. Uses the public API only: no secrets.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evidence-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the index
+        run: python3 scripts/evidence_index.py > "$RUNNER_TEMP/changes.txt"
+
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          n=$(wc -l < "$RUNNER_TEMP/changes.txt" | tr -d ' ')
+          if [ "$n" -eq 0 ]; then
+            subject="Update the evidence index"
+          elif [ "$n" -eq 1 ]; then
+            subject="Evidence index: $(cat "$RUNNER_TEMP/changes.txt")"
+          else
+            subject="Evidence index: $n changes"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md server/curation/README.md server/curation/evidence.csv
+          git commit -m "$subject" -m "$(cat "$RUNNER_TEMP/changes.txt")"
+          git push
