@@ -1,0 +1,21 @@
+ERA curated data: CC0 1.0 Universal (Public Domain Dedication)
+
+This licence covers the curated content of ERA:
+
+  - every file under server/curation/
+  - any export generated from those files (CSV, JSON or otherwise)
+  - the Evidence Items, relations and clock records served by eradb.org and its API
+
+To the extent possible under law, the contributors to ERA have waived all copyright and related
+or neighbouring rights to this content. You may copy, modify, distribute and use it, including
+for commercial purposes, without asking permission.
+
+Full legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Citation is not required, but it is appreciated: it is how a volunteer-run atlas shows it is
+used. Please also cite the papers each Evidence Item comes from; ERA summarises them and does not
+replace them.
+
+The source code of ERA is licensed separately, under the MIT License in LICENSE.
+
+By contributing to server/curation/ you agree that your contribution is released under CC0 1.0.
