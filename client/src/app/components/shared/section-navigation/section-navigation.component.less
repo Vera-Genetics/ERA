@@ -55,3 +55,14 @@
     }
   }
 }
+
+// Below md the three columns stack. Right-aligned text then reads as stranded on the far edge of
+// a narrow screen, and the relation tags must be allowed to wrap rather than squeezing the label
+// into one letter per line.
+@media (max-width: 767px) {
+  #action-btns,
+  #relations-summary {
+    text-align: left;
+    padding-top: @default-padding-xs;
+  }
+}

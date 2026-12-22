@@ -2,7 +2,9 @@
 <ng-container *ngFor="let evidence of (evidence$ | ngrxPush); trackBy: trackById">
   <nz-row [nzGutter]="[8, 16]">
     <!-- LEFT COLUMN: evidence description, evidence attributes-->
-    <nz-col [nzSpan]="12">
+    <nz-col
+      [nzXs]="24"
+      [nzLg]="12">
       <nz-row [nzGutter]="[8, 8]">
         <!-- BLOCK: evidence description -->
         <nz-col [nzSpan]="24">
@@ -180,7 +182,9 @@
     </nz-col>
 
     <!-- RIGHT COLUMN: status, related entities -->
-    <nz-col [nzSpan]="12">
+    <nz-col
+      [nzXs]="24"
+      [nzLg]="12">
       <nz-row [nzGutter]="[8, 8]">
         <!-- BLOCK: status, curation events -->
         <nz-col [nzSpan]="24">
