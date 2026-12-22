@@ -8,7 +8,8 @@ What changes is the question being asked.
 CIViC asks *what does this tumour have?* ERA asks *what was done to this cell, where, and was it
 shown to be causal?*
 
-This document is how that question gets asked consistently. Read it before curating.
+This document is how that question gets asked consistently. Read it before curating. New to the
+terms? [GLOSSARY.md](GLOSSARY.md) defines both the biology and the data model.
 
 ## Scope
 
@@ -90,11 +91,20 @@ same sample, and reviews of reproducibility argue that single-model intervention
 false positives. An atlas that averages over that inherits the problem. One that marks it is
 useful.
 
-For the same reason, a clock is a **record**, not a sentence: which model, read on which
-platform, at which version. See [Clocks, and when there is no clock](#clocks-and-when-there-is-no-clock)
-for how to record one, and for when the honest answer is to record none.
+For the same reason, a clock is a **record**, not a sentence. A `Molecular` Evidence Item that
+reports an age estimate points at a clock with a model, a version and a platform, because the
+platform is not decoration: the same model read on 450K and on EPICv2 does not agree with
+itself. The clock is optional, and empty means the paper estimated no age;
+[Clocks, and when there is no clock](#clocks-and-when-there-is-no-clock) explains why, and gives
+the one form of the `clock:` key that resolves.
 
 Where the training cohort or sex-stratification matters to the claim, say so in the description.
+
+If you have not read the methods, you are not ready to curate the Molecular item. An empty clock
+states that the paper estimated no age, so leaving it empty for a paper you have not read would
+record something false, and inventing a plausible model would hide the gap and look finished.
+Curate the other items from the paper and say in the file's comment that the Molecular one is
+waiting for the methods.
 
 `bin/rails era:clocks` seeds the models in common use. There is no registry to import from, so
 the list is curated like everything else here: add to it rather than inventing strings.
