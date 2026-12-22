@@ -1,0 +1,46 @@
+{
+  "projectName": "ERA",
+  "projectOwner": "Vera-Genetics",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": [
+    "README.md"
+  ],
+  "imageSize": 80,
+  "contributorsPerLine": 7,
+  "commit": false,
+  "contributors": [
+    {
+      "login": "Dante690",
+      "name": "Dante_69",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102960711?v=4",
+      "profile": "https://github.com/Dante690",
+      "contributions": [
+        "code",
+        "data",
+        "review"
+      ]
+    },
+    {
+      "login": "mydd7",
+      "name": "Mydd",
+      "avatar_url": "https://avatars.githubusercontent.com/u/226531072?v=4",
+      "profile": "https://github.com/mydd7",
+      "contributions": [
+        "code",
+        "doc"
+      ]
+    },
+    {
+      "login": "eugenerdiana",
+      "name": "Euge",
+      "avatar_url": "https://avatars.githubusercontent.com/u/164372416?v=4",
+      "profile": "https://github.com/eugenerdiana",
+      "contributions": [
+        "code",
+        "doc"
+      ]
+    }
+  ],
+  "badgeTemplate": "[![Contributors](https://img.shields.io/badge/contributors-<%= contributors.length %>-orange.svg)](#contributors)"
+}
