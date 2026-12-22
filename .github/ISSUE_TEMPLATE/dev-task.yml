@@ -1,0 +1,45 @@
+name: Development task
+description: A change to the code, the data model or the documentation.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Changes to the data model start in [`CURATION.md`](https://github.com/Vera-Genetics/ERA/blob/main/CURATION.md): it is the
+        specification of what ERA records, and it explains several rules that look arbitrary.
+        For an open-ended idea, a [discussion](https://github.com/Vera-Genetics/ERA/discussions) may be a better first step.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Frontend (Angular)
+        - Backend (Rails, GraphQL, Postgres)
+        - Data model or ontologies
+        - Curation tooling or agents
+        - Deployment
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What a user, curator or developer cannot do today, and how you know.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: Leave it rough if you are unsure. Mention the files involved if you know them.
+
+  - type: textarea
+    id: done
+    attributes:
+      label: How we will know it is done
+      placeholder: "The species filter on /evidence narrows the table and survives a page reload."

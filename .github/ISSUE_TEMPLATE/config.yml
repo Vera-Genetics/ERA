@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or discuss an idea
+    url: https://github.com/Vera-Genetics/ERA/discussions
+    about: Questions, ideas, and anything that is not yet a concrete task.
+  - name: How ERA curates evidence
+    url: https://github.com/Vera-Genetics/ERA/blob/main/CURATION.md
+    about: Scope, evidence levels and the fields every Evidence Item carries.
