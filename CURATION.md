@@ -90,17 +90,11 @@ same sample, and reviews of reproducibility argue that single-model intervention
 false positives. An atlas that averages over that inherits the problem. One that marks it is
 useful.
 
-For the same reason, a clock is a **record**, not a sentence. Every `Molecular` Evidence Item
-points at a clock with a model, a version and a platform — `Horvath multi-tissue 2013 (450K)`,
-`GrimAge2 2022 (EPIC)` — and the server refuses a Molecular item without one. The platform is
-not decoration: the same model read on 450K and on EPICv2 does not agree with itself.
+For the same reason, a clock is a **record**, not a sentence: which model, read on which
+platform, at which version. See [Clocks, and when there is no clock](#clocks-and-when-there-is-no-clock)
+for how to record one, and for when the honest answer is to record none.
 
 Where the training cohort or sex-stratification matters to the claim, say so in the description.
-
-If the paper used a clock but you have not read its methods, cite **`Unspecified`**. That is not
-a loophole, it is the point: `Molecular` evidence whose clock is `Unspecified` is a query, and
-that query is the curation to-do list. Inventing a plausible model would hide the same gap and
-look finished.
 
 `bin/rails era:clocks` seeds the models in common use. There is no registry to import from, so
 the list is curated like everything else here: add to it rather than inventing strings.
@@ -240,10 +234,22 @@ result.
 
 ## Clocks, and when there is no clock
 
-A clock is **optional**, and allowed only on Molecular evidence. Name it with model, version and
-platform — `Horvath 2013 (450K)`, not "epigenetic age" — because validated laboratories
-disagree on the same sample and the same model read on 450K and on EPICv2 does not give the same
-answer.
+A clock is **optional**, and allowed only on Molecular evidence. A clock is defined by its model,
+version and platform together — not "epigenetic age" — because validated laboratories disagree
+on the same sample and the same model read on 450K and on EPICv2 does not give the same answer.
+
+Those three are separate columns on the clock record in `server/curation/clocks/`. The `clock:`
+key in a paper's curation file therefore names the **model only**:
+
+```yaml
+clock: Horvath multi-tissue    # resolves
+clock: Horvath 2013 (450K)     # fails: No clock named 'Horvath 2013 (450K)'
+```
+
+`era:curate` looks the name up with `Clock.find_by(name:)` and stops the entry if nothing
+matches, so a version or a platform folded into the key is a load failure, not a near miss.
+Where two clocks share a model name across versions, that is a reason to make the names
+distinct in `server/curation/clocks/`, not to lengthen the key.
 
 Record the `modality` too. "Epigenetic clock" is spoken as though methylation were the only
 option, and ERA's own evidence already includes a transcriptomic age. A transcriptomic age and a
