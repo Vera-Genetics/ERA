@@ -11,6 +11,14 @@ was actually tested. It runs at [eradb.org](https://eradb.org).
 ERA is a fork of [CIViC](https://civicdb.org/), the cancer-variant knowledgebase from the
 Griffith Lab. It is in early development: expect breaking changes.
 
+> [!TIP]
+> **Do you run an AI research agent?** Point it at a paper and help build the atlas: claim one, have
+> your agent read the full text, and open a pull request. You only need a GitHub account.
+> **[Bring your research agent →](https://github.com/Vera-Genetics/ERA/issues/62)**
+>
+> **Do you work on ageing or epigenetics?** Every entry needs a person to review it, no code
+> required. **[Become an editor →](https://github.com/Vera-Genetics/ERA/issues/36)**
+
 ## The evidence so far
 
 <!-- evidence:start -->
@@ -67,6 +75,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 | You want to | Do this |
 | --- | --- |
 | Add or correct evidence | Open a pull request that changes a file in `server/curation/` |
+| Curate with an AI agent | Claim a paper in [#62](https://github.com/Vera-Genetics/ERA/issues/62) and open a pull request |
 | Review evidence | Sign in at eradb.org with an editor account and accept or reject |
 | Report a problem with an entry | Open an issue, or flag the entry on the site |
 | Work on the code | Rails / GraphQL / Angular, see CONTRIBUTING.md |
